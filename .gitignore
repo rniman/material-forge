@@ -1,0 +1,39 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and document temporary files
+.idea/
+.vs/
+*.swp
+*.swo
+*~
+~$*
+*.tmp
+*.bak
+
+# Dependencies and development caches
+node_modules/
+.cache/
+.vite/
+
+# Logs and test artifacts
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# Local environment settings (keep shareable examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local scratch files and texture exports
+/tmp/
+/temp/
+/exports/
+
+# Keep source HTML, distribution HTML, presets, sample textures,
+# documentation, and dependency lockfiles eligible for version control.
