@@ -1,5 +1,9 @@
 # Material Forge
 
+## 라이선스
+
+Copyright (c) 2026 rniman. 이 프로젝트는 [MIT 라이선스](LICENSE)로 배포합니다. 포함된 외부 라이브러리의 라이선스와 저작권 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하세요.
+
 **Procedural Texture & Material Tool** — 게임·셰이더용 절차적 텍스처와 Seed 기반 재질 제작을 위한 가벼운 브라우저 도구입니다. 기존 Noise Forge에서 이름을 변경했습니다.
 
 현재 구현은 노이즈·패턴·Height 및 파생 맵 생성입니다. 재질 선택, Base Color·Roughness 생성, 3D 미리보기는 아직 구현되지 않았습니다. 실행 파일명 `noise_forge.html`과 저장 키는 기존 사용 환경과의 호환성을 위해 유지합니다.
