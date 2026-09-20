@@ -1,0 +1,15 @@
+{
+  "stage": "M3",
+  "date": "2026-09-20",
+  "htmlSha256": "4c005295b6ad2a3a5ce04b399512510a710b501c1229b3568216b40ad41996b0",
+  "htmlBytes": 513242,
+  "testsPassed": 26,
+  "m0ReferenceMapHashesMatched": 25,
+  "seamConfigurations": 336,
+  "resolutionMeasurements": 24,
+  "independentZipPngsVerified": 5,
+  "examplePngsVerified": 5,
+  "browserExecuted": false,
+  "nodeWorkerExecuted": true,
+  "browserLimitation": "Prior local file URL policy denial; no workaround attempted."
+}

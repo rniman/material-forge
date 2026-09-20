@@ -1,0 +1,41 @@
+{
+  "runtime": "v22.15.0",
+  "size": 32,
+  "checks": [
+    {
+      "name": "RGBA inversion includes alpha, within quantization tolerance",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "Color Ramp inversion samples reversed height",
+      "pass": true
+    },
+    {
+      "name": "Normal+H RGB matches Normal within float quantization",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "normal-zero: Packed matches single output",
+      "pass": false,
+      "maxByteError": 124,
+      "knownIssue": true,
+      "note": "Function-level zero input probe; UI reachability must be checked separately."
+    },
+    {
+      "name": "ao-zero: Packed matches single output",
+      "pass": false,
+      "maxByteError": 255,
+      "knownIssue": true,
+      "note": "Function-level zero input probe; UI reachability must be checked separately."
+    },
+    {
+      "name": "curvature-zero: Packed matches single output",
+      "pass": false,
+      "maxByteError": 128,
+      "knownIssue": true,
+      "note": "Function-level zero input probe; UI reachability must be checked separately."
+    }
+  ]
+}

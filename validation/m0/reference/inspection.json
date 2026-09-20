@@ -1,0 +1,131 @@
+{
+  "pngDecodeChecks": 102,
+  "resolutionComparison": [
+    {
+      "case": "perlin",
+      "kind": "height",
+      "size": 512,
+      "meanAbsoluteByteError": 0.0,
+      "maxByteError": 0
+    },
+    {
+      "case": "perlin",
+      "kind": "height",
+      "size": 1024,
+      "meanAbsoluteByteError": 0.0,
+      "maxByteError": 0
+    },
+    {
+      "case": "perlin",
+      "kind": "height",
+      "size": 2048,
+      "meanAbsoluteByteError": 0.0,
+      "maxByteError": 0
+    },
+    {
+      "case": "perlin",
+      "kind": "normal",
+      "size": 512,
+      "meanAbsoluteByteError": 9.506917317708334,
+      "maxByteError": 33
+    },
+    {
+      "case": "perlin",
+      "kind": "normal",
+      "size": 1024,
+      "meanAbsoluteByteError": 14.589396158854166,
+      "maxByteError": 60
+    },
+    {
+      "case": "perlin",
+      "kind": "normal",
+      "size": 2048,
+      "meanAbsoluteByteError": 17.054911295572918,
+      "maxByteError": 79
+    },
+    {
+      "case": "perlin",
+      "kind": "ao",
+      "size": 512,
+      "meanAbsoluteByteError": 11.000457763671875,
+      "maxByteError": 56
+    },
+    {
+      "case": "perlin",
+      "kind": "ao",
+      "size": 1024,
+      "meanAbsoluteByteError": 16.892990112304688,
+      "maxByteError": 77
+    },
+    {
+      "case": "perlin",
+      "kind": "ao",
+      "size": 2048,
+      "meanAbsoluteByteError": 19.915969848632812,
+      "maxByteError": 83
+    },
+    {
+      "case": "layer-filter",
+      "kind": "height",
+      "size": 512,
+      "meanAbsoluteByteError": 0.6734771728515625,
+      "maxByteError": 37
+    },
+    {
+      "case": "layer-filter",
+      "kind": "height",
+      "size": 1024,
+      "meanAbsoluteByteError": 0.8827056884765625,
+      "maxByteError": 37
+    },
+    {
+      "case": "layer-filter",
+      "kind": "height",
+      "size": 2048,
+      "meanAbsoluteByteError": 0.929351806640625,
+      "maxByteError": 37
+    },
+    {
+      "case": "layer-filter",
+      "kind": "normal",
+      "size": 512,
+      "meanAbsoluteByteError": 6.2380625406901045,
+      "maxByteError": 170
+    },
+    {
+      "case": "layer-filter",
+      "kind": "normal",
+      "size": 1024,
+      "meanAbsoluteByteError": 8.362055460611979,
+      "maxByteError": 163
+    },
+    {
+      "case": "layer-filter",
+      "kind": "normal",
+      "size": 2048,
+      "meanAbsoluteByteError": 9.390274047851562,
+      "maxByteError": 174
+    },
+    {
+      "case": "layer-filter",
+      "kind": "ao",
+      "size": 512,
+      "meanAbsoluteByteError": 12.159942626953125,
+      "maxByteError": 255
+    },
+    {
+      "case": "layer-filter",
+      "kind": "ao",
+      "size": 1024,
+      "meanAbsoluteByteError": 17.107696533203125,
+      "maxByteError": 255
+    },
+    {
+      "case": "layer-filter",
+      "kind": "ao",
+      "size": 2048,
+      "meanAbsoluteByteError": 18.929534912109375,
+      "maxByteError": 255
+    }
+  ]
+}

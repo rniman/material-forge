@@ -1,0 +1,388 @@
+{
+  "date": "2026-09-20T06:10:12.256Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "10.0.26200",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor             "
+  },
+  "method": "One timed cached-renderer call per size/map; height is reused across derived maps. Not browser/UI timing. Stable v4: UV kernel offsets referenced to 256px, fixed tap count. Seamless Perlin, plain and blur2; compare identical UV coordinates, not image resampling.",
+  "settings": {
+    "generatorMode": "stable",
+    "noiseType": "perlin",
+    "scale": 6,
+    "seed": 42,
+    "octaves": 4,
+    "lacunarity": 2,
+    "persistence": 0.5,
+    "useFbm": true,
+    "seamless": true,
+    "worleyOutput": "f1",
+    "distanceMetric": "euclidean",
+    "warpStrength": 2,
+    "warpIterations": 2,
+    "outputType": "height",
+    "normalStrength": 4,
+    "aoRadius": 4,
+    "aoIntensity": 8,
+    "curvatureStrength": 10,
+    "brightness": 0,
+    "contrast": 1,
+    "gamma": 1,
+    "useBlend": false,
+    "blendMode": "multiply",
+    "blendOpacity": 0.5,
+    "blend2Type": "worley",
+    "blend2Scale": 8,
+    "blend2Seed": 777,
+    "useColorRamp": false,
+    "colorRampPreset": "terrain",
+    "patternMortar": 0.05,
+    "patternRowOffset": 0.5,
+    "patternAngle": 0,
+    "patternLineWidth": 0.1,
+    "patternSoftness": 0,
+    "patternEdgeWidth": 0.45,
+    "patternDotSize": 0.3,
+    "filterEnabled": false,
+    "filterBlurAmt": 2,
+    "filterSharpenAmt": 0,
+    "filterUseThreshold": false,
+    "filterThreshold": 0.5,
+    "filterPosterizeSteps": 0,
+    "useChannelPack": false,
+    "packR": "height",
+    "packG": "ao",
+    "packB": "curvature",
+    "packA": "const1",
+    "packInvR": false,
+    "packInvG": false,
+    "packInvB": false,
+    "packInvA": false,
+    "resolution": "1024",
+    "channelMode": "grayscale",
+    "invert": false,
+    "textureName": ""
+  },
+  "resolution": [
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "height",
+      "ms": 90.09249999999997,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "2c05dba162797370497d77f8a8b2e1819197fbad224724cafc11ee4982a2fa85"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "normal",
+      "ms": 20.181600000000003,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e4d8e7075c2c8725cfe3a80ba64b9dcadd872edaac7f78165197e4c828878185"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "ao",
+      "ms": 59.84080000000006,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "54188412f0b95c451c5fc2ba66f9270a3102fd43b480b4c2739309a8251e2bc4"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "curvature",
+      "ms": 10.299199999999928,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "9e8afa43d0df9991f2fffdfdf38a8b54a8ce7ea6f4fb499efba8ad7d31c1dda1"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "edge",
+      "ms": 6.452499999999873,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "82c0d3cc65f8d380b98a9963988efa038ecdadb322b11edd2dad6057c1bc46f6"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "height",
+      "ms": 338.0482999999999,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "a643fe9d5d88718b414b0ad62ea5d00e8609ec16e43588c1b11832c35e5fac60"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "normal",
+      "ms": 33.852499999999964,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "5cdf11ebbc27f1cb3ae85bb7e83c7fcd1e00745f8283727a076e085d03bab881"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "ao",
+      "ms": 167.40510000000017,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "f32aa71874f4e1c92b7451d261fcc99eb7ea831bf3111f7f09ba49b5284705b6"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "curvature",
+      "ms": 17.823399999999992,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "b08c33057b361c0ec2d6be5d59d0de1e6fc02bd83604a8f206cff524ad6788cc"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "edge",
+      "ms": 18.31790000000001,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e68a4327ed9b5bf66860edf5ad07caae6047d2ed192167a5e537bdc074d18172"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "height",
+      "ms": 1326.0654,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "973e501d790e2dcaec1d9b091077792f6fc0b229c3e311e42dcde32117d275c7"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "normal",
+      "ms": 175.08040000000028,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "31a0bdf4f058f6016915afb806bca01d3aac4de6aaf4652b24fd6af2a2e25a6e"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "ao",
+      "ms": 885.7212999999997,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "163378ace5675627615b8c08e2adc428996bb137821813e8e7ed7177103f2a0c"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "curvature",
+      "ms": 81.86039999999957,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "07d81af24088b68120e48c0e094f622912538d73129fc4deedce852d5003a602"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "edge",
+      "ms": 81.63839999999982,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "c016150f7877764ef41ec5ec5a3530d5838f614ba96442e003e8415ad8a0e980"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "height",
+      "ms": 6700.5707999999995,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "5fcd0d5fd6145cf9c801b047e0ad3c5e78223d1f21fefa73f77a8f998f428226"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "normal",
+      "ms": 553.3995000000014,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "9ab8cea27e5a0b1137e3c0f9ead309d013364f97bef879b80430db3d00a182a0"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "ao",
+      "ms": 3445.1039999999994,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "9f3df508e895c6c008a4f76543de62c85e71af0d20ad7462cf7168e3e116f839"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "curvature",
+      "ms": 342.5727000000006,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "a0dd75b1ee0dae523beffa736ce706a29e1d21c1b2032152477c53a4f855d1cb"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "edge",
+      "ms": 337.3797999999988,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "ab75e2c7a2fbef26a67fc91e2b0b456798bb1af5e24703b91034f9df258fe52d"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "height",
+      "ms": 120.33860000000095,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "9d2411d0f780b49791318ca8795c8d15bba5cb62ab70bcab59f89368071d443a"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "normal",
+      "ms": 10.198200000000725,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "fe456f108132dd4b1fe5074934acb7e110ec194bbc779521838e90fee2df6465"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "ao",
+      "ms": 62.90869999999995,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "2b11a65caca3aee7318436ce61c8a109d55a9bfb7abc5c9009f7db316a6587e9"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "curvature",
+      "ms": 4.545500000000175,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "fe2a06f320f2559874f14654a36d0de868991b2653dda90de8c5a2f0c392e6e4"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "edge",
+      "ms": 7.309500000001208,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "b2d8eda36cd165834ec7c866160ebb672338583ca34062ea43e4fc00191dda9d"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "height",
+      "ms": 433.1678000000011,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "324960cc5281d70dc181f44bcde5d43e1e80819982766c69af41043e06cd551a"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "normal",
+      "ms": 41.90240000000267,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e6d87c35e8ce8b84189244e543a6237e671d4c2913a38fc72caa4fbb323767dc"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "ao",
+      "ms": 199.2590999999993,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "b517841335d4a8d697e8077d8e5c5c198a293fccee3c3f2ba34fd1168559e460"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "curvature",
+      "ms": 24.253700000001118,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "61b42fe9feda45d7dc6e5681931f0868930e900d6077d089d93a20e2617d06dc"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "edge",
+      "ms": 22.527900000000955,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "86f831030b265672aaed44dd2c3eca54b648d66e03d2fff745b0caba6a318515"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "height",
+      "ms": 1772.1712000000007,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "4ee983e8c81c968997da59314f8a85f0fa1b168602ae93d68262adc1f8a2dfd9"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "normal",
+      "ms": 165.1489999999976,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "67a11df0b987570caa4eac4902bc145200a60a7d496f9415d5f533f5ddb9e431"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "ao",
+      "ms": 787.1153999999988,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e413956d4aca22a26b684ecff8c97bdc9810a442fdb9ee10bb0a5a1f0889d498"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "curvature",
+      "ms": 80.42339999999967,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "8409f90e0987f5035d543b7833963f5b4bdaac23f47c07ee66bc43e304421c27"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "edge",
+      "ms": 78.04089999999997,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "5f47f4570cfcf23757351315ca8b983931ac83da8721b049dd185ade4677cbce"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "height",
+      "ms": 7290.288799999998,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "be1e1611537884a97456574352202d505b106da5cb644dc477248b9676fe2fdb"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "normal",
+      "ms": 724.0419000000002,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "6cb9dd761506bf9c54abcc57b61bd1989d6b2dc3f5e7964e799a084a9e1e2762"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "ao",
+      "ms": 3527.219699999998,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "a87441ddf57bf44d877c3cedf64774d7a2a908fd0a79ff49786158d9a22d877e"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "curvature",
+      "ms": 356.1270000000004,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "abb9bd71f459c1d53d70bad9984b1b058fa72626e81f87f2f11262ec64357773"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "edge",
+      "ms": 374.874200000002,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "15e953508e4d7ebcc4e2ec9d614eee99bee8a9b9f8fdf442778d0e49eb2647de"
+    }
+  ]
+}

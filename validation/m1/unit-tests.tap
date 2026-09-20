@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Single HTML embeds runtime, parses as classic JS and builds reproducibly
+ok 1 - Single HTML embeds runtime, parses as classic JS and builds reproducibly
+  ---
+  duration_ms: 141.5847
+  type: 'test'
+  ...
+# Subtest: Static React render covers normal, advanced controls and legacy preset labels
+ok 2 - Static React render covers normal, advanced controls and legacy preset labels
+  ---
+  duration_ms: 77.009
+  type: 'test'
+  ...
+# Subtest: Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+ok 3 - Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+  ---
+  duration_ms: 27.7966
+  type: 'test'
+  ...
+# Subtest: Every saved field has a rule; defaults and all built-in presets are valid
+ok 4 - Every saved field has a rule; defaults and all built-in presets are valid
+  ---
+  duration_ms: 3.1326
+  type: 'test'
+  ...
+# Subtest: Project restore resets omitted fields, preserves complete settings and pixels
+ok 5 - Project restore resets omitted fields, preserves complete settings and pixels
+  ---
+  duration_ms: 25.2102
+  type: 'test'
+  ...
+# Subtest: Legacy preset conversion is explicit, partial and keeps storage identity
+ok 6 - Legacy preset conversion is explicit, partial and keeps storage identity
+  ---
+  duration_ms: 0.3122
+  type: 'test'
+  ...
+# Subtest: Malformed values and documents are rejected before applying any state
+ok 7 - Malformed values and documents are rejected before applying any state
+  ---
+  duration_ms: 2.2171
+  type: 'test'
+  ...
+# Subtest: All existing source branches load without DOM/React and produce finite heights
+ok 8 - All existing source branches load without DOM/React and produce finite heights
+  ---
+  duration_ms: 111.6562
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 374.5023

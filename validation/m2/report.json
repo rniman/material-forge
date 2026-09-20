@@ -1,0 +1,15 @@
+{
+  "stage": "M2",
+  "date": "2026-09-20",
+  "htmlSha256": "678d7107576c4e78122da052abbbc8aba6445cbd5d7be5d54888ded5fa6cc584",
+  "htmlBytes": 392044,
+  "testsPassed": 15,
+  "baselineComparison": {
+    "cases": 5,
+    "mapsPerCase": 5,
+    "resolution": 256,
+    "matchingHashes": 25
+  },
+  "browserExecuted": false,
+  "browserLimitation": "Prior local file URL policy denial; no workaround attempted."
+}

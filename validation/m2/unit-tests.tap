@@ -1,0 +1,104 @@
+
+> material-forge@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Single HTML embeds runtime, parses as classic JS and builds reproducibly
+ok 1 - Single HTML embeds runtime, parses as classic JS and builds reproducibly
+  ---
+  duration_ms: 138.4972
+  type: 'test'
+  ...
+# Subtest: Static React render covers normal, advanced controls and legacy preset labels
+ok 2 - Static React render covers normal, advanced controls and legacy preset labels
+  ---
+  duration_ms: 116.3352
+  type: 'test'
+  ...
+# Subtest: Five M0 recipes restored through JSON/history preserve 25 reference map hashes at 256px
+ok 3 - Five M0 recipes restored through JSON/history preserve 25 reference map hashes at 256px
+  ---
+  duration_ms: 4784.7234
+  type: 'test'
+  ...
+# Subtest: History groups a drag and multi-field event; undo, redo, branching, no-op and limit
+ok 4 - History groups a drag and multi-field event; undo, redo, branching, no-op and limit
+  ---
+  duration_ms: 4.9087
+  type: 'test'
+  ...
+# Subtest: JSON file roundtrip restores pixels; partial preset keeps omitted values; failures are atomic
+ok 5 - JSON file roundtrip restores pixels; partial preset keeps omitted values; failures are atomic
+  ---
+  duration_ms: 19.111
+  type: 'test'
+  ...
+# Subtest: Legacy storage preserves entries and key, surfaces corrupt storage and quota failures
+ok 6 - Legacy storage preserves entries and key, surfaces corrupt storage and quota failures
+  ---
+  duration_ms: 0.5501
+  type: 'test'
+  ...
+# Subtest: Numeric entry rejects empty, nonfinite, out of range and fractional integer values
+ok 7 - Numeric entry rejects empty, nonfinite, out of range and fractional integer values
+  ---
+  duration_ms: 0.3836
+  type: 'test'
+  ...
+# Subtest: JSON download builds versioned UTF-8 blob and releases URL even when click fails (mock DOM)
+ok 8 - JSON download builds versioned UTF-8 blob and releases URL even when click fails (mock DOM)
+  ---
+  duration_ms: 0.9257
+  type: 'test'
+  ...
+# Subtest: Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+ok 9 - Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+  ---
+  duration_ms: 24.2069
+  type: 'test'
+  ...
+# Subtest: PNG encoding, canvas and asynchronous download failures reject instead of hanging (mock DOM)
+ok 10 - PNG encoding, canvas and asynchronous download failures reject instead of hanging (mock DOM)
+  ---
+  duration_ms: 2.6986
+  type: 'test'
+  ...
+# Subtest: Every saved field has a rule; defaults and all built-in presets are valid
+ok 11 - Every saved field has a rule; defaults and all built-in presets are valid
+  ---
+  duration_ms: 3.6516
+  type: 'test'
+  ...
+# Subtest: Project restore resets omitted fields, preserves complete settings and pixels
+ok 12 - Project restore resets omitted fields, preserves complete settings and pixels
+  ---
+  duration_ms: 22.6663
+  type: 'test'
+  ...
+# Subtest: Legacy preset conversion is explicit, partial and keeps storage identity
+ok 13 - Legacy preset conversion is explicit, partial and keeps storage identity
+  ---
+  duration_ms: 0.3885
+  type: 'test'
+  ...
+# Subtest: Malformed values and documents are rejected before applying any state
+ok 14 - Malformed values and documents are rejected before applying any state
+  ---
+  duration_ms: 2.6465
+  type: 'test'
+  ...
+# Subtest: All existing source branches load without DOM/React and produce finite heights
+ok 15 - All existing source branches load without DOM/React and produce finite heights
+  ---
+  duration_ms: 115.6145
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4948.2776

@@ -1,0 +1,18 @@
+{
+  "stage": "Texture stabilization v4",
+  "date": "2026-09-20",
+  "htmlSha256": "6b7bad7e76516127b647b588960ee06fd92529460d3fa0945e5fccc68c836205",
+  "htmlBytes": 518345,
+  "testsPassed": 31,
+  "m0ReferenceMapHashesMatched": 102,
+  "generatorVersion": "nf-v4-stable",
+  "seamConfigurations": 840,
+  "resolutionMeasurements": 40,
+  "independentZipPngsVerified": 5,
+  "examplePngsVerified": 5,
+  "maxMeasuredPeriodError": 0,
+  "maxMeasuredSameUvMeanByteDifference": 0,
+  "browserExecuted": false,
+  "nodeWorkerExecuted": true,
+  "browserLimitation": "Prior local file URL policy denial; no workaround attempted."
+}

@@ -1,0 +1,259 @@
+{
+  "date": "2026-09-20T04:42:39.668Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "10.0.26200",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor             "
+  },
+  "method": "One timed cached-renderer call per size/map; height is reused across derived maps. Not browser/UI timing. Pixel strengths unchanged, no resolution normalization.",
+  "settings": {
+    "noiseType": "perlin",
+    "scale": 6,
+    "seed": 42,
+    "octaves": 4,
+    "lacunarity": 2,
+    "persistence": 0.5,
+    "useFbm": true,
+    "seamless": true,
+    "worleyOutput": "f1",
+    "distanceMetric": "euclidean",
+    "warpStrength": 2,
+    "warpIterations": 2,
+    "outputType": "height",
+    "normalStrength": 4,
+    "aoRadius": 4,
+    "aoIntensity": 8,
+    "curvatureStrength": 10,
+    "brightness": 0,
+    "contrast": 1,
+    "gamma": 1,
+    "useBlend": false,
+    "blendMode": "multiply",
+    "blendOpacity": 0.5,
+    "blend2Type": "worley",
+    "blend2Scale": 8,
+    "blend2Seed": 777,
+    "useColorRamp": false,
+    "colorRampPreset": "terrain",
+    "patternMortar": 0.05,
+    "patternRowOffset": 0.5,
+    "patternAngle": 0,
+    "patternLineWidth": 0.1,
+    "patternSoftness": 0,
+    "patternEdgeWidth": 0.45,
+    "patternDotSize": 0.3,
+    "filterEnabled": false,
+    "filterBlurAmt": 2,
+    "filterSharpenAmt": 0,
+    "filterUseThreshold": false,
+    "filterThreshold": 0.5,
+    "filterPosterizeSteps": 0,
+    "useChannelPack": false,
+    "packR": "height",
+    "packG": "ao",
+    "packB": "curvature",
+    "packA": "const1",
+    "packInvR": false,
+    "packInvG": false,
+    "packInvB": false,
+    "packInvA": false,
+    "resolution": "1024",
+    "channelMode": "grayscale",
+    "invert": false,
+    "textureName": ""
+  },
+  "resolution": [
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "height",
+      "ms": 110.07150000000001,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "2c05dba162797370497d77f8a8b2e1819197fbad224724cafc11ee4982a2fa85"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "normal",
+      "ms": 12.015799999999956,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e4d8e7075c2c8725cfe3a80ba64b9dcadd872edaac7f78165197e4c828878185"
+    },
+    {
+      "filterEnabled": false,
+      "size": 256,
+      "outputType": "ao",
+      "ms": 45.99599999999998,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "54188412f0b95c451c5fc2ba66f9270a3102fd43b480b4c2739309a8251e2bc4"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "height",
+      "ms": 347.0376,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "a643fe9d5d88718b414b0ad62ea5d00e8609ec16e43588c1b11832c35e5fac60"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "normal",
+      "ms": 8.361600000000067,
+      "meanChannelDifferenceVs256AtSameUV": 9.506917317708334,
+      "rgbaSha256": "dead1461a6e05003fd2c5b5eea49e3d809fc36aad4a0aed74e45f5d013539fcf"
+    },
+    {
+      "filterEnabled": false,
+      "size": 512,
+      "outputType": "ao",
+      "ms": 144.84900000000005,
+      "meanChannelDifferenceVs256AtSameUV": 11.000457763671875,
+      "rgbaSha256": "e508455eb7792d60a2e8dcc39574cf5d7cb1846b4a5f997e04352a283e33caae"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "height",
+      "ms": 1371.2609,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "973e501d790e2dcaec1d9b091077792f6fc0b229c3e311e42dcde32117d275c7"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "normal",
+      "ms": 30.422999999999774,
+      "meanChannelDifferenceVs256AtSameUV": 14.589396158854166,
+      "rgbaSha256": "1cb71097f314f14ebc21e9c678dd890f2332f9006d2b74a1655764c490c5e808"
+    },
+    {
+      "filterEnabled": false,
+      "size": 1024,
+      "outputType": "ao",
+      "ms": 539.1098999999999,
+      "meanChannelDifferenceVs256AtSameUV": 16.892990112304688,
+      "rgbaSha256": "98cdae34b8a139a9bceaf71f9deda491e21213aab6d990721523b8276affe772"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "height",
+      "ms": 5683.842199999999,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "5fcd0d5fd6145cf9c801b047e0ad3c5e78223d1f21fefa73f77a8f998f428226"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "normal",
+      "ms": 131.45219999999972,
+      "meanChannelDifferenceVs256AtSameUV": 17.054911295572918,
+      "rgbaSha256": "801f3799843d304cf239de9596cc8c4e6c7dad948cc86f5365fdfc2bccb747e5"
+    },
+    {
+      "filterEnabled": false,
+      "size": 2048,
+      "outputType": "ao",
+      "ms": 2516.852499999999,
+      "meanChannelDifferenceVs256AtSameUV": 19.915969848632812,
+      "rgbaSha256": "a3148473c676ef141aab04ec3e9e78e89a6055f9ce5cc175951d8215aa7cabbd"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "height",
+      "ms": 113.10310000000027,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "9d2411d0f780b49791318ca8795c8d15bba5cb62ab70bcab59f89368071d443a"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "normal",
+      "ms": 1.7489999999997963,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "e5e4982e3943227c8be55044eb96051f76a3425b578ff047690de92d1b23f1d8"
+    },
+    {
+      "filterEnabled": true,
+      "size": 256,
+      "outputType": "ao",
+      "ms": 48.601700000001074,
+      "meanChannelDifferenceVs256AtSameUV": 0,
+      "rgbaSha256": "a62e49c1032f179bdac91012e237feb2892c60fc0ede420e8e7797033d39b95d"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "height",
+      "ms": 420.32890000000043,
+      "meanChannelDifferenceVs256AtSameUV": 0.708404541015625,
+      "rgbaSha256": "8099f430b8acfac4664f7e1d5dbda3dde3a129ac7a53f68c0347a50234086011"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "normal",
+      "ms": 7.770999999998821,
+      "meanChannelDifferenceVs256AtSameUV": 7.9343719482421875,
+      "rgbaSha256": "ffc27cce31cddfab7f378ea9aa667c4d5d8472cff2471e7e14297a0a2837b191"
+    },
+    {
+      "filterEnabled": true,
+      "size": 512,
+      "outputType": "ao",
+      "ms": 171.6162000000004,
+      "meanChannelDifferenceVs256AtSameUV": 9.0848388671875,
+      "rgbaSha256": "c1ad685530e3ed79e118ad362b5b8f6c8eb5ee33c98a5c4029a4275ca5dcb198"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "height",
+      "ms": 1646.1947,
+      "meanChannelDifferenceVs256AtSameUV": 0.9270782470703125,
+      "rgbaSha256": "bee566374a536442df947b2ae20a89eb560d9025835fd4b63e857d4b765ddef2"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "normal",
+      "ms": 31.388199999999415,
+      "meanChannelDifferenceVs256AtSameUV": 12.411880493164062,
+      "rgbaSha256": "39ae42da26dd178519471236aab1899ce96c3c357388a5906b8261de2b8238de"
+    },
+    {
+      "filterEnabled": true,
+      "size": 1024,
+      "outputType": "ao",
+      "ms": 669.2119999999995,
+      "meanChannelDifferenceVs256AtSameUV": 14.432998657226562,
+      "rgbaSha256": "f570983a25d673c0f925b8ab9dea52de617c6e3f5188d9c30b7fe295c2bc7aec"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "height",
+      "ms": 6556.267400000002,
+      "meanChannelDifferenceVs256AtSameUV": 0.9852752685546875,
+      "rgbaSha256": "9d467245ee9a366b55eaa0c52622f4261a9ec27c79dbd984f0d64ce5478c11d4"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "normal",
+      "ms": 122.1355999999978,
+      "meanChannelDifferenceVs256AtSameUV": 14.686701456705729,
+      "rgbaSha256": "60ae44c41c715c071ac625eaea3bfc9022d7462d2a2ba154ba8ca6a7c9f236a4"
+    },
+    {
+      "filterEnabled": true,
+      "size": 2048,
+      "outputType": "ao",
+      "ms": 2719.3809,
+      "meanChannelDifferenceVs256AtSameUV": 17.362457275390625,
+      "rgbaSha256": "b1430a576151747303848b60f894baabe37af099cb31ab112b178b3bf025b380"
+    }
+  ]
+}

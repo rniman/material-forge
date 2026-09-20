@@ -1,0 +1,30 @@
+import { DEFAULTS } from '../settings/defaults.js';
+
+const example=(id,title,patch,role,controls,direction,steps,limits)=>({id,title,settings:{...DEFAULTS,...patch,textureName:id,resolution:'1024'},role,controls,direction,steps,limits});
+export const EXAMPLES=[
+  example('dissolve','디졸브 (Dissolve)',{noiseType:'perlin',seed:42,scale:6,octaves:5,persistence:0.45,seamless:true},
+    '셰이더의 진행도와 비교할 연속 마스크를 만듭니다.',['scale','contrast','seed'],
+    'Scale을 높이면 조각이 작아지고 Contrast를 높이면 밝고 어두운 영역이 분명해집니다.',
+    ['예제를 적용하고 Height의 분포를 확인합니다.','Seed와 Contrast를 바꿔 덩어리를 조절합니다.','Height를 출력해 셰이더에서 진행도와 비교합니다.'],
+    'Threshold를 미리 켜면 연속 값이 사라집니다. 애니메이션·디졸브 셰이더는 포함하지 않습니다.'),
+  example('lava','용암 (Lava)',{noiseType:'domainWarp',seed:82,scale:4,warpStrength:2,warpIterations:2,octaves:3,useColorRamp:true,colorRampPreset:'lava',contrast:1.8,gamma:0.7},
+    '좌표 왜곡과 높이 색 변환으로 흐르는 무늬를 만듭니다.',['scale','warpStrength','warpIterations'],
+    'Warp Strength·Iterations를 높이면 더 휘어지고 계산량도 늘어납니다.',
+    ['Color Ramp 결과에서 밝은 흐름을 찾습니다.','Warp Strength를 조절하고 Normal과 비교합니다.','Color Ramp·Height·Normal을 ZIP으로 출력합니다.'],
+    '발광·온도·물리적 Base Color가 아닙니다. 이 예제는 Seamless를 끈 상태로 시작합니다.'),
+  example('ice-cracks','얼음 균열 (Ice)',{noiseType:'worley',seed:317,scale:10,worleyOutput:'f2-f1',useFbm:false,invert:true,filterEnabled:true,filterUseThreshold:true,filterThreshold:0.08,seamless:true},
+    '셀 거리 차이를 균열 마스크로 사용합니다.',['scale','filterThreshold','invert'],
+    'Scale을 높이면 셀이 작아집니다. 반전된 이 예제에서는 Threshold를 높이면 흰 균열이 넓어집니다.',
+    ['Height와 R 채널을 확인합니다.','밝은 쪽과 어두운 쪽 중 균열로 쓸 방향을 결정합니다.','필요하면 Invert 후 Height·Normal을 출력합니다.'],
+    '투명도·굴절·얼음 재질은 생성하지 않습니다. 안정화 v4의 Seamless는 옥타브별 셀 수를 정수로 올림합니다.'),
+  example('brick','벽돌 텍스처 (Brick)',{noiseType:'brick',seed:42,scale:6,patternMortar:0.06,patternRowOffset:0.5,useBlend:true,blend2Type:'perlin',blend2Scale:12,blendMode:'multiply',blendOpacity:0.3,seamless:true},
+    '벽돌·줄눈 높이와 표면 변화를 확인합니다.',['scale','patternMortar','patternRowOffset','blendOpacity'],
+    'Mortar Width를 높이면 줄눈이 넓어집니다. Multiply 합성이 밝은 벽돌에 표면 변화를 더합니다.',
+    ['2×2 타일 보기로 줄눈 연결을 확인합니다.','Height·Normal·AO를 차례로 비교합니다.','같은 설정의 맵을 ZIP으로 저장합니다.'],
+    '기존 Brick Wall 프리셋과 달리 Multiply를 사용합니다. 완성 재질이 아니며 Seamless 경계 혼합으로 홀수 Scale·Row Offset에 따라 겹친 줄이 나타날 수 있습니다.'),
+  example('stone','돌 표면 (Stone)',{noiseType:'worley',seed:812,scale:8,worleyOutput:'f1',octaves:3,useBlend:true,blend2Type:'perlin',blend2Scale:16,blendMode:'multiply',blendOpacity:0.45,contrast:1.3,seamless:true},
+    '셀 구조와 작은 노이즈를 섞어 돌 같은 높이를 만듭니다.',['scale','blend2Scale','blendOpacity'],
+    'Layer 2 Scale을 높이면 표면 결이 작아지고 Blend Opacity를 높이면 합성 영향이 커집니다.',
+    ['높이의 큰 셀과 작은 결을 구분합니다.','Layer Blend에서 강도를 조절합니다.','Height·Normal·AO를 출력해 조명 아래에서 확인합니다.'],
+    '광물·Roughness·Base Color를 생성하지 않습니다. 작은 표면 결과 파생 맵은 해상도에 따라 달라집니다.'),
+];

@@ -1,0 +1,3492 @@
+{
+  "capturedAt": "2026-09-20T06:10:04.707Z",
+  "sourceSha256": "e3c4c49ffed428ec3106a145d3b7978487f03c611c325961813ba2d06f1a4cd2",
+  "fixtureSha256": "5420548351e43695ff35c5cf3b3e0a54a7cfcd70bf72778a3d6b9f98baf130e8",
+  "environment": {
+    "runtime": "v22.15.0",
+    "v8": "12.4.254.21-node.24",
+    "os": "Windows_NT",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor             ",
+    "logicalProcessors": 12,
+    "memoryGiB": 32,
+    "browser": "not executed: local file URL blocked by browser tool policy"
+  },
+  "method": "One untimed 64px warm-up per case; two timed render calls per entry, in one Node process. PNG encoding, file IO and hashing excluded. Not browser/UI/export timing.",
+  "outputs": [
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "height",
+      "filename": "perlin-256-height.png",
+      "renderMs": [
+        78.94240000000002,
+        75.80449999999999
+      ],
+      "rgbaSha256": "2c05dba162797370497d77f8a8b2e1819197fbad224724cafc11ee4982a2fa85",
+      "pngSha256": "8478507c9ae5ca85287f4e377cbe41a9d1b64ce284d11d86bafe96b4ae3ce786",
+      "bytes": 46804
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "normal",
+      "filename": "perlin-256-normal.png",
+      "renderMs": [
+        89.04809999999998,
+        87.44670000000002
+      ],
+      "rgbaSha256": "e4d8e7075c2c8725cfe3a80ba64b9dcadd872edaac7f78165197e4c828878185",
+      "pngSha256": "36dc42d05bec71683b3801e4fd5c5f63b9ede179e14a46f6a13f56ed982bf261",
+      "bytes": 182922
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "ao",
+      "filename": "perlin-256-ao.png",
+      "renderMs": [
+        128.54899999999998,
+        124.87950000000001
+      ],
+      "rgbaSha256": "54188412f0b95c451c5fc2ba66f9270a3102fd43b480b4c2739309a8251e2bc4",
+      "pngSha256": "02ff7fbc5e760797c4037d5bc5518f8659def81dd6056e05f26421ad8f87fdd2",
+      "bytes": 59754
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "curvature",
+      "filename": "perlin-256-curvature.png",
+      "renderMs": [
+        86.78920000000005,
+        75.21249999999998
+      ],
+      "rgbaSha256": "9e8afa43d0df9991f2fffdfdf38a8b54a8ce7ea6f4fb499efba8ad7d31c1dda1",
+      "pngSha256": "0310f1ec7879fe20f2997bed26881c8f00d1dfc0b4b31f830bea984216d38632",
+      "bytes": 67886
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "edge",
+      "filename": "perlin-256-edge.png",
+      "renderMs": [
+        81.14880000000005,
+        84.57799999999997
+      ],
+      "rgbaSha256": "82c0d3cc65f8d380b98a9963988efa038ecdadb322b11edd2dad6057c1bc46f6",
+      "pngSha256": "cbded1b992206a7a6707f1451ae62fa8df03f01c751d4679e79653ae205b52b7",
+      "bytes": 49309
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "colorRamp",
+      "filename": "perlin-256-colorRamp.png",
+      "renderMs": [
+        92.34030000000007,
+        76.20170000000007
+      ],
+      "rgbaSha256": "dfa0ed576d170f6da998ab36dc14b8072a0bb772725eb2c46feaab80d6593179",
+      "pngSha256": "c73adf947f6418ef057e1d5665ac816605b84d284707d62577864a98c438f4b5",
+      "bytes": 59694
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "height-inverted",
+      "filename": "perlin-256-height-inverted.png",
+      "renderMs": [
+        78.48540000000003,
+        77.95220000000018
+      ],
+      "rgbaSha256": "a8a68600b5887275220398e0415da22e7db05b940da88e14fc75c4ff6667b40e",
+      "pngSha256": "33b8e79fa181fbe37ec2aed5f231ef46713cec1a7a308b172e58528bba480760",
+      "bytes": 46796
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "normal-inverted",
+      "filename": "perlin-256-normal-inverted.png",
+      "renderMs": [
+        95.13270000000011,
+        86.78549999999996
+      ],
+      "rgbaSha256": "34dae33a9319de9bc92e48093958eafa6cc3cc0517e6feb2c90ae29c6855d4df",
+      "pngSha256": "f2e5580d11014b114080432c3af24b4b037ddda31878a0ca5f5a4ec33bb509df",
+      "bytes": 182972
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "ao-inverted",
+      "filename": "perlin-256-ao-inverted.png",
+      "renderMs": [
+        113.14809999999989,
+        118.07829999999967
+      ],
+      "rgbaSha256": "cb869c92488346c5c6ba4263a7a8fc9b9d9739e89f12e8b5f732fef285d20924",
+      "pngSha256": "39dcbd40fc553755490348cb856d26b8d99790e36858dee4dbe23300a6e03fbb",
+      "bytes": 59625
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "curvature-inverted",
+      "filename": "perlin-256-curvature-inverted.png",
+      "renderMs": [
+        76.78380000000016,
+        86.04170000000022
+      ],
+      "rgbaSha256": "3171148e580289b2150aa4c213ae4d2dc65126d338878dee8cc27350d546988f",
+      "pngSha256": "c5f68facef45dcf514bc2fbb11053a85c98a0cceac72df6bbe028b25706e4dfa",
+      "bytes": 67885
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "edge-inverted",
+      "filename": "perlin-256-edge-inverted.png",
+      "renderMs": [
+        80.85689999999977,
+        86.88909999999987
+      ],
+      "rgbaSha256": "2508991ce5d01e5240d63b03479795430283c359098b5c070680a4e37201d6db",
+      "pngSha256": "11910001ae96afd65eefa90283331ff00e2f76687fcb811ba0547c3c1410842e",
+      "bytes": 49933
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "colorRamp-inverted",
+      "filename": "perlin-256-colorRamp-inverted.png",
+      "renderMs": [
+        77.18730000000005,
+        94.60770000000002
+      ],
+      "rgbaSha256": "a67e808ac0152e3e01e13cb45c46d7bbc42a5a296f47088d63166eb8dc0879c1",
+      "pngSha256": "f402000859b7539ec67690578e5f39d712f068b59074ea70a4ffc44f91c8e5a1",
+      "bytes": 58472
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "rgba",
+      "filename": "perlin-256-rgba.png",
+      "renderMs": [
+        429.9818,
+        411.94399999999996
+      ],
+      "rgbaSha256": "52d1bece4b468c31d6dc32d2e1a52718e309677d9a715719a2cc42d4a1d24e19",
+      "pngSha256": "193acbb339a6d630b338444d16679811208978f8a9076ac750f16e3347c7cb08",
+      "bytes": 213614
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "rgba-inverted",
+      "filename": "perlin-256-rgba-inverted.png",
+      "renderMs": [
+        420.08579999999984,
+        405.35069999999996
+      ],
+      "rgbaSha256": "154e6f17f102af2339c0ff47285dbb23b7e7f6e1c490aa7d517405ffdd54479f",
+      "pngSha256": "a47db4d17b1940f34b2902c5c8cd34bc748b1e3cdefa167e0f3537f6e417a40b",
+      "bytes": 213615
+    },
+    {
+      "id": "perlin",
+      "size": 256,
+      "kind": "packed",
+      "filename": "perlin-256-packed.png",
+      "renderMs": [
+        197.77520000000004,
+        199.54730000000018
+      ],
+      "rgbaSha256": "66c40ff8751366de187de7518c64c163788874030efbeaf04d5718dcb077beaa",
+      "pngSha256": "946df4320be9551084c5d3058ee4c655b5a9fbb941f1f27c96701837a50c9fd0",
+      "bytes": 187654
+    },
+    {
+      "id": "perlin",
+      "size": 512,
+      "kind": "height",
+      "filename": "perlin-512-height.png",
+      "renderMs": [
+        431.4427999999998,
+        409.3083999999999
+      ],
+      "rgbaSha256": "a643fe9d5d88718b414b0ad62ea5d00e8609ec16e43588c1b11832c35e5fac60",
+      "pngSha256": "c2f58b1d3d0d0349b595e9bf29fe5639c04827cc63d9f1e4ce43bf07c5939724",
+      "bytes": 122796
+    },
+    {
+      "id": "perlin",
+      "size": 512,
+      "kind": "normal",
+      "filename": "perlin-512-normal.png",
+      "renderMs": [
+        473.33620000000064,
+        452.35410000000047
+      ],
+      "rgbaSha256": "dead1461a6e05003fd2c5b5eea49e3d809fc36aad4a0aed74e45f5d013539fcf",
+      "pngSha256": "c61eb941729913c7118e0642ef8d5b5ca61430982fd63dae27963737f30d4886",
+      "bytes": 545923
+    },
+    {
+      "id": "perlin",
+      "size": 512,
+      "kind": "ao",
+      "filename": "perlin-512-ao.png",
+      "renderMs": [
+        604.3451999999997,
+        596.3159999999989
+      ],
+      "rgbaSha256": "e508455eb7792d60a2e8dcc39574cf5d7cb1846b4a5f997e04352a283e33caae",
+      "pngSha256": "b42c2d33c5d9e917ecaee69afdea18c9447fe808fedc7259cecb4ecb104f837f",
+      "bytes": 140592
+    },
+    {
+      "id": "perlin",
+      "size": 1024,
+      "kind": "height",
+      "filename": "perlin-1024-height.png",
+      "renderMs": [
+        1597.6747999999989,
+        1552.3262000000013
+      ],
+      "rgbaSha256": "973e501d790e2dcaec1d9b091077792f6fc0b229c3e311e42dcde32117d275c7",
+      "pngSha256": "fd4c5b32e352cef0da0f46aa9b9ab691dc0099abbf998ebd0d1304941365d092",
+      "bytes": 307669
+    },
+    {
+      "id": "perlin",
+      "size": 1024,
+      "kind": "normal",
+      "filename": "perlin-1024-normal.png",
+      "renderMs": [
+        1548.4588999999996,
+        1460.8765999999996
+      ],
+      "rgbaSha256": "1cb71097f314f14ebc21e9c678dd890f2332f9006d2b74a1655764c490c5e808",
+      "pngSha256": "9fb4f57213a030d74a5c7a0780e12f45ccc2d237720415b4bd231e22f8cc04cd",
+      "bytes": 1153781
+    },
+    {
+      "id": "perlin",
+      "size": 1024,
+      "kind": "ao",
+      "filename": "perlin-1024-ao.png",
+      "renderMs": [
+        2360.6078000000016,
+        2450.0629999999983
+      ],
+      "rgbaSha256": "98cdae34b8a139a9bceaf71f9deda491e21213aab6d990721523b8276affe772",
+      "pngSha256": "6bed37593741741b5177567817a48ee9710ff826b52f8ff487f0cf25b8c33b7c",
+      "bytes": 274312
+    },
+    {
+      "id": "perlin",
+      "size": 2048,
+      "kind": "height",
+      "filename": "perlin-2048-height.png",
+      "renderMs": [
+        6556.209000000003,
+        6373.852700000003
+      ],
+      "rgbaSha256": "5fcd0d5fd6145cf9c801b047e0ad3c5e78223d1f21fefa73f77a8f998f428226",
+      "pngSha256": "327fe741b0bc92705750fe24a3dfddd10deae069d1cc2f9e4ba1b8c5c20407c0",
+      "bytes": 761059
+    },
+    {
+      "id": "perlin",
+      "size": 2048,
+      "kind": "normal",
+      "filename": "perlin-2048-normal.png",
+      "renderMs": [
+        6687.0916,
+        6987.615599999997
+      ],
+      "rgbaSha256": "801f3799843d304cf239de9596cc8c4e6c7dad948cc86f5365fdfc2bccb747e5",
+      "pngSha256": "fd6dff00539436aa9b15dee4039c28b09c48c8b4e485efd08408a0366582e32c",
+      "bytes": 1538146
+    },
+    {
+      "id": "perlin",
+      "size": 2048,
+      "kind": "ao",
+      "filename": "perlin-2048-ao.png",
+      "renderMs": [
+        9650.2304,
+        9780.291199999992
+      ],
+      "rgbaSha256": "a3148473c676ef141aab04ec3e9e78e89a6055f9ce5cc175951d8215aa7cabbd",
+      "pngSha256": "78154d4d27eddd83a2e536b35aa2f71b4418f420596289b90200615156d7ee6d",
+      "bytes": 497182
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "height",
+      "filename": "domain-warp-256-height.png",
+      "renderMs": [
+        430.6235999999917,
+        379.85980000000563
+      ],
+      "rgbaSha256": "f0c64501afcb0a349827ee1147b4ba8428a44c90ac85b2ade9d78c02a8ca1f84",
+      "pngSha256": "091d3e1cdc29bd44787aff0ac2c2da41c6493c5b85190e83eafc936ddfbcf028",
+      "bytes": 69395
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "normal",
+      "filename": "domain-warp-256-normal.png",
+      "renderMs": [
+        481.5764999999956,
+        480.8338999999978
+      ],
+      "rgbaSha256": "05420dc585156a794d41b072d8c6612daebce5b568387a23bc0574410b12246a",
+      "pngSha256": "b6293a36458e80d8f8bcc7c70d7cfe30052f0070c1591ffddc3e12420ebc78cd",
+      "bytes": 213688
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "ao",
+      "filename": "domain-warp-256-ao.png",
+      "renderMs": [
+        522.0946999999869,
+        511.89310000000114
+      ],
+      "rgbaSha256": "2c04657b3f28828c678ced8060857ab0335d6237a16158d4d33663e3964181ab",
+      "pngSha256": "29b0e5666dc88cb30fd137cca7770d328540240e70826600a43dd760a506f2f5",
+      "bytes": 86988
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "curvature",
+      "filename": "domain-warp-256-curvature.png",
+      "renderMs": [
+        479.74929999999586,
+        489.2592000000004
+      ],
+      "rgbaSha256": "60ee99fa25e5ad449d057d542cf058a5c4c8d70c171ad42b6471639416feb927",
+      "pngSha256": "6fe426a5abc84eb05862a998733eae899f6590750fa0038161fe82b622961078",
+      "bytes": 74296
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "edge",
+      "filename": "domain-warp-256-edge.png",
+      "renderMs": [
+        485.7161999999953,
+        465.81960000000254
+      ],
+      "rgbaSha256": "4db48f5885519a71e2275438baec2c928116a42f4b42d595a708037d78a443ad",
+      "pngSha256": "ab4cdf2b150870d765f5e024cb65b9f4d07e82e405284a354fdc714d8b34ec3d",
+      "bytes": 51478
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "colorRamp",
+      "filename": "domain-warp-256-colorRamp.png",
+      "renderMs": [
+        489.8665000000037,
+        569.2965999999869
+      ],
+      "rgbaSha256": "0ab6364a6f168e780783e9c912a3f1d7194e56d2eed9b8683c1eb946ae85f390",
+      "pngSha256": "b4e70a562616c89806d5aa71be2a3a6902cae7a75aa6b13a3ba778672aaaa096",
+      "bytes": 84880
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "height-inverted",
+      "filename": "domain-warp-256-height-inverted.png",
+      "renderMs": [
+        501.1826000000001,
+        474.80479999999807
+      ],
+      "rgbaSha256": "0db8d88f9d98310fc007404ec4ac4aeba286bc098619e353069b3af60e1f9455",
+      "pngSha256": "964384d56d4b5f84af8d732f3d6780ddfb9abf8789c99eadd39dfef2d588a961",
+      "bytes": 69396
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "normal-inverted",
+      "filename": "domain-warp-256-normal-inverted.png",
+      "renderMs": [
+        458.7859000000026,
+        468.867900000012
+      ],
+      "rgbaSha256": "1f67f8d71d212085a11c6e789942af8e4fbcebbe74b0079f339ffc3e5b257d10",
+      "pngSha256": "76808e17fb72e94c627bda1c6980f5abf47758640add8606b78eb9547618345e",
+      "bytes": 213531
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "ao-inverted",
+      "filename": "domain-warp-256-ao-inverted.png",
+      "renderMs": [
+        535.0572000000102,
+        534.295299999998
+      ],
+      "rgbaSha256": "5f0225445cf1d36325770f1c2174022f5f022806321dcaa66d9e7ac18b9cf87a",
+      "pngSha256": "0ddf741f5212048c668bba2a9f730b2976b9523c474231c4ed69e2633c8255d4",
+      "bytes": 86756
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "curvature-inverted",
+      "filename": "domain-warp-256-curvature-inverted.png",
+      "renderMs": [
+        478.6600000000035,
+        472.627800000002
+      ],
+      "rgbaSha256": "6f8fcd4ee07242fb9a03cbbfbddd2220a1443100a093353fc4599d1f9ac41624",
+      "pngSha256": "e83348f85800819634ac61ff999f121c84d94b10755617ed6bd1d8d718510ee6",
+      "bytes": 74299
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "edge-inverted",
+      "filename": "domain-warp-256-edge-inverted.png",
+      "renderMs": [
+        458.83420000001206,
+        496.280700000003
+      ],
+      "rgbaSha256": "9c03a33aa4db4ca6528d707624497c6e5fe359db6ad6b29cb85ce7ed61db52d9",
+      "pngSha256": "9e3508a7a6b400b8eff32e0d819b76c4a0b92d88cacb8a1303fd0cad2796df58",
+      "bytes": 51496
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "colorRamp-inverted",
+      "filename": "domain-warp-256-colorRamp-inverted.png",
+      "renderMs": [
+        472.7792000000045,
+        478.9230000000098
+      ],
+      "rgbaSha256": "67b2cf5e739f9ea3fea8cf68a9b1514fd0ae5c61d40c13bfb8882ae7ad0842c0",
+      "pngSha256": "114d771dd3d53b13832348461b928a83173a32350aff702c7b13e0bf15020d49",
+      "bytes": 84656
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "rgba",
+      "filename": "domain-warp-256-rgba.png",
+      "renderMs": [
+        1841.2373999999982,
+        1879.258400000006
+      ],
+      "rgbaSha256": "24d90a56c9370e435b12bdb121063c6f016d25af6d1632eb5d081fdfb3ce418e",
+      "pngSha256": "74871e7312f7f67b352bc15b25b1c6a94b4607c9c6b8b88b43c87b2ad3834eb1",
+      "bytes": 215081
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "rgba-inverted",
+      "filename": "domain-warp-256-rgba-inverted.png",
+      "renderMs": [
+        1884.7338000000018,
+        1904.954899999997
+      ],
+      "rgbaSha256": "f6686916bf7a8553935adf5d26cc841b2b37b24b04972633e6e38e265b4bc80a",
+      "pngSha256": "6dd2cd30047b8079c2d36b8ef5294105785dd949fd4d915a090fc46ffcd76e6c",
+      "bytes": 215075
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "kind": "packed",
+      "filename": "domain-warp-256-packed.png",
+      "renderMs": [
+        516.8229999999894,
+        527.6779999999999
+      ],
+      "rgbaSha256": "99ac85a24f9e6dc376f733077aeeb8b2d78115c7eeb4cfcaa9146afeb79986bb",
+      "pngSha256": "6ead693eb4142ea08c2bea00a8ff942d87091f2a2409de7ac107267ee74d54a0",
+      "bytes": 218049
+    },
+    {
+      "id": "domain-warp",
+      "size": 512,
+      "kind": "height",
+      "filename": "domain-warp-512-height.png",
+      "renderMs": [
+        1668.1601000000082,
+        1504.7727000000014
+      ],
+      "rgbaSha256": "24d84b381797e4ea31b0c8cdc55041acb945d313e1ae3472b668adba161a9116",
+      "pngSha256": "284401ccb7c5b891c17c4b28f7cc613b47e3d4518a889cb5e80e28b9b97aeeef",
+      "bytes": 246590
+    },
+    {
+      "id": "domain-warp",
+      "size": 1024,
+      "kind": "height",
+      "filename": "domain-warp-1024-height.png",
+      "renderMs": [
+        7564.893299999996,
+        7448.289199999999
+      ],
+      "rgbaSha256": "b0b3d3151642e378ba8ed66a61ff4dcfa9244eb99054c8a4b6c600861d5e9f03",
+      "pngSha256": "631a339655ba0754fcd597effd13cde46f27ef41b00adf58021df87c9ddd2add",
+      "bytes": 813717
+    },
+    {
+      "id": "domain-warp",
+      "size": 2048,
+      "kind": "height",
+      "filename": "domain-warp-2048-height.png",
+      "renderMs": [
+        26516.521100000013,
+        28899.7727
+      ],
+      "rgbaSha256": "e3604813ad59048e6b91761b778f44ccb92fe39517314dd0ebf48f789282bbb9",
+      "pngSha256": "0129cb43b3f0f9125825a9a846ba43fe9d75d022754da890d2778b96083f0a54",
+      "bytes": 2370275
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "height",
+      "filename": "worley-256-height.png",
+      "renderMs": [
+        56.51830000002519,
+        50.32339999999385
+      ],
+      "rgbaSha256": "338b2c6a914b6590ed4db5516f1980e2cf96736efd538758729ad70b73eccd2c",
+      "pngSha256": "d09245790ba2b66c6cb2c38d0409a588f3b549ecc77b871d1d474f6d3cac2d14",
+      "bytes": 66084
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "normal",
+      "filename": "worley-256-normal.png",
+      "renderMs": [
+        69.17299999998068,
+        57.389500000019325
+      ],
+      "rgbaSha256": "d3e3096203c700d48ba975b8faabad2170e481250c63293e4961f19c0170f656",
+      "pngSha256": "92b966d00e15cf7cb0c813041db37deed731e9b965961fe80c2fd29fd7eebbe4",
+      "bytes": 211644
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "ao",
+      "filename": "worley-256-ao.png",
+      "renderMs": [
+        111.63240000000224,
+        114.94980000000214
+      ],
+      "rgbaSha256": "aeed4957e94f6941c866ca8d861940a6873b7925d20dc3eb4c84c2c4627308eb",
+      "pngSha256": "1c094d98569c4f813c948f4ebc91a8564b9c8e06d1eb4f3cf07bfd94b7509a9a",
+      "bytes": 78660
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "curvature",
+      "filename": "worley-256-curvature.png",
+      "renderMs": [
+        63.27909999998519,
+        59.65359999999055
+      ],
+      "rgbaSha256": "f62e588e940f566c47465d4997575550987e064ecb7b97a92f4c3855ecdd7b3f",
+      "pngSha256": "c21a93f73a2e37eca0c385892fc37a5894b899137de17229c2b2a8c2a6ad77c2",
+      "bytes": 89857
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "edge",
+      "filename": "worley-256-edge.png",
+      "renderMs": [
+        59.67009999998845,
+        57.76379999998608
+      ],
+      "rgbaSha256": "94330721fd004ff915ec5e2ed1c9edfde78ff1eccecb4323c3b16c66ef5b1c59",
+      "pngSha256": "42770af5cd01698523f0d13bb5e0c3a61050ec434a7f49d29a8b7eebf1fb253a",
+      "bytes": 71261
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "colorRamp",
+      "filename": "worley-256-colorRamp.png",
+      "renderMs": [
+        62.4261000000115,
+        64.8347000000067
+      ],
+      "rgbaSha256": "c3bdc5f8546c16c3e40c98b4ea0f2942399995ee5d063e747b2a00b165483576",
+      "pngSha256": "518ed6e9de8db62d7ff6c33c182992992eafcfd42786cd0ad188979989148fcf",
+      "bytes": 83639
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "height-inverted",
+      "filename": "worley-256-height-inverted.png",
+      "renderMs": [
+        48.663300000014715,
+        54.14669999998296
+      ],
+      "rgbaSha256": "0e10d0c8e80644d9ff882fc00a5f6b75c70c698e0438b4b5e91b0daee81793b8",
+      "pngSha256": "a4318598363e029e56578a60718a822c2b397e52d6d0a56a62bdfd6d143c75cb",
+      "bytes": 66074
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "normal-inverted",
+      "filename": "worley-256-normal-inverted.png",
+      "renderMs": [
+        65.25760000001173,
+        66.637000000017
+      ],
+      "rgbaSha256": "4bb2e3b2bf70657a1774e6120417ac3208681674bb6a841a01b95ac09fca91e9",
+      "pngSha256": "b3dec75a85d83117f0cd4dd8b3c465adaa1b7b51fb46e63652a8243b3dd2904e",
+      "bytes": 211300
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "ao-inverted",
+      "filename": "worley-256-ao-inverted.png",
+      "renderMs": [
+        109.4089999999851,
+        112.54079999998794
+      ],
+      "rgbaSha256": "754af7827da03f907296281731fa8939e7ddc19520bb25e41debb27ec2e17a39",
+      "pngSha256": "7929db657d52bc4656416b61a5686988bfc39d9a4c376d7e9fb1674533b75e1f",
+      "bytes": 78503
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "curvature-inverted",
+      "filename": "worley-256-curvature-inverted.png",
+      "renderMs": [
+        57.57589999999618,
+        61.10560000000987
+      ],
+      "rgbaSha256": "084112201743196916bd16daab6899e162858cdba13354cc89498ead47034f8e",
+      "pngSha256": "d9c5e64eab809c7b8bfe18a6709bd592e8d9422f898dc4b8fc9436c8aa108bfc",
+      "bytes": 89759
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "edge-inverted",
+      "filename": "worley-256-edge-inverted.png",
+      "renderMs": [
+        61.60390000001644,
+        56.55630000002566
+      ],
+      "rgbaSha256": "712038a079d860cc04743d435a589b10f2b00d7dad8d18eb9ce58726d438cdaa",
+      "pngSha256": "6c9ecf5c936e18863c076867edca93e71975b2f95fdfb2482e870cb222f3d355",
+      "bytes": 71234
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "colorRamp-inverted",
+      "filename": "worley-256-colorRamp-inverted.png",
+      "renderMs": [
+        60.1131999999925,
+        55.32990000001155
+      ],
+      "rgbaSha256": "418261466799804b93d1b4826019005eb4b61594aea7b4f1e7c7746c46b19a69",
+      "pngSha256": "3d01bff348ef2c2cc2e183c9a49381c0b8df2551082555aca16bf00fab6a47e4",
+      "bytes": 86016
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "rgba",
+      "filename": "worley-256-rgba.png",
+      "renderMs": [
+        218.47260000000824,
+        215
+      ],
+      "rgbaSha256": "58e7b19bac913e60115421a963c3a3023db6966da8342682d51b0f8ea432bd6e",
+      "pngSha256": "cc5039cef92d7149d875f156b1cb65c03bf28940ac7f2578466b86fbeea9eafa",
+      "bytes": 232527
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "rgba-inverted",
+      "filename": "worley-256-rgba-inverted.png",
+      "renderMs": [
+        215.29770000002463,
+        218.91680000000633
+      ],
+      "rgbaSha256": "d1d3b86b55b97be52a2a7dca3db988b2b9f1e058a2ef9d7d4ab08a7d3bc82a68",
+      "pngSha256": "c6ca7cd02bf88e6fa9ec0807f57974205002d7b80c7bde771560974eca6e07cb",
+      "bytes": 232543
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "kind": "packed",
+      "filename": "worley-256-packed.png",
+      "renderMs": [
+        123.96460000000661,
+        122.56320000000414
+      ],
+      "rgbaSha256": "d85166587336edaf56af6de90fc018c9e60e0858fd78b0c218b875d8ac4d87c4",
+      "pngSha256": "a57a0cfc241a637320d4d4af7be8b1cb1733f196964c21cc3cf2fe1cf436c3fe",
+      "bytes": 216523
+    },
+    {
+      "id": "worley",
+      "size": 512,
+      "kind": "height",
+      "filename": "worley-512-height.png",
+      "renderMs": [
+        212.34960000001593,
+        216.0564000000013
+      ],
+      "rgbaSha256": "b1709c789ef76be151d0460477144f63ee4b5e64edb245a5509d4a8e20742017",
+      "pngSha256": "bc20c63716d91a0c2c8e05656814519422ff7deea6c18d4abfb957eea9bcad0e",
+      "bytes": 194491
+    },
+    {
+      "id": "worley",
+      "size": 1024,
+      "kind": "height",
+      "filename": "worley-1024-height.png",
+      "renderMs": [
+        832.3738000000012,
+        828.3023999999859
+      ],
+      "rgbaSha256": "3e110c990ab3a5462e7cf515d6fb56f00005c4d4e2f5dd001670c9791169b9f0",
+      "pngSha256": "00f6f79c768942932391f10b7df0909a22c7f544b701728f18c5af22c141e981",
+      "bytes": 507618
+    },
+    {
+      "id": "worley",
+      "size": 2048,
+      "kind": "height",
+      "filename": "worley-2048-height.png",
+      "renderMs": [
+        2841.0530000000144,
+        3249.4577999999747
+      ],
+      "rgbaSha256": "feb58a16553ddbd6dbde29453dfa1373c57d23b4a831b168b8bd5f94ff031737",
+      "pngSha256": "fc6861b44189aa99634a350fa8ad4300c47efa8cfba2f54753326fff0ae3b6db",
+      "bytes": 1290940
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "height",
+      "filename": "brick-256-height.png",
+      "renderMs": [
+        107.23429999998189,
+        94.75190000000293
+      ],
+      "rgbaSha256": "878d6e8016d2f4f93306b20be08f8c336a7feb90aa7792d2e70e41587e4726cf",
+      "pngSha256": "34028e098dae2c7e82c8e52af2818b096fd5dde9e9b48c1e8d31b2f5f8b66a9b",
+      "bytes": 2711
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "normal",
+      "filename": "brick-256-normal.png",
+      "renderMs": [
+        105.06429999999818,
+        117.69189999997616
+      ],
+      "rgbaSha256": "b518a8ac4e7af318360abf8570713c6ac4966ae25eb143abfcb77d70a222e185",
+      "pngSha256": "eb81b58eff50cf7de5f29e7a3c81ef321f719a5b33a530a2b13e2be18ce1e6e9",
+      "bytes": 2907
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "ao",
+      "filename": "brick-256-ao.png",
+      "renderMs": [
+        153.67659999997704,
+        146.37099999998463
+      ],
+      "rgbaSha256": "878d6e8016d2f4f93306b20be08f8c336a7feb90aa7792d2e70e41587e4726cf",
+      "pngSha256": "34028e098dae2c7e82c8e52af2818b096fd5dde9e9b48c1e8d31b2f5f8b66a9b",
+      "bytes": 2711
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "curvature",
+      "filename": "brick-256-curvature.png",
+      "renderMs": [
+        117.67480000000796,
+        114.0570000000007
+      ],
+      "rgbaSha256": "f3ed085cddb654a9a9b08d57db42ffa22e1b452d242bd2d72b528edcd302aba9",
+      "pngSha256": "92535d5a929d48a409a4ef53797ad1c3b22c60bdf539386406ee4201e8eb77bb",
+      "bytes": 2550
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "edge",
+      "filename": "brick-256-edge.png",
+      "renderMs": [
+        106.47099999999045,
+        102.6475999999966
+      ],
+      "rgbaSha256": "6fdbf0b23f8d4cd89a1c4474255dfa919ab5f771d051fe05e8d31bd9284bc856",
+      "pngSha256": "070519aecf9fe0f8d7509e9315971c465031db59680186338fb8034126693b1c",
+      "bytes": 2591
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "colorRamp",
+      "filename": "brick-256-colorRamp.png",
+      "renderMs": [
+        108.9941000000108,
+        104.98629999998957
+      ],
+      "rgbaSha256": "9f35b34eb5aa05b03d78cc5299ddee52c734d79956a0e9d4e8e5e3d705849bfe",
+      "pngSha256": "0321499683200fd7bdd5aa4e394681269420dfa4b3a3f821e063f5e749b0903a",
+      "bytes": 1700
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "height-inverted",
+      "filename": "brick-256-height-inverted.png",
+      "renderMs": [
+        112.61669999998412,
+        104.89970000000903
+      ],
+      "rgbaSha256": "c6e5c603af627d83cb3b44860ae5242bc304d0ddb5af78ad1900af8e9cdd8060",
+      "pngSha256": "705b2719818b7a6139be3bbe6aa13a51e681ef52a11117cfe733e2ecae797456",
+      "bytes": 2127
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "normal-inverted",
+      "filename": "brick-256-normal-inverted.png",
+      "renderMs": [
+        108.59179999999469,
+        120.75990000000456
+      ],
+      "rgbaSha256": "aff2fc78405863a788dd5fe68ad921362a07927c86e2075ec928ab0719f83cf9",
+      "pngSha256": "704158d1e01007073ea6bd046f78cc5cb153042a3e3d34a4b0dcaf01f925ced1",
+      "bytes": 2404
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "ao-inverted",
+      "filename": "brick-256-ao-inverted.png",
+      "renderMs": [
+        157.23180000000866,
+        149.0731000000087
+      ],
+      "rgbaSha256": "c6e5c603af627d83cb3b44860ae5242bc304d0ddb5af78ad1900af8e9cdd8060",
+      "pngSha256": "705b2719818b7a6139be3bbe6aa13a51e681ef52a11117cfe733e2ecae797456",
+      "bytes": 2127
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "curvature-inverted",
+      "filename": "brick-256-curvature-inverted.png",
+      "renderMs": [
+        115.79190000001108,
+        103.9208000000217
+      ],
+      "rgbaSha256": "767c3ecac4e7adbd38f60ff26a95fdd4c8f9973b847a0e8f463ccc71a5ed723d",
+      "pngSha256": "3748fd7baaf5e472af18cf7224852d79834722b3efab7f0673a42a6f8ac1ec10",
+      "bytes": 2121
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "edge-inverted",
+      "filename": "brick-256-edge-inverted.png",
+      "renderMs": [
+        107.51239999997779,
+        109.47469999999157
+      ],
+      "rgbaSha256": "4ba90ad41e522d20ec6ca2060244719b6f06bcc05ee2fce488e773345eebba9a",
+      "pngSha256": "1ff905297dece1cfa06934340aa27e96437f76be979aac3660433a21b5afb9ac",
+      "bytes": 2732
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "colorRamp-inverted",
+      "filename": "brick-256-colorRamp-inverted.png",
+      "renderMs": [
+        106.62669999999343,
+        104.32110000000102
+      ],
+      "rgbaSha256": "1d79e22a0768709432c5bfe4fdb7e003380497bc97ed715560f4627ffebb6cf0",
+      "pngSha256": "0b4cf21510a3ac56284d6f88bd04c176fa32a9034c4de83d19d5aa880aaa0488",
+      "bytes": 1700
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "rgba",
+      "filename": "brick-256-rgba.png",
+      "renderMs": [
+        403.3384000000078,
+        410.7534999999916
+      ],
+      "rgbaSha256": "c4063dab3369022c366980dc712163adda76a01b5d137616000ee4791ca94d6d",
+      "pngSha256": "4cf21845c35a5560aa819520c04d9774de3d80356dcfb2fa698dca7d78283ada",
+      "bytes": 2630
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "rgba-inverted",
+      "filename": "brick-256-rgba-inverted.png",
+      "renderMs": [
+        396.9114999999874,
+        387.3008999999729
+      ],
+      "rgbaSha256": "ed0cb514326717d81adae4a1829ce1761d069c37d0000856e0c5aa50bfedcaf2",
+      "pngSha256": "fef0d8a0b0cc9c26b820c680a6759da21b4b6c2ec52ec319b31377fe0b14d619",
+      "bytes": 2250
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "kind": "packed",
+      "filename": "brick-256-packed.png",
+      "renderMs": [
+        173.52580000000307,
+        181.2607999999891
+      ],
+      "rgbaSha256": "7c240e047b95f0d7a4ab9670caa8cf01ec6cd31ddab27700fd97de5d6cf75d3b",
+      "pngSha256": "2ad072fe049dd936e558cd8450e46019c11cb4870ae1245839cac97c0893ae01",
+      "bytes": 2057
+    },
+    {
+      "id": "brick",
+      "size": 512,
+      "kind": "height",
+      "filename": "brick-512-height.png",
+      "renderMs": [
+        466.50719999999274,
+        425.1037999999826
+      ],
+      "rgbaSha256": "39499711ad1f739f332d1ec35cca40ae39f23a87da91e8320c490799bc43396c",
+      "pngSha256": "7f4250d822e007ef9c9a51cde78fed15f6d1e6ab3ddf9234a03611a567320813",
+      "bytes": 8333
+    },
+    {
+      "id": "brick",
+      "size": 1024,
+      "kind": "height",
+      "filename": "brick-1024-height.png",
+      "renderMs": [
+        1692.176300000021,
+        1732.2031000000134
+      ],
+      "rgbaSha256": "eb13fa8436d904681d24eec1ca559627ca6a8f3aa2182ee1809bd8c9c4550d38",
+      "pngSha256": "e070c0df8ce10511ea9cde311af12d875e4f981ee64dd837dbc678375dc619a2",
+      "bytes": 18554
+    },
+    {
+      "id": "brick",
+      "size": 2048,
+      "kind": "height",
+      "filename": "brick-2048-height.png",
+      "renderMs": [
+        6146.365900000004,
+        6757.835599999991
+      ],
+      "rgbaSha256": "60697df8fa352fd5f777c9ed694bf7ac9a58b7288226fa37109e7e2b909a5331",
+      "pngSha256": "d53a4c04d418a262e2bfa7d46aa16f61c4af096526dd8ae9f1234eb5bbd79afb",
+      "bytes": 68384
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "height",
+      "filename": "layer-filter-256-height.png",
+      "renderMs": [
+        180.82079999998678,
+        187.2819999999483
+      ],
+      "rgbaSha256": "47f7e9a435e4f2593183a0b579d70f85d7abc004c23191c43ed22cf7e0c10554",
+      "pngSha256": "b457a03cb6e07cdffc8c5124582614797492bd02864784be17bd714d16c8bf2f",
+      "bytes": 4771
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "normal",
+      "filename": "layer-filter-256-normal.png",
+      "renderMs": [
+        204.0179000000353,
+        179.63900000002468
+      ],
+      "rgbaSha256": "5a8919b5821bec41d54168802d63bb3f929ee2d7e8b7a0311635da8211d2ce3b",
+      "pngSha256": "293bbf33388355d53c7bad658bfd2ae878ae8fa8aa0d31098aea2b963c241d67",
+      "bytes": 10254
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "ao",
+      "filename": "layer-filter-256-ao.png",
+      "renderMs": [
+        237.3652000000002,
+        241.03719999996247
+      ],
+      "rgbaSha256": "2d2412378d7ff3d16a9d5b6e566f63910297b38c5e486881a1ccad0ffe7c45ae",
+      "pngSha256": "48477e4a6ac11bfd1506fc51e2691b9be4e507f8278e764151c8935365c456a0",
+      "bytes": 20717
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "curvature",
+      "filename": "layer-filter-256-curvature.png",
+      "renderMs": [
+        187.99009999999544,
+        183.24560000002384
+      ],
+      "rgbaSha256": "846f1e1968ae8ce59d8aaad9f233b2278a9e764e520df3a7fdfa5bd9ba2fd6ae",
+      "pngSha256": "c0e9b908c9ed7eef6e6ea4bde2f59c234ad7d4be8b529e449223ec4769506d6c",
+      "bytes": 7090
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "edge",
+      "filename": "layer-filter-256-edge.png",
+      "renderMs": [
+        174.44469999999274,
+        187.1146000000299
+      ],
+      "rgbaSha256": "2778d6e6d267d7fb46922fdb3a2b14e3badbadc312165f2436b6131a87ef9b33",
+      "pngSha256": "321a6fa6addbed898a13ca5732328aadaa753b3f67320f3e4d8c749695216725",
+      "bytes": 5593
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "colorRamp",
+      "filename": "layer-filter-256-colorRamp.png",
+      "renderMs": [
+        183.01399999996647,
+        186.59740000002785
+      ],
+      "rgbaSha256": "a281ea55f081f60590f2103f73708b82c0256bc1346d9081e1f5f142cb48082b",
+      "pngSha256": "a2a45b42e5e9ea1b52e8aaf52a70eef861388001cd0b22f37da8ba61287ea112",
+      "bytes": 4783
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "height-inverted",
+      "filename": "layer-filter-256-height-inverted.png",
+      "renderMs": [
+        179.13339999999152,
+        180.34089999995194
+      ],
+      "rgbaSha256": "efe564569549bcaa6a14e11afbf5476858169e1b2685d6cb7a86aa75967dadc0",
+      "pngSha256": "4e8e7d5e198a41673768f98d1f370713560368d12d0b1ac893b49c2e17e701d5",
+      "bytes": 4767
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "normal-inverted",
+      "filename": "layer-filter-256-normal-inverted.png",
+      "renderMs": [
+        176.97550000000047,
+        190.89019999996526
+      ],
+      "rgbaSha256": "c59475feb4bb3368869aaf46f9adf3b67342c905669ac0ed7a7f6589cee189eb",
+      "pngSha256": "57c00faf7a9460cc0120cd4fb0ffab9817b39e53362559a54fbe690ab1757b8b",
+      "bytes": 10251
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "ao-inverted",
+      "filename": "layer-filter-256-ao-inverted.png",
+      "renderMs": [
+        229.39379999996163,
+        222.53609999996843
+      ],
+      "rgbaSha256": "33ead66683a5f13555ef1cb003d14eef429a2dbbee60a541daf071ae7852b5c6",
+      "pngSha256": "ea90d28c913ae868028dae0ceaee05389dc59e292c245e577e825ffe8b4e7235",
+      "bytes": 20982
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "curvature-inverted",
+      "filename": "layer-filter-256-curvature-inverted.png",
+      "renderMs": [
+        189.46570000000065,
+        187.04349999997066
+      ],
+      "rgbaSha256": "357c2c628cf14fa00d633f0d2c5bfabf4dee7dadfdf74e378301b8b5da90d285",
+      "pngSha256": "cd7aa94a47c532eb52865aa7b817d400508a6a0c64c378aaf3ac04d7f73adfff",
+      "bytes": 7075
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "edge-inverted",
+      "filename": "layer-filter-256-edge-inverted.png",
+      "renderMs": [
+        188.52759999997215,
+        208.09409999998752
+      ],
+      "rgbaSha256": "5ef2092bd532ddc0990c7d72657897d7259c8a2b981d1acd53b3ba6e4e2e35d3",
+      "pngSha256": "d99a0cc8187198a5b897fe61c8e3615cd0400d47a23276cffb85902f2aa57dff",
+      "bytes": 5726
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "colorRamp-inverted",
+      "filename": "layer-filter-256-colorRamp-inverted.png",
+      "renderMs": [
+        192.7451000000001,
+        191.60080000001471
+      ],
+      "rgbaSha256": "85a2aba6df10c5778474303b476f3027787f11687c997bd466380cde7cc94221",
+      "pngSha256": "3a4f3d45c24f8a87b8d21ed2d4ccddc06051dc6024810363cc6b12b386b6a2d0",
+      "bytes": 4787
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "rgba",
+      "filename": "layer-filter-256-rgba.png",
+      "renderMs": [
+        746.6407999999938,
+        756.2210999999661
+      ],
+      "rgbaSha256": "362911090cd5d413882043c3eb09ec45d1b9035ce51a30913fa3b9c90db4237f",
+      "pngSha256": "cc56c250d8dfa6ed34724c816d677667624fc79fe33854110cd3531af36bf8d3",
+      "bytes": 14423
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "rgba-inverted",
+      "filename": "layer-filter-256-rgba-inverted.png",
+      "renderMs": [
+        695.9903000000049,
+        735.0819999999949
+      ],
+      "rgbaSha256": "742bd0deb5d391fe665e1ccdf987f74657583039c535f514a49e76c04f03490e",
+      "pngSha256": "cdbe23d038ea939d3118301f62eb3712f102f3edf8620076accca29ff73332c7",
+      "bytes": 14433
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "kind": "packed",
+      "filename": "layer-filter-256-packed.png",
+      "renderMs": [
+        250.4653999999864,
+        263.2516000000178
+      ],
+      "rgbaSha256": "de2a11d3f911312f8c0b1f6fd8f2737a2e25e143c94970a9283409139c951ca9",
+      "pngSha256": "de4f23be788efd4bb9f9fded2ff201ecf8e3a32e27e1ea360d32c5453afa4da9",
+      "bytes": 28924
+    },
+    {
+      "id": "layer-filter",
+      "size": 512,
+      "kind": "height",
+      "filename": "layer-filter-512-height.png",
+      "renderMs": [
+        740.7084999999497,
+        677.2155999999959
+      ],
+      "rgbaSha256": "42cb63caf0d24d761e8778da9b5dbcb6b42cb422f0a71802649b6602e6cda4a4",
+      "pngSha256": "6ee736b7322245db6c686b58f00f714a8b36ac765615e39d06cadf02b2bb8273",
+      "bytes": 13336
+    },
+    {
+      "id": "layer-filter",
+      "size": 512,
+      "kind": "normal",
+      "filename": "layer-filter-512-normal.png",
+      "renderMs": [
+        772.2210999999661,
+        763.7870000000112
+      ],
+      "rgbaSha256": "3f504b05fda03666889464b211fb00697c25e43c512bb41be84b74104eff736c",
+      "pngSha256": "2954c3695eec2560e9c266e7457bc0c23705d5237355c1c1a03003740764e9f7",
+      "bytes": 24811
+    },
+    {
+      "id": "layer-filter",
+      "size": 512,
+      "kind": "ao",
+      "filename": "layer-filter-512-ao.png",
+      "renderMs": [
+        926.1440000000293,
+        960.921399999992
+      ],
+      "rgbaSha256": "8ad87836b4bcb1feade002962e17010ad48fc766e8cc23179eac1ccdf0b81c10",
+      "pngSha256": "613fdf4cc94b7e2c6813746e16fe22fe8ab1291c55656abb05dc344d7e80c8aa",
+      "bytes": 51413
+    },
+    {
+      "id": "layer-filter",
+      "size": 1024,
+      "kind": "height",
+      "filename": "layer-filter-1024-height.png",
+      "renderMs": [
+        2223.118300000031,
+        2115.85970000003
+      ],
+      "rgbaSha256": "176a26bd8c9839a69840eef307df4f8fb83ef45cc58546f4f4f542fdeba89070",
+      "pngSha256": "c416cbaf2278c5b2335f3769a7678cdaf625f0281d9e501f6ec9a91e08145f7d",
+      "bytes": 34976
+    },
+    {
+      "id": "layer-filter",
+      "size": 1024,
+      "kind": "normal",
+      "filename": "layer-filter-1024-normal.png",
+      "renderMs": [
+        2307.863799999992,
+        2270.5316999999923
+      ],
+      "rgbaSha256": "d2bdca43be043299d21d4fab8e407cc96fd3de02b90419983a0a8833d772238c",
+      "pngSha256": "ab6263a1a2127a7e56c11539abb9480cb9ddfaaee7f74353cf465d2a867529ea",
+      "bytes": 57299
+    },
+    {
+      "id": "layer-filter",
+      "size": 1024,
+      "kind": "ao",
+      "filename": "layer-filter-1024-ao.png",
+      "renderMs": [
+        3596.512299999944,
+        3647.9874999999884
+      ],
+      "rgbaSha256": "51d223b1302949bda0a464680ea2a28dc49fb0fd25d85ada3af235908ee69a1e",
+      "pngSha256": "be9fb52985b66855a588b9ac90996ee954719a5e6867ebf15f65d15e6eaabf88",
+      "bytes": 120824
+    },
+    {
+      "id": "layer-filter",
+      "size": 2048,
+      "kind": "height",
+      "filename": "layer-filter-2048-height.png",
+      "renderMs": [
+        11590.670800000022,
+        11225.997099999979
+      ],
+      "rgbaSha256": "936bfaafe944b3e4bb7375938c33d2dcba2959a098282457f683219736b7b762",
+      "pngSha256": "336234dd2d5834251725076eda48404dddc4db99f16245fddd4f3dcb50bcefc1",
+      "bytes": 91433
+    },
+    {
+      "id": "layer-filter",
+      "size": 2048,
+      "kind": "normal",
+      "filename": "layer-filter-2048-normal.png",
+      "renderMs": [
+        11868.154800000018,
+        12082.926399999997
+      ],
+      "rgbaSha256": "4ae822e3b759349ed31a5cad034d69e3c9b944eb858daefdbce53cb015273c22",
+      "pngSha256": "332e1665b298934a7de368d00aba7fb8c20042a415f4b938c86e4ce1b0f4e3e7",
+      "bytes": 128167
+    },
+    {
+      "id": "layer-filter",
+      "size": 2048,
+      "kind": "ao",
+      "filename": "layer-filter-2048-ao.png",
+      "renderMs": [
+        14678.39890000003,
+        14375.74159999995
+      ],
+      "rgbaSha256": "4f6727fe5b7c65678ebadb936cced07570276199b403d5e3f113f9c876265fbf",
+      "pngSha256": "e26b194f0c153249265439f63e1acf4fc64bafa13fdd7d0d13686dc793fd81a4",
+      "bytes": 285280
+    }
+  ],
+  "heights": [
+    {
+      "id": "perlin",
+      "size": 256,
+      "min": 0.2486240565776825,
+      "max": 0.7441440224647522,
+      "mean": 0.49059407057779936,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.008834711974486709,
+        "seamY": 0.008348720730282366,
+        "nearX": 0.008681459934450686,
+        "nearY": 0.008177996089216322
+      }
+    },
+    {
+      "id": "perlin",
+      "size": 512,
+      "min": 0.2486240565776825,
+      "max": 0.7444765567779541,
+      "mean": 0.4905941493837531,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.004495309665799141,
+        "seamY": 0.004230712249409407,
+        "nearX": 0.004440420569153503,
+        "nearY": 0.00419149425579235
+      }
+    },
+    {
+      "id": "perlin",
+      "size": 1024,
+      "min": 0.2486240565776825,
+      "max": 0.7445523738861084,
+      "mean": 0.49059415178943766,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.00226023027789779,
+        "seamY": 0.0021248483390081674,
+        "nearX": 0.0022513481526402757,
+        "nearY": 0.002116971358191222
+      }
+    },
+    {
+      "id": "perlin",
+      "size": 2048,
+      "min": 0.2485920488834381,
+      "max": 0.7445523738861084,
+      "mean": 0.49059415192270706,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0011320662451907992,
+        "seamY": 0.0010637471859809011,
+        "nearX": 0.001130829652538523,
+        "nearY": 0.0010626475195749663
+      }
+    },
+    {
+      "id": "domain-warp",
+      "size": 256,
+      "min": 0.16324083507061005,
+      "max": 0.7625389099121094,
+      "mean": 0.49559948330283987,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.03140442376025021,
+        "seamY": 0.027865633834153414,
+        "nearX": 0.030610362475272268,
+        "nearY": 0.027799189876532182
+      }
+    },
+    {
+      "id": "domain-warp",
+      "size": 512,
+      "min": 0.16052304208278656,
+      "max": 0.7774317264556885,
+      "mean": 0.49565371443986805,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.020137256768066436,
+        "seamY": 0.01714727919897996,
+        "nearX": 0.018755397468339652,
+        "nearY": 0.016442654115962796
+      }
+    },
+    {
+      "id": "domain-warp",
+      "size": 1024,
+      "min": 0.15854981541633606,
+      "max": 0.7774317264556885,
+      "mean": 0.495657332940425,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.011123663425678387,
+        "seamY": 0.009362628014059737,
+        "nearX": 0.010311555961379781,
+        "nearY": 0.009318096679635346
+      }
+    },
+    {
+      "id": "domain-warp",
+      "size": 2048,
+      "min": 0.1573108732700348,
+      "max": 0.7774317264556885,
+      "mean": 0.4956569114452556,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.005654588603647426,
+        "seamY": 0.004823089075216558,
+        "nearX": 0.005629747472994495,
+        "nearY": 0.004829848319786834
+      }
+    },
+    {
+      "id": "worley",
+      "size": 256,
+      "min": 0.0074395653791725636,
+      "max": 0.8388005495071411,
+      "mean": 0.3071980761625568,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.029095261299517006,
+        "seamY": 0.030807870090939105,
+        "nearX": 0.027247089834418148,
+        "nearY": 0.030135852553939912
+      }
+    },
+    {
+      "id": "worley",
+      "size": 512,
+      "min": 0.0035000694915652275,
+      "max": 0.8412894606590271,
+      "mean": 0.3071947237843524,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.014238513278542086,
+        "seamY": 0.01480953287682496,
+        "nearX": 0.01398503171367338,
+        "nearY": 0.014753050105355214
+      }
+    },
+    {
+      "id": "worley",
+      "size": 1024,
+      "min": 0.0035000694915652275,
+      "max": 0.8417434692382812,
+      "mean": 0.3071950387602227,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0070190271362662315,
+        "seamY": 0.007258173922309652,
+        "nearX": 0.0069762125494889915,
+        "nearY": 0.007237586774863303
+      }
+    },
+    {
+      "id": "worley",
+      "size": 2048,
+      "min": 0.0018620305927470326,
+      "max": 0.8427428603172302,
+      "mean": 0.3071950454957663,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0034804386414180044,
+        "seamY": 0.003587211474950891,
+        "nearX": 0.003475996667475556,
+        "nearY": 0.003585020069294842
+      }
+    },
+    {
+      "id": "brick",
+      "size": 256,
+      "min": 0,
+      "max": 1,
+      "mean": 0.80694580078125,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0.44140625
+      }
+    },
+    {
+      "id": "brick",
+      "size": 512,
+      "min": 0,
+      "max": 1,
+      "mean": 0.8068084716796875,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0
+      }
+    },
+    {
+      "id": "brick",
+      "size": 1024,
+      "min": 0,
+      "max": 1,
+      "mean": 0.8068809509277344,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0
+      }
+    },
+    {
+      "id": "brick",
+      "size": 2048,
+      "min": 0,
+      "max": 1,
+      "mean": 0.8051271438598633,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0
+      }
+    },
+    {
+      "id": "layer-filter",
+      "size": 256,
+      "min": 0,
+      "max": 0.4285714328289032,
+      "mean": 0.25888716486269914,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0027901785797439516,
+        "seamY": 0.005580357392318547,
+        "nearX": 0.007812499883584678,
+        "nearY": 0.005022321653086692
+      }
+    },
+    {
+      "id": "layer-filter",
+      "size": 512,
+      "min": 0,
+      "max": 0.4285714328289032,
+      "mean": 0.25894329535839233,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0016741071012802422,
+        "seamY": 0.00418526804423891,
+        "nearX": 0.0039062499854480848,
+        "nearY": 0.0022321429278235883
+      }
+    },
+    {
+      "id": "layer-filter",
+      "size": 1024,
+      "min": 0,
+      "max": 0.4285714328289032,
+      "mean": 0.2589492898682977,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.0009765625,
+        "seamY": 0.0022321429423755035,
+        "nearX": 0.0015345981737482361,
+        "nearY": 0.001395089340803679
+      }
+    },
+    {
+      "id": "layer-filter",
+      "size": 2048,
+      "min": 0,
+      "max": 0.4285714328289032,
+      "mean": 0.2589465650812599,
+      "nonFinite": 0,
+      "boundaries": {
+        "seamX": 0.00048828125,
+        "seamY": 0.0011160714784637094,
+        "nearX": 0.0006277901702560484,
+        "nearY": 0.0007324219041038305
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "perlin/256: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/curvature: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/curvature: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/edge: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/edge: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/colorRamp: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/colorRamp: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/height-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/height-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: height inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "perlin/256/normal-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/normal-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: normal inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "perlin/256/ao-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/ao-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: ao inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "perlin/256/curvature-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/curvature-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: curvature inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "perlin/256/edge-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/edge-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: edge inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "perlin/256/colorRamp-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/colorRamp-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/rgba: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/rgba: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: RGBA seed offsets",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "perlin/256/rgba-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/rgba-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/packed: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/256/packed: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin: packed channel semantics",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "perlin: ao finite float",
+      "pass": true,
+      "min": 0.6474341154098511,
+      "max": 1,
+      "mean": 0.9097512932521568,
+      "nonFinite": 0
+    },
+    {
+      "name": "perlin: curvature finite float",
+      "pass": true,
+      "min": 0.24393486976623535,
+      "max": 0.7165195345878601,
+      "mean": 0.5000000000009095,
+      "nonFinite": 0
+    },
+    {
+      "name": "perlin: edge finite float",
+      "pass": true,
+      "min": 0,
+      "max": 0.5121302604675293,
+      "mean": 0.04743665468595282,
+      "nonFinite": 0
+    },
+    {
+      "name": "perlin/512: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/512/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/1024/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "perlin/2048/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/curvature: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/curvature: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/edge: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/edge: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/colorRamp: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/colorRamp: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/height-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/height-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: height inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "domain-warp/256/normal-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/normal-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: normal inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "domain-warp/256/ao-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/ao-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: ao inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "domain-warp/256/curvature-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/curvature-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: curvature inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "domain-warp/256/edge-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/edge-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: edge inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "domain-warp/256/colorRamp-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/colorRamp-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/rgba: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/rgba: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: RGBA seed offsets",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "domain-warp/256/rgba-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/rgba-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/packed: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/256/packed: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp: packed channel semantics",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "domain-warp: ao finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.787895700798475,
+      "nonFinite": 0
+    },
+    {
+      "name": "domain-warp: curvature finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.49979213399637956,
+      "nonFinite": 0
+    },
+    {
+      "name": "domain-warp: edge finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.3669807204460085,
+      "nonFinite": 0
+    },
+    {
+      "name": "domain-warp/512: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/512/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/512/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/1024: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/1024/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/1024/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/2048: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/2048/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "domain-warp/2048/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "worley/256/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/curvature: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/curvature: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/edge: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/edge: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/colorRamp: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/colorRamp: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/height-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/height-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: height inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "worley/256/normal-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/normal-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: normal inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "worley/256/ao-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/ao-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: ao inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "worley/256/curvature-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/curvature-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: curvature inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "worley/256/edge-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/edge-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: edge inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "worley/256/colorRamp-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/colorRamp-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/rgba: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/rgba: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: RGBA seed offsets",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "worley/256/rgba-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/rgba-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/256/packed: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/256/packed: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley: packed channel semantics",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "worley: ao finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.7670682891821343,
+      "nonFinite": 0
+    },
+    {
+      "name": "worley: curvature finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.49773473828747683,
+      "nonFinite": 0
+    },
+    {
+      "name": "worley: edge finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.15326353320506314,
+      "nonFinite": 0
+    },
+    {
+      "name": "worley/512: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "worley/512/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/512/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/1024: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "worley/1024/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/1024/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "worley/2048: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "worley/2048/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "worley/2048/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "brick/256/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/curvature: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/curvature: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/edge: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/edge: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/colorRamp: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/colorRamp: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/height-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/height-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: height inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick/256/normal-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/normal-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: normal inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick/256/ao-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/ao-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: ao inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick/256/curvature-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/curvature-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: curvature inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "brick/256/edge-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/edge-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: edge inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick/256/colorRamp-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/colorRamp-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/rgba: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/rgba: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: RGBA seed offsets",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick/256/rgba-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/rgba-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/256/packed: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/256/packed: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick: packed channel semantics",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "brick: ao finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.80694580078125,
+      "nonFinite": 0
+    },
+    {
+      "name": "brick: curvature finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.5010986328125,
+      "nonFinite": 0
+    },
+    {
+      "name": "brick: edge finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.08203125,
+      "nonFinite": 0
+    },
+    {
+      "name": "brick/512: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "brick/512/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/512/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/1024: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "brick/1024/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/1024/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "brick/2048: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "brick/2048/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "brick/2048/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/curvature: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/curvature: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/edge: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/edge: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/colorRamp: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/colorRamp: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/height-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/height-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: height inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "layer-filter/256/normal-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/normal-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: normal inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "layer-filter/256/ao-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/ao-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: ao inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "layer-filter/256/curvature-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/curvature-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: curvature inversion",
+      "pass": true,
+      "maxByteError": 1
+    },
+    {
+      "name": "layer-filter/256/edge-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/edge-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: edge inversion",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "layer-filter/256/colorRamp-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/colorRamp-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/rgba: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/rgba: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: RGBA seed offsets",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "layer-filter/256/rgba-inverted: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/rgba-inverted: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/packed: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/256/packed: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter: packed channel semantics",
+      "pass": true,
+      "maxByteError": 0
+    },
+    {
+      "name": "layer-filter: ao finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.9240103578264325,
+      "nonFinite": 0
+    },
+    {
+      "name": "layer-filter: curvature finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.500030517578125,
+      "nonFinite": 0
+    },
+    {
+      "name": "layer-filter: edge finite float",
+      "pass": true,
+      "min": 0,
+      "max": 1,
+      "mean": 0.0567779541015625,
+      "nonFinite": 0
+    },
+    {
+      "name": "layer-filter/512: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/512/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/1024/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048: finite height in range",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/height: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/height: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/normal: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/normal: dimensions",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/ao: repeat",
+      "pass": true
+    },
+    {
+      "name": "layer-filter/2048/ao: dimensions",
+      "pass": true
+    },
+    {
+      "name": "packed const0 invert=false",
+      "pass": false,
+      "firstPixel": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "knownIssue": true
+    },
+    {
+      "name": "packed const0 invert=true",
+      "pass": false,
+      "firstPixel": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "expected": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "knownIssue": true
+    }
+  ],
+  "seams": [
+    {
+      "id": "perlin",
+      "settings": {
+        "noiseType": "perlin",
+        "scale": 6,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 8.326672684688674e-16,
+      "maxShiftY": 8.326672684688674e-16,
+      "boundaries": {
+        "seamX": 0.008834711974486709,
+        "seamY": 0.008348720730282366,
+        "nearX": 0.008681459934450686,
+        "nearY": 0.008177996089216322
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "domain-warp",
+      "settings": {
+        "noiseType": "domainWarp",
+        "scale": 4,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 3,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 4.274358644806853e-15,
+      "maxShiftY": 2.3869795029440866e-15,
+      "boundaries": {
+        "seamX": 0.03140442376025021,
+        "seamY": 0.027865633834153414,
+        "nearX": 0.030610362475272268,
+        "nearY": 0.027799189876532182
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "worley",
+      "settings": {
+        "noiseType": "worley",
+        "scale": 10,
+        "seed": 42,
+        "octaves": 3,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f2-f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 5.079270337660091e-15,
+      "maxShiftY": 9.992007221626409e-16,
+      "boundaries": {
+        "seamX": 0.029095261299517006,
+        "seamY": 0.030807870090939105,
+        "nearX": 0.027247089834418148,
+        "nearY": 0.030135852553939912
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "brick",
+      "settings": {
+        "noiseType": "brick",
+        "scale": 6,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": true,
+        "blendMode": "overlay",
+        "blendOpacity": 0.3,
+        "blend2Type": "perlin",
+        "blend2Scale": 12,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.06,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 0,
+      "maxShiftY": 0,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0.44140625
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "layer-filter",
+      "settings": {
+        "noiseType": "perlin",
+        "scale": 6,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1.3,
+        "gamma": 1,
+        "useBlend": true,
+        "blendMode": "multiply",
+        "blendOpacity": 0.6,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": true,
+        "filterBlurAmt": 2,
+        "filterSharpenAmt": 0.4,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 8,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 8.326672684688674e-16,
+      "maxShiftY": 8.326672684688674e-16,
+      "boundaries": {
+        "seamX": 0.0027901785797439516,
+        "seamY": 0.005580357392318547,
+        "nearX": 0.007812499883584678,
+        "nearY": 0.005022321653086692
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "worley-fractional",
+      "settings": {
+        "noiseType": "worley",
+        "scale": 7,
+        "seed": 42,
+        "octaves": 3,
+        "lacunarity": 2.2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f2-f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 0.5210576614701059,
+      "maxShiftY": 0.4819443203544937,
+      "boundaries": {
+        "seamX": 0.11686741642915877,
+        "seamY": 0.18082772761408705,
+        "nearX": 0.016583303367951885,
+        "nearY": 0.017620829388761194
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "brick-odd",
+      "settings": {
+        "noiseType": "brick",
+        "scale": 5,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "overlay",
+        "blendOpacity": 0.3,
+        "blend2Type": "perlin",
+        "blend2Scale": 12,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.06,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 0,
+      "maxShiftY": 1,
+      "boundaries": {
+        "seamX": 0,
+        "seamY": 0,
+        "nearX": 0,
+        "nearY": 0
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "grid-rotated",
+      "settings": {
+        "generatorMode": "stable",
+        "noiseType": "grid",
+        "scale": 6,
+        "seed": 42,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 33,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 0,
+      "maxShiftY": 0,
+      "boundaries": {
+        "seamX": 0.055380783670667455,
+        "seamY": 0.067054848483167,
+        "nearX": 0.05669057100470454,
+        "nearY": 0.05794246149071114
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    },
+    {
+      "id": "perlin-fractional",
+      "settings": {
+        "noiseType": "perlin",
+        "scale": 7.3,
+        "seed": 42,
+        "octaves": 5,
+        "lacunarity": 2.2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "outputType": "height",
+        "normalStrength": 4,
+        "aoRadius": 4,
+        "aoIntensity": 8,
+        "curvatureStrength": 10,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": false,
+        "blendMode": "multiply",
+        "blendOpacity": 0.5,
+        "blend2Type": "worley",
+        "blend2Scale": 8,
+        "blend2Seed": 777,
+        "useColorRamp": false,
+        "colorRampPreset": "terrain",
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 0,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": false,
+        "filterBlurAmt": 0,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "useChannelPack": false,
+        "packR": "height",
+        "packG": "ao",
+        "packB": "curvature",
+        "packA": "const1",
+        "packInvR": false,
+        "packInvG": false,
+        "packInvB": false,
+        "packInvA": false,
+        "resolution": "1024",
+        "channelMode": "grayscale",
+        "invert": false,
+        "textureName": ""
+      },
+      "maxShiftX": 1.4432899320127035e-15,
+      "maxShiftY": 1.4432899320127035e-15,
+      "boundaries": {
+        "seamX": 0.00906263932120055,
+        "seamY": 0.008096996927633882,
+        "nearX": 0.00943234731676057,
+        "nearY": 0.009079920244403183
+      },
+      "note": "Source sampler shift plus final height boundary-neighbor measurements; not a blanket Seamless certification."
+    }
+  ],
+  "packChannels": [
+    {
+      "source": "height",
+      "invert": false
+    },
+    {
+      "source": "ao",
+      "invert": true
+    },
+    {
+      "source": "normalB",
+      "invert": false
+    },
+    {
+      "source": "const1",
+      "invert": false
+    }
+  ],
+  "summary": {
+    "outputs": 102,
+    "passed": 274,
+    "failed": 2
+  }
+}
