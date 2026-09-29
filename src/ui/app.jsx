@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { DEFAULTS } from '../settings/defaults.js';
 import { BUILTIN_PRESETS } from '../data/presets.js';
-import { NOISE_GROUPS, BLEND_MODE_OPTIONS, PACK_PRESETS } from '../data/options.js';
+import { BLEND_MODE_OPTIONS, PACK_PRESETS } from '../data/options.js';
 import { inspectChannel } from '../core/channels.js';
 import { WorkerClient } from '../worker/client.js';
 import { downloadBytes } from '../output/download.js';
 import { useWorkerPreview } from './worker-preview.js';
 import { mapFilename } from '../output/names.js';
 import { FONT, C, OUTPUT_COLORS, inputStyle, smallBtnStyle } from './theme.js';
-import { Slider, Select, GroupedSelect, Toggle, SectionHeader, SeedInput, OutputButton, Tag, RampPreview, ResetBtn } from './controls.jsx';
+import { Slider, Select, Toggle, SectionHeader, OutputButton, Tag, RampPreview, ResetBtn } from './controls.jsx';
 
 import { HELP_TEXT } from '../data/help.js';
 import { Guide } from './guide.jsx';
+import { SourceControls } from './source-controls.jsx';
+import { currentMap, selectMap, resetParameters } from './map-actions.js';
 import { seamlessAdvice } from '../data/guidance.js';
 import { applyDocument, validateSettings, convertLegacyPreset } from '../settings/schema.js';
 import { readPresets, writePresets, presetSettings } from '../settings/preset-storage.js';
@@ -24,18 +26,9 @@ function NoiseForgeFinal({initialSections={}}={}){
   const history=useSettingsHistory(D);
   const settings=history.state.present;
   const field=(key)=>value=>history.change(current=>({[key]:typeof value === "function"?value(current[key]):value}));
-  const noiseType=settings.noiseType, setNoiseType=field("noiseType");
-  const scale=settings.scale, setScale=field("scale");
-  const seed=settings.seed, setSeed=field("seed");
-  const octaves=settings.octaves, setOctaves=field("octaves");
-  const lacunarity=settings.lacunarity, setLacunarity=field("lacunarity");
-  const persistence=settings.persistence, setPersistence=field("persistence");
-  const useFbm=settings.useFbm, setUseFbm=field("useFbm");
+  const noiseType=settings.noiseType;
+  const useFbm=settings.useFbm;
   const seamless=settings.seamless, setSeamless=field("seamless");
-  const worleyOutput=settings.worleyOutput, setWorleyOutput=field("worleyOutput");
-  const distanceMetric=settings.distanceMetric, setDistanceMetric=field("distanceMetric");
-  const warpStrength=settings.warpStrength, setWarpStrength=field("warpStrength");
-  const warpIterations=settings.warpIterations, setWarpIterations=field("warpIterations");
   const outputType=settings.outputType, setOutputType=field("outputType");
   const normalStrength=settings.normalStrength, setNormalStrength=field("normalStrength");
   const aoRadius=settings.aoRadius, setAoRadius=field("aoRadius");
@@ -48,17 +41,10 @@ function NoiseForgeFinal({initialSections={}}={}){
   const blendMode=settings.blendMode, setBlendMode=field("blendMode");
   const blendOpacity=settings.blendOpacity, setBlendOpacity=field("blendOpacity");
   const blend2Type=settings.blend2Type, setBlend2Type=field("blend2Type");
-  const blend2Scale=settings.blend2Scale, setBlend2Scale=field("blend2Scale");
-  const blend2Seed=settings.blend2Seed, setBlend2Seed=field("blend2Seed");
+  const setBlend2Scale=field("blend2Scale");
+  const setBlend2Seed=field("blend2Seed");
   const useColorRamp=settings.useColorRamp, setUseColorRamp=field("useColorRamp");
   const colorRampPreset=settings.colorRampPreset, setColorRampPreset=field("colorRampPreset");
-  const patternMortar=settings.patternMortar, setPatternMortar=field("patternMortar");
-  const patternRowOffset=settings.patternRowOffset, setPatternRowOffset=field("patternRowOffset");
-  const patternAngle=settings.patternAngle, setPatternAngle=field("patternAngle");
-  const patternLineWidth=settings.patternLineWidth, setPatternLineWidth=field("patternLineWidth");
-  const patternSoftness=settings.patternSoftness, setPatternSoftness=field("patternSoftness");
-  const patternEdgeWidth=settings.patternEdgeWidth, setPatternEdgeWidth=field("patternEdgeWidth");
-  const patternDotSize=settings.patternDotSize, setPatternDotSize=field("patternDotSize");
   const filterEnabled=settings.filterEnabled, setFilterEnabled=field("filterEnabled");
   const filterBlurAmt=settings.filterBlurAmt, setFilterBlurAmt=field("filterBlurAmt");
   const filterSharpenAmt=settings.filterSharpenAmt, setFilterSharpenAmt=field("filterSharpenAmt");
@@ -92,6 +78,7 @@ function NoiseForgeFinal({initialSections={}}={}){
   const[batchHover,setBatchHover]=useState(false);
   const[tiledPreview,setTiledPreview]=useState(false);
   const[previewSize,setPreviewSize]=useState(400);
+  const[displaySize,setDisplaySize]=useState(null);
   const[panelWidth,setPanelWidth]=useState(290);
   const dragging=useRef(false);
   const [storageState]=useState(()=>{
@@ -104,7 +91,7 @@ function NoiseForgeFinal({initialSections={}}={}){
   const fileRef=useRef(null);
   const importToken=useRef(0);
   const[presetName,setPresetName]=useState("");
-  const[collapsed,setCollapsed]=useState({fbm:true,blend:true,levels:true,filters:true,ramp:true,pack:true,presets:true,...initialSections});
+  const[collapsed,setCollapsed]=useState({blend:true,levels:true,filters:true,ramp:true,pack:true,presets:true,...initialSections});
   const canvasRef=useRef(null);
   const tileRef=useRef(null);
 
@@ -119,6 +106,18 @@ function NoiseForgeFinal({initialSections={}}={}){
   },[]);
 
   const actualOutput=(useColorRamp&&outputType==="height")?"colorRamp":outputType;
+  const displayedMap=currentMap(settings);
+
+  useEffect(()=>{
+    const element=tiledPreview&&seamless?tileRef.current:canvasRef.current;
+    if(!element)return;
+    const measure=()=>setDisplaySize(Math.round(element.getBoundingClientRect().width));
+    measure();
+    const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
+    observer?.observe(element);
+    window.addEventListener('resize',measure);
+    return()=>{observer?.disconnect();window.removeEventListener('resize',measure);};
+  },[tiledPreview,seamless,previewSize,panelWidth]);
 
   const getCurrentSettings=()=>settings;
 
@@ -151,7 +150,7 @@ function NoiseForgeFinal({initialSections={}}={}){
   const cancelExport=()=>{
     exportSequence.current++;exportClient.current?.cancel();setExporting(false);setExportStatus(null);setNotice("출력을 취소했습니다. 다시 출력할 수 있습니다.");
   };
-  const handleExport=()=>runExport("png",[actualOutput]);
+  const handleExport=()=>runExport("png",[displayedMap]);
   const handleBatchExport=()=>runExport("zip",selectedMaps);
   const handlePackExport=()=>runExport("png",["packed"]);
 
@@ -216,9 +215,9 @@ function NoiseForgeFinal({initialSections={}}={}){
 
         <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:1}}>
           <h1 style={{fontSize:16,fontWeight:700,color:C.textBright,letterSpacing:"-0.02em"}}>MATERIAL FORGE</h1>
-          <span style={{fontSize:10,color:C.textDim}}>{settings.generatorMode==="stable"?"v4":"v3 호환"}</span>
+          <span style={{fontSize:12,color:C.textDim}}>{settings.generatorMode==="stable"?"v4":"v3 호환"}</span>
         </div>
-        <div style={{fontSize:10,color:C.textDim,marginBottom:8}}>{HELP_TEXT.tagline}</div>
+        <div style={{fontSize:12,color:C.textDim,marginBottom:8}}>{HELP_TEXT.tagline}</div>
         <section className="project-actions" aria-label="프로젝트와 이력">
           <button type="button" onClick={()=>fileRef.current.click()} disabled={reading}>열기 (JSON)</button>
           <input ref={fileRef} type="file" aria-label="프로젝트 또는 프리셋 JSON" accept=".json,application/json" hidden onChange={openJson}/>
@@ -227,193 +226,106 @@ function NoiseForgeFinal({initialSections={}}={}){
           <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
           <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
           <button type="button" onClick={()=>{setCollapsed(p=>({...p,xport:false}));document.getElementById("export-section")?.scrollIntoView({block:"start"});}}>PNG 출력으로 이동</button>
-          <details><summary>초기화</summary><button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화 (Reset All)</button></details>
+          <details><summary>초기화</summary><button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화</button></details>
         </section>
-        <p role="status" className="operation-status">{notice}</p>
-        <section aria-label="생성 작업" className="job-status">
-          <p role="status">{preview.state.label}{!preview.current&&preview.result?" · 이전 결과 표시 중":""}</p>
-          {preview.state.error&&<p role="alert">{preview.state.error}</p>}
-          <button type="button" disabled={!preview.state.busy} onClick={preview.cancel}>미리보기 취소</button>
-          <button type="button" onClick={preview.retry}>미리보기 재시도</button>
-          {exporting&&<div>
-            <p role="status">{exportStatus?.stage} · 완료 단계 {exportStatus?.done}/{exportStatus?.total}</p>
-            <progress aria-label="출력 완료 단계" value={exportStatus?.done||0} max={exportStatus?.total||1}/>
-            <button type="button" onClick={cancelExport}>출력 취소</button>
-            <p className="control-help">출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다.</p>
-          </div>}
-        </section>
-        <Guide onApply={values=>{history.end();history.change(values,true);setNotice("예제 전체 설정을 적용했습니다. Undo로 복원할 수 있습니다.");}} onSave={values=>saveJson("project",values)}/>
-        <p className="control-help">프로젝트: 전체 복원 · 프리셋: 포함된 값만 적용. 기본 설정 아래의 고급 항목은 펼쳐서 조절합니다.</p>
-
-        <SectionHeader collapsed={collapsed.source} onToggle={()=>tog("source")}>소스 (Source Type)</SectionHeader>
-        {!collapsed.source&&<>
-        <GroupedSelect label="" ariaLabel="Source Type" value={noiseType} onChange={setNoiseType} groups={NOISE_GROUPS}/>
-        {noiseType==="brick"&&<>
-          <Slider label="Mortar Width" defaultValue={D.patternMortar} integer={false} value={patternMortar} onChange={setPatternMortar} min={0.01} max={0.2} step={0.01}/>
-          <Slider label="Row Offset" defaultValue={D.patternRowOffset} integer={false} value={patternRowOffset} onChange={setPatternRowOffset} min={0} max={1} step={0.05}/>
-          <ResetBtn label="Reset Brick" onClick={()=>{setPatternMortar(D.patternMortar);setPatternRowOffset(D.patternRowOffset);}}/></>}
-        {noiseType==="checker"&&<>
-          <Slider label="Softness" defaultValue={D.patternSoftness} integer={false} value={patternSoftness} onChange={setPatternSoftness} min={0} max={0.5} step={0.01}/>
-          <ResetBtn label="Reset Checker" onClick={()=>setPatternSoftness(D.patternSoftness)}/></>}
-        {noiseType==="hexagon"&&<>
-          <Slider label="Edge Width" defaultValue={D.patternEdgeWidth} integer={false} value={patternEdgeWidth} onChange={setPatternEdgeWidth} min={0.1} max={0.8} step={0.01}/>
-          <ResetBtn label="Reset Hexagon" onClick={()=>setPatternEdgeWidth(D.patternEdgeWidth)}/></>}
-        {noiseType==="gradientLinear"&&<>
-          <Slider label="Angle" defaultValue={D.patternAngle} integer={false} value={patternAngle} onChange={setPatternAngle} min={0} max={360} step={1}/>
-          <ResetBtn label="Reset Angle" onClick={()=>setPatternAngle(D.patternAngle)}/></>}
-        {noiseType==="grid"&&<>
-          <Slider label="Line Width" defaultValue={D.patternLineWidth} integer={false} value={patternLineWidth} onChange={setPatternLineWidth} min={0.02} max={0.5} step={0.01}/>
-          <Slider label="Angle" defaultValue={D.patternAngle} integer={false} value={patternAngle} onChange={setPatternAngle} min={0} max={90} step={1}/>
-          <ResetBtn label="Reset Grid" onClick={()=>{setPatternLineWidth(D.patternLineWidth);setPatternAngle(D.patternAngle);}}/></>}
-        {noiseType==="stripes"&&<>
-          <Slider label="Line Width" defaultValue={D.patternLineWidth} integer={false} value={patternLineWidth} onChange={setPatternLineWidth} min={0.02} max={0.5} step={0.01}/>
-          <Slider label="Angle" defaultValue={D.patternAngle} integer={false} value={patternAngle} onChange={setPatternAngle} min={0} max={360} step={1}/>
-          <ResetBtn label="Reset Stripes" onClick={()=>{setPatternLineWidth(D.patternLineWidth);setPatternAngle(D.patternAngle);}}/></>}
-        {noiseType==="weave"&&<>
-          <Slider label="Thread Width" defaultValue={D.patternLineWidth} integer={false} value={patternLineWidth} onChange={setPatternLineWidth} min={0.1} max={0.8} step={0.01}/>
-          <ResetBtn label="Reset Weave" onClick={()=>setPatternLineWidth(D.patternLineWidth)}/></>}
-        {noiseType==="dots"&&<>
-          <Slider label="Dot Size" defaultValue={D.patternDotSize} integer={false} value={patternDotSize} onChange={setPatternDotSize} min={0.05} max={0.5} step={0.01}/>
-          <ResetBtn label="Reset Dots" onClick={()=>setPatternDotSize(D.patternDotSize)}/></>}
-        {noiseType==="crosshatch"&&<>
-          <Slider label="Line Width" defaultValue={D.patternLineWidth} integer={false} value={patternLineWidth} onChange={setPatternLineWidth} min={0.02} max={0.5} step={0.01}/>
-          <Slider label="Angle" defaultValue={D.patternAngle} integer={false} value={patternAngle} onChange={setPatternAngle} min={0} max={90} step={1}/>
-          <ResetBtn label="Reset Crosshatch" onClick={()=>{setPatternLineWidth(D.patternLineWidth);setPatternAngle(45);}}/></>}
-        {noiseType==="scratches"&&<>
-          <Slider label="Angle" defaultValue={D.patternAngle} integer={false} value={patternAngle} onChange={setPatternAngle} min={0} max={180} step={1}/>
-          <ResetBtn label="Reset Scratches" onClick={()=>setPatternAngle(D.patternAngle)}/></>}
-        {noiseType==="herringbone"&&<>
-          <Slider label="Line Width" defaultValue={D.patternLineWidth} integer={false} value={patternLineWidth} onChange={setPatternLineWidth} min={0.02} max={0.3} step={0.01}/>
-          <ResetBtn label="Reset Herringbone" onClick={()=>setPatternLineWidth(D.patternLineWidth)}/></>}
-        </>}
-
-        <SectionHeader collapsed={collapsed.params} onToggle={()=>tog("params")}>기본 설정 (Parameters)</SectionHeader>
-        {!collapsed.params&&<>
-        <Slider label="Scale" defaultValue={D.scale} integer={false} value={scale} onChange={setScale} min={0.5} max={50} step={0.5}/>
-        <SeedInput label="Seed" value={seed} onChange={setSeed}/>
-        <Select label="생성기" value={settings.generatorMode} onChange={field("generatorMode")} options={[{value:"stable",label:"안정화 v4 (새 작업)"},{value:"legacy",label:"호환 v3 (기존 결과)"}]}/>
-        <p className="control-help">{settings.generatorMode==="stable"?"256px 기준 UV 범위로 파생 맵·필터를 계산합니다. 모드 전환 시 결과가 바뀝니다.":"기존 픽셀 기준과 Packed 결함까지 보존합니다. 수정된 출력을 원하면 안정화 v4로 전환하세요."}</p>
-        <Toggle label="Seamless Tiling" value={seamless} onChange={setSeamless}/>
-        {seamless&&<Toggle label="Tiled Preview (2x2)" value={tiledPreview} onChange={setTiledPreview}/>}
-        <p className="control-help">{seamlessAdvice(settings)}</p>
-        <ResetBtn label="Reset Parameters" onClick={()=>{setScale(D.scale);setSeed(D.seed);setSeamless(D.seamless);}}/>
-        </>}
-
-        <SectionHeader collapsed={collapsed.output} onToggle={()=>tog("output")}>출력 맵 (Output Map)</SectionHeader>
-        {!collapsed.output&&<>
-        <div style={{display:"flex",gap:4,marginBottom:10,flexWrap:"wrap"}}>
-          {[["height","Height"],["normal","Normal"],["ao","AO"],["curvature","Curvature"],["edge","Edge"]].map(([v,l])=>
-            <OutputButton key={v} val={v} label={l} active={outputType===v} onClick={()=>setOutputType(v)}/>)}
-        </div>
-        {outputType==="normal"&&<><Slider label="Normal Strength" defaultValue={D.normalStrength} integer={false} value={normalStrength} onChange={setNormalStrength} min={0} max={20} step={0.5}/>
-          <ResetBtn label="Reset Normal" onClick={()=>setNormalStrength(D.normalStrength)}/></>}
-        {outputType==="ao"&&<><Slider label="AO Radius" defaultValue={D.aoRadius} integer={true} value={aoRadius} onChange={setAoRadius} min={1} max={12}/><Slider label="AO Intensity" defaultValue={D.aoIntensity} integer={false} value={aoIntensity} onChange={setAoIntensity} min={0} max={30} step={0.5}/>
-          <ResetBtn label="Reset AO" onClick={()=>{setAoRadius(D.aoRadius);setAoIntensity(D.aoIntensity);}}/></>}
-        {(outputType==="curvature"||outputType==="edge")&&<><Slider label="Curvature Strength" defaultValue={D.curvatureStrength} integer={false} value={curvatureStrength} onChange={setCurvatureStrength} min={0} max={40}/>
-          <ResetBtn label="Reset Curvature" onClick={()=>setCurvatureStrength(D.curvatureStrength)}/></>}
-        </>}
-
-        <p className="control-help">고급 설정 (Advanced)</p>
-        <SectionHeader collapsed={collapsed.fbm} onToggle={()=>tog("fbm")}>Fractal (fBm)</SectionHeader>
-        {!collapsed.fbm&&<>
-        <p className="control-help">Perlin·Value·Worley에 fBm 토글이 적용됩니다. Domain Warp는 토글과 무관하게 아래 값을 사용합니다. 패턴은 fBm을 사용하지 않습니다. 레이어 2도 이 값을 공유합니다.</p>
-        <Toggle label="Enable fBm" value={useFbm} onChange={setUseFbm}/>
-        {(useFbm||noiseType==="domainWarp")&&<><Slider label="Octaves" defaultValue={D.octaves} integer={true} value={octaves} onChange={setOctaves} min={1} max={10}/>
-          <Slider label="Lacunarity" defaultValue={D.lacunarity} integer={false} value={lacunarity} onChange={setLacunarity} min={1.0} max={4.0} step={0.1}/>
-          <Slider label="Persistence" defaultValue={D.persistence} integer={false} value={persistence} onChange={setPersistence} min={0.1} max={1.0} step={0.05}/>
-          <ResetBtn label="Reset fBm" onClick={()=>{setOctaves(D.octaves);setLacunarity(D.lacunarity);setPersistence(D.persistence);}}/></>}</>}
-
-        {noiseType==="worley"&&<><SectionHeader>Worley Options</SectionHeader>
-          <Select label="Distance" value={distanceMetric} onChange={setDistanceMetric} options={[{value:"euclidean",label:"Euclidean"},{value:"manhattan",label:"Manhattan"},{value:"chebyshev",label:"Chebyshev"}]}/>
-          <Select label="Output" value={worleyOutput} onChange={setWorleyOutput} options={[{value:"f1",label:"F1 (nearest)"},{value:"f2",label:"F2 (2nd nearest)"},{value:"f2-f1",label:"F2 - F1 (edges)"}]}/>
-          <ResetBtn label="Reset Worley" onClick={()=>{setDistanceMetric(D.distanceMetric);setWorleyOutput(D.worleyOutput);}}/></>}
-        {noiseType==="domainWarp"&&<><SectionHeader>Warp Options</SectionHeader>
-          <Slider label="Warp Strength" defaultValue={D.warpStrength} integer={false} value={warpStrength} onChange={setWarpStrength} min={0.1} max={8.0} step={0.1}/>
-          <Slider label="Warp Iterations" defaultValue={D.warpIterations} integer={true} value={warpIterations} onChange={setWarpIterations} min={1} max={5}/>
-          <ResetBtn label="Reset Warp" onClick={()=>{setWarpStrength(D.warpStrength);setWarpIterations(D.warpIterations);}}/></>}
-
-        <SectionHeader collapsed={collapsed.blend} onToggle={()=>tog("blend")}>레이어 합성 (Layer Blend)</SectionHeader>
-        {!collapsed.blend&&<>
-        <Toggle label="Enable Blend Layer" value={useBlend} onChange={setUseBlend}/>
-        {useBlend&&<>
-          <GroupedSelect label="Layer 2 Source" value={blend2Type} onChange={setBlend2Type} groups={NOISE_GROUPS}/>
-          <Slider label="Layer 2 Scale" defaultValue={D.blend2Scale} integer={false} value={blend2Scale} onChange={setBlend2Scale} min={0.5} max={50} step={0.5}/>
-          <SeedInput label="Layer 2 Seed" value={blend2Seed} onChange={setBlend2Seed}/>
-          <Select label="Blend Mode" value={blendMode} onChange={setBlendMode} options={BLEND_MODE_OPTIONS}/>
-          <Slider label="Blend Opacity" defaultValue={D.blendOpacity} integer={false} value={blendOpacity} onChange={setBlendOpacity} min={0} max={1} step={0.05}/>
-          <ResetBtn label="Reset Blend" onClick={()=>{setBlendMode(D.blendMode);setBlendOpacity(D.blendOpacity);setBlend2Type(D.blend2Type);setBlend2Scale(D.blend2Scale);setBlend2Seed(D.blend2Seed);}}/></>}</>}
-
-        <SectionHeader collapsed={collapsed.levels} onToggle={()=>tog("levels")}>밝기·대비 (Levels)</SectionHeader>
-        {!collapsed.levels&&<>
-        <Slider label="Brightness" defaultValue={D.brightness} integer={false} value={brightness} onChange={setBrightness} min={-0.5} max={0.5} step={0.01}/>
-        <Slider label="Contrast" defaultValue={D.contrast} integer={false} value={contrast} onChange={setContrast} min={0.1} max={3.0} step={0.05}/>
-        <Slider label="Gamma" defaultValue={D.gamma} integer={false} value={gamma} onChange={setGamma} min={0.2} max={3.0} step={0.05}/>
-        <ResetBtn label="Reset Levels" onClick={()=>{setBrightness(D.brightness);setContrast(D.contrast);setGamma(D.gamma);}}/></>}
-
-        <SectionHeader collapsed={collapsed.filters} onToggle={()=>tog("filters")}>필터 (Filters)</SectionHeader>
-        {!collapsed.filters&&<>
-        <Toggle label="Enable Filters" value={filterEnabled} onChange={setFilterEnabled}/>
-        {filterEnabled&&<>
-          <Slider label="Blur Radius" defaultValue={D.filterBlurAmt} integer={true} value={filterBlurAmt} onChange={setFilterBlurAmt} min={0} max={8}/>
-          <Slider label="Sharpen" defaultValue={D.filterSharpenAmt} integer={false} value={filterSharpenAmt} onChange={setFilterSharpenAmt} min={0} max={5} step={0.1}/>
-          <Slider label="Posterize Steps" defaultValue={D.filterPosterizeSteps} integer={true} value={filterPosterizeSteps} onChange={setFilterPosterizeSteps} min={0} max={16}/>
-          <Toggle label="Threshold" value={filterUseThreshold} onChange={setFilterUseThreshold}/>
-          {filterUseThreshold&&<Slider label="Threshold Value" defaultValue={D.filterThreshold} integer={false} value={filterThreshold} onChange={setFilterThreshold} min={0} max={1} step={0.01}/>}
-          <ResetBtn label="Reset Filters" onClick={()=>{setFilterBlurAmt(D.filterBlurAmt);setFilterSharpenAmt(D.filterSharpenAmt);setFilterPosterizeSteps(D.filterPosterizeSteps);setFilterUseThreshold(D.filterUseThreshold);setFilterThreshold(D.filterThreshold);}}/></>}</>}
-
-        <SectionHeader collapsed={collapsed.ramp} onToggle={()=>tog("ramp")}>Color Ramp</SectionHeader>
-        {!collapsed.ramp&&<>
-        <Toggle label="Enable Color Ramp" value={useColorRamp} onChange={v=>{setUseColorRamp(v);if(v)setOutputType("height");}}/>
-        {useColorRamp&&<>
-          <Select label="Preset" value={colorRampPreset} onChange={setColorRampPreset} options={[{value:"terrain",label:"Terrain"},{value:"lava",label:"Lava"},{value:"ocean",label:"Ocean"},{value:"heatmap",label:"Heatmap"},{value:"moss",label:"Moss"},{value:"grayscale",label:"Grayscale"}]}/>
-          <RampPreview preset={colorRampPreset}/>
-          <ResetBtn label="Reset Color Ramp" onClick={()=>{setColorRampPreset(D.colorRampPreset);}}/></>}</>}
-
         <SectionHeader collapsed={collapsed.presets} onToggle={()=>tog("presets")}>프리셋 (Presets)</SectionHeader>
         {!collapsed.presets&&<>
-        <div style={{fontSize:10,color:C.textDim,marginBottom:6}}>Built-in</div>
+        <div style={{fontSize:12,color:C.textDim,marginBottom:6}}>내장 프리셋</div>
         <div style={{display:"flex",gap:4,marginBottom:8,flexWrap:"wrap"}}>
           {Object.keys(BUILTIN_PRESETS).map(name=>
             <button type="button" key={name} onClick={()=>applyPreset(BUILTIN_PRESETS[name])}
-              style={{padding:"4px 8px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.text,fontSize:10,fontFamily:FONT,cursor:"pointer"}}>{name}</button>)}
+              style={{padding:"4px 8px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.text,fontSize:12,fontFamily:FONT,cursor:"pointer"}}>{name}</button>)}
         </div>
         {Object.keys(presets).length>0&&<>
-          <div style={{fontSize:10,color:C.textDim,marginBottom:6}}>Saved</div>
+          <div style={{fontSize:12,color:C.textDim,marginBottom:6}}>저장한 프리셋</div>
           <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:8}}>
             {Object.keys(presets).map(name=>
               <div key={name} style={{display:"flex",gap:4,alignItems:"center"}}>
                 <button type="button" onClick={()=>applyPreset(presets[name],true)}
-                  style={{flex:1,padding:"4px 8px",border:`1px solid ${C.accent}40`,borderRadius:3,background:C.accent+"10",color:C.accent,fontSize:10,fontFamily:FONT,cursor:"pointer",textAlign:"left"}}>{name}</button>
+                  style={{flex:1,padding:"4px 8px",border:`1px solid ${C.accent}40`,borderRadius:3,background:C.accent+"10",color:C.accent,fontSize:12,fontFamily:FONT,cursor:"pointer",textAlign:"left"}}>{name}</button>
                 <button type="button" onClick={()=>saveJson("preset",presets[name],true)} aria-label={`${name} JSON 저장`}>JSON</button>
                 <button type="button" aria-label={`${name} 삭제`} onClick={()=>deletePreset(name)}
-                  style={{padding:"4px 6px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.textDim,fontSize:9,fontFamily:FONT,cursor:"pointer"}}>X</button>
+                  style={{padding:"4px 6px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.textDim,fontSize:12,fontFamily:FONT,cursor:"pointer"}}>삭제</button>
               </div>)}
           </div>
         </>}
         <div style={{display:"flex",gap:4,marginBottom:4}}>
-          <input type="text" aria-label="Preset name" value={presetName} onChange={e=>setPresetName(e.target.value)} placeholder="Preset name..."
-            style={{...inputStyle,flex:1,fontSize:11}}/>
+          <input type="text" aria-label="프리셋 이름" value={presetName} onChange={e=>setPresetName(e.target.value)} placeholder="프리셋 이름"
+            style={{...inputStyle,flex:1,fontSize:12}}/>
           <button type="button" onClick={()=>savePreset(presetName)}
-            style={{...smallBtnStyle,fontSize:10}}>Save</button>
+            style={{...smallBtnStyle,fontSize:12}}>저장</button>
         </div></>}
+
+        {notice&&<p role="status" className="operation-status">{notice}</p>}
+
+
+        <SectionHeader>소스 (Source Type)</SectionHeader>
+        <SourceControls settings={settings} field={field}/>
+
+        <SectionHeader collapsed={collapsed.params} onToggle={()=>tog("params")}>기본 설정 (Parameters)</SectionHeader>
+        {!collapsed.params&&<>
+
+        <Select label="생성기" value={settings.generatorMode} onChange={field("generatorMode")} options={[{value:"stable",label:"안정화 v4 (새 작업)"},{value:"legacy",label:"호환 v3 (기존 결과)"}]}/>
+        <p className="control-help">{settings.generatorMode==="stable"?"256px 기준 UV 범위로 파생 맵·필터를 계산합니다. 모드 전환 시 결과가 바뀝니다.":"기존 픽셀 기준과 Packed 결함까지 보존합니다. 수정된 출력을 원하면 안정화 v4로 전환하세요."}</p>
+        <Toggle label="반복 연결 (Seamless)" value={seamless} onChange={setSeamless}/>
+        {seamless&&<Toggle label="반복 보기 (2×2)" value={tiledPreview} onChange={setTiledPreview}/>}
+        <p className="control-help">{seamlessAdvice(settings)}</p>
+        <ResetBtn label="기본 설정 초기화" onClick={()=>{history.change(resetParameters(D));setTiledPreview(false);}}/>
+        </>}
+
+        <p className="control-help">고급 설정 (Advanced)</p>
+        <SectionHeader collapsed={collapsed.blend} onToggle={()=>tog("blend")}>레이어 합성 (Layer Blend)</SectionHeader>
+        {!collapsed.blend&&<>
+        <Toggle label="레이어 합성 사용" value={useBlend} onChange={setUseBlend}/>
+        {useBlend&&<>
+          <SourceControls settings={settings} field={field} layer2/>
+          <Select label="합성 방식" value={blendMode} onChange={setBlendMode} options={BLEND_MODE_OPTIONS}/>
+          <Slider label="합성 비율" defaultValue={D.blendOpacity} integer={false} value={blendOpacity} onChange={setBlendOpacity} min={0} max={1} step={0.05}/>
+          <ResetBtn label="합성 초기화" onClick={()=>{setBlendMode(D.blendMode);setBlendOpacity(D.blendOpacity);setBlend2Type(D.blend2Type);setBlend2Scale(D.blend2Scale);setBlend2Seed(D.blend2Seed);}}/></>}</>}
+
+        <SectionHeader collapsed={collapsed.levels} onToggle={()=>tog("levels")}>밝기·대비 (Levels)</SectionHeader>
+        {!collapsed.levels&&<>
+        <Slider label="밝기" defaultValue={D.brightness} integer={false} value={brightness} onChange={setBrightness} min={-0.5} max={0.5} step={0.01}/>
+        <Slider label="대비" defaultValue={D.contrast} integer={false} value={contrast} onChange={setContrast} min={0.1} max={3.0} step={0.05}/>
+        <Slider label="감마" defaultValue={D.gamma} integer={false} value={gamma} onChange={setGamma} min={0.2} max={3.0} step={0.05}/>
+        <ResetBtn label="밝기·대비 초기화" onClick={()=>{setBrightness(D.brightness);setContrast(D.contrast);setGamma(D.gamma);}}/></>}
+
+        <SectionHeader collapsed={collapsed.filters} onToggle={()=>tog("filters")}>필터 (Filters)</SectionHeader>
+        {!collapsed.filters&&<>
+        <Toggle label="필터 사용" value={filterEnabled} onChange={setFilterEnabled}/>
+        {filterEnabled&&<>
+          <Slider label="흐림 반경" defaultValue={D.filterBlurAmt} integer={true} value={filterBlurAmt} onChange={setFilterBlurAmt} min={0} max={8}/>
+          <Slider label="선명도" defaultValue={D.filterSharpenAmt} integer={false} value={filterSharpenAmt} onChange={setFilterSharpenAmt} min={0} max={5} step={0.1}/>
+          <Slider label="명암 단계 수" defaultValue={D.filterPosterizeSteps} integer={true} value={filterPosterizeSteps} onChange={setFilterPosterizeSteps} min={0} max={16}/>
+          <Toggle label="임계값 사용" value={filterUseThreshold} onChange={setFilterUseThreshold}/>
+          {filterUseThreshold&&<Slider label="임계값" defaultValue={D.filterThreshold} integer={false} value={filterThreshold} onChange={setFilterThreshold} min={0} max={1} step={0.01}/>}
+          <ResetBtn label="필터 초기화" onClick={()=>{setFilterBlurAmt(D.filterBlurAmt);setFilterSharpenAmt(D.filterSharpenAmt);setFilterPosterizeSteps(D.filterPosterizeSteps);setFilterUseThreshold(D.filterUseThreshold);setFilterThreshold(D.filterThreshold);}}/></>}</>}
+
+        <SectionHeader collapsed={collapsed.ramp} onToggle={()=>tog("ramp")}>Color Ramp</SectionHeader>
+        {!collapsed.ramp&&<>
+        <Toggle label="색상 변환 사용" value={useColorRamp} onChange={v=>{setUseColorRamp(v);if(v)setOutputType("height");}}/>
+        {useColorRamp&&<>
+          <Select label="Preset" value={colorRampPreset} onChange={setColorRampPreset} options={[{value:"terrain",label:"Terrain"},{value:"lava",label:"Lava"},{value:"ocean",label:"Ocean"},{value:"heatmap",label:"Heatmap"},{value:"moss",label:"Moss"},{value:"grayscale",label:"Grayscale"}]}/>
+          <RampPreview preset={colorRampPreset}/>
+          <ResetBtn label="색상 초기화" onClick={()=>{setColorRampPreset(D.colorRampPreset);}}/></>}</>}
 
         <div id="export-section"/>
         <SectionHeader collapsed={collapsed.xport} onToggle={()=>tog("xport")}>PNG 출력 (Export)</SectionHeader>
         {!collapsed.xport&&<>
         <div style={{marginBottom:10}}>
-          <label htmlFor="texture-name" style={{display:"block",fontSize:11,color:C.textDim,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:3}}>Texture Name</label>
-          <input id="texture-name" type="text" maxLength={256} value={textureName} onChange={e=>setTextureName(e.target.value)} placeholder="(optional prefix)"
-            style={{...inputStyle,fontSize:11}}/>
-          <div style={{fontSize:9,color:C.textDim,marginTop:3}}>{buildFilename(actualOutput,parseInt(resolution))}</div>
+          <label htmlFor="texture-name" style={{display:"block",fontSize:12,color:C.textDim,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:3}}>파일 이름</label>
+          <input id="texture-name" type="text" maxLength={256} value={textureName} onChange={e=>setTextureName(e.target.value)} placeholder="파일 이름 접두사 (선택)"
+            style={{...inputStyle,fontSize:12}}/>
+          <div style={{fontSize:12,color:C.textDim,marginTop:3}}>{buildFilename(displayedMap,parseInt(resolution))}</div>
         </div>
-        <Select label="Resolution" value={resolution} onChange={setResolution} options={[{value:"256",label:"256"},{value:"512",label:"512"},{value:"1024",label:"1024"},{value:"2048",label:"2048"}]}/>
-        {outputType==="height"&&!useColorRamp&&<Select label="Channels" value={channelMode} onChange={setChannelMode} options={[{value:"grayscale",label:"Grayscale"},{value:"rgba",label:"RGBA (4ch)"}]}/>}
-        <Toggle label="Invert" value={invert} onChange={setInvert}/>
-        <ResetBtn label="Reset Export" onClick={()=>{setResolution(D.resolution);setChannelMode(D.channelMode);setInvert(D.invert);setTextureName(D.textureName);}}/>
+        <Select label="출력 해상도" value={resolution} onChange={setResolution} options={[{value:"256",label:"256"},{value:"512",label:"512"},{value:"1024",label:"1024"},{value:"2048",label:"2048"}]}/>
+        {displayedMap==="height"&&<Select label="채널 구성" value={channelMode} onChange={setChannelMode} options={[{value:"grayscale",label:"Grayscale"},{value:"rgba",label:"RGBA (4ch)"}]}/>}
+        {!useChannelPack&&<Toggle label="반전" value={invert} onChange={setInvert}/>}
+        <ResetBtn label="출력 설정 초기화" onClick={()=>{setResolution(D.resolution);setChannelMode(D.channelMode);setInvert(D.invert);setTextureName(D.textureName);}}/>
         <button type="button" onClick={handleExport} disabled={exporting}
           onMouseEnter={()=>setExportHover(true)} onMouseLeave={()=>setExportHover(false)}
           style={{width:"100%",padding:"11px 0",marginTop:6,background:exporting?C.accentDim:exportHover?C.exportHover:C.export,border:"none",borderRadius:6,color:"#fff",fontSize:13,fontWeight:700,fontFamily:FONT,cursor:exporting?"wait":"pointer",letterSpacing:"0.04em",transition:"background 0.2s"}}>
-          {exporting?"Generating...":`Export PNG  (${resolution}x${resolution})`}
+          {exporting?"생성 중…":`현재 맵 PNG · ${displayedMap} (${resolution}×${resolution})`}
         </button>
         <fieldset className="zip-options"><legend>ZIP에 포함할 맵</legend>
           {["height","normal","ao","curvature","edge","colorRamp","packed"].map(map=><label key={map}>
@@ -424,21 +336,21 @@ function NoiseForgeFinal({initialSections={}}={}){
         <button type="button" onClick={handleBatchExport} disabled={exporting||!selectedMaps.length}
           onMouseEnter={()=>setBatchHover(true)} onMouseLeave={()=>setBatchHover(false)}
           style={{width:"100%",padding:"9px 0",marginTop:6,background:exporting?C.accentDim:batchHover?"#5a9bd5":"#3578a8",border:"none",borderRadius:6,color:"#fff",fontSize:12,fontWeight:600,fontFamily:FONT,cursor:exporting?"wait":"pointer",letterSpacing:"0.04em",transition:"background 0.2s"}}>
-          {exporting?"Generating...":`선택 맵 ZIP 저장 (${selectedMaps.length})`}
+          {exporting?"생성 중…":`선택 맵 ZIP 저장 (${selectedMaps.length})`}
         </button>
         </>}
 
         <SectionHeader collapsed={collapsed.pack} onToggle={()=>tog("pack")}>채널 패킹 (Channel Pack)</SectionHeader>
         {!collapsed.pack&&<>
-        <Toggle label="Enable Channel Packing" value={useChannelPack} onChange={setUseChannelPack}/>
+        <Toggle label="채널 패킹 사용" value={useChannelPack} onChange={setUseChannelPack}/>
         {useChannelPack&&<>
-          <div style={{fontSize:9,color:C.textDim,marginBottom:8}}>Assign map types to RGBA channels for packed texture export. Preview shows packed result.</div>
-          <div style={{fontSize:10,color:C.textDim,marginBottom:4}}>Convention Presets</div>
+          <div style={{fontSize:12,color:C.textDim,marginBottom:8}}>RGBA 채널에 저장할 맵을 지정합니다. 미리보기에서 패킹 결과를 확인하세요.</div>
+          <div style={{fontSize:12,color:C.textDim,marginBottom:4}}>채널 구성 프리셋</div>
           <p className="control-help">UE5 ORM: AO / Height / 0 / 1. Unity Mask: 0 / AO / 0 / 반전 Height. Height는 Roughness·Smoothness가 아닙니다. 안정화 v4는 상수 0·1과 반전을 지원하며, 호환 v3에는 기존 상수 제한이 남습니다.</p>
           <div style={{display:"flex",gap:4,marginBottom:10,flexWrap:"wrap"}}>
             {PACK_PRESETS.map(([name,cfg])=>
               <button type="button" key={name} onClick={()=>{setPackR(cfg.r);setPackG(cfg.g);setPackB(cfg.b);setPackA(cfg.a);setPackInvR(!!cfg.ir);setPackInvG(!!cfg.ig);setPackInvB(!!cfg.ib);setPackInvA(!!cfg.ia);}}
-                style={{padding:"4px 8px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.text,fontSize:9,fontFamily:FONT,cursor:"pointer"}}>{name}</button>)}
+                style={{padding:"4px 8px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.text,fontSize:12,fontFamily:FONT,cursor:"pointer"}}>{name}</button>)}
           </div>
           {[
             ["R",packR,setPackR,packInvR,setPackInvR,"#ff6b6b"],
@@ -449,7 +361,7 @@ function NoiseForgeFinal({initialSections={}}={}){
             <div key={ch} style={{display:"flex",alignItems:"center",gap:5,marginBottom:5}}>
               <span style={{fontSize:12,fontWeight:700,color,fontFamily:FONT,width:14,flexShrink:0}}>{ch}</span>
               <select aria-label={`${ch} channel source`} value={val} onChange={e=>setter(e.target.value)}
-                style={{...inputStyle,flex:1,fontSize:10,padding:"5px 6px",cursor:"pointer"}}>
+                style={{...inputStyle,flex:1,fontSize:12,padding:"5px 6px",cursor:"pointer"}}>
                 <optgroup label="Maps">
                   <option value="height">Height</option>
                   <option value="ao">AO</option>
@@ -469,22 +381,23 @@ function NoiseForgeFinal({initialSections={}}={}){
               <button type="button" aria-label={`Invert ${ch} channel`} aria-pressed={inv} onClick={()=>invSetter(!inv)} title="Invert"
                 style={{width:20,height:20,borderRadius:3,border:`1px solid ${inv?color:C.inputBorder}`,
                   background:inv?color+"30":"transparent",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                <span style={{fontSize:9,color:inv?color:C.textDim,fontFamily:FONT,fontWeight:700}}>I</span>
+                <span style={{fontSize:12,color:inv?color:C.textDim,fontFamily:FONT,fontWeight:700}}>I</span>
               </button>
             </div>)}
-          <div style={{fontSize:9,color:C.textDim,marginTop:4,marginBottom:8,padding:"4px 6px",background:C.input,borderRadius:3,border:`1px solid ${C.panelBorder}`}}>
+          <div style={{fontSize:12,color:C.textDim,marginTop:4,marginBottom:8,padding:"4px 6px",background:C.input,borderRadius:3,border:`1px solid ${C.panelBorder}`}}>
             R={packR}{packInvR?"(inv)":""} G={packG}{packInvG?"(inv)":""} B={packB}{packInvB?"(inv)":""} A={packA}{packInvA?"(inv)":""}
           </div>
           <button type="button" onClick={handlePackExport} disabled={exporting}
             style={{width:"100%",padding:"9px 0",marginTop:2,background:exporting?C.accentDim:"#7c4dbd",border:"none",borderRadius:6,color:"#fff",fontSize:12,fontWeight:600,fontFamily:FONT,cursor:exporting?"wait":"pointer",letterSpacing:"0.04em",transition:"background 0.2s"}}>
-            {exporting?"Generating...":`Export Packed  (${resolution}x${resolution})`}
+            {exporting?"생성 중…":`Packed PNG 저장 (${resolution}x${resolution})`}
           </button>
-          <ResetBtn label="Reset Pack" onClick={()=>{setPackR(D.packR);setPackG(D.packG);setPackB(D.packB);setPackA(D.packA);setPackInvR(D.packInvR);setPackInvG(D.packInvG);setPackInvB(D.packInvB);setPackInvA(D.packInvA);}}/></>}</>}
+          <ResetBtn label="패킹 초기화" onClick={()=>{setPackR(D.packR);setPackG(D.packG);setPackB(D.packB);setPackA(D.packA);setPackInvR(D.packInvR);setPackInvG(D.packInvG);setPackInvB(D.packInvB);setPackInvA(D.packInvA);}}/></>}</>}
 
-        <div style={{fontSize:10,color:C.textDim,marginTop:8,textAlign:"center"}}>
+        <div style={{fontSize:12,color:C.textDim,marginTop:8,textAlign:"center"}}>
           계산: {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} | {genTime.toFixed(0)}ms
-          {parseInt(resolution)>=2048&&<span style={{color:"#d29922"}}> | Export may take a few seconds</span>}
+          {parseInt(resolution)>=2048&&<span style={{color:"#d29922"}}> | 고해상도 출력은 시간이 걸릴 수 있습니다</span>}
         </div>
+        <Guide onApply={values=>{history.end();history.change(values,true);setNotice("예제 전체 설정을 적용했습니다. Undo로 복원할 수 있습니다.");}} onSave={values=>saveJson("project",values)}/>
         <div style={{height:20}}/>
       </div>
 
@@ -493,17 +406,37 @@ function NoiseForgeFinal({initialSections={}}={}){
         onMouseEnter={e=>e.currentTarget.style.background=C.accent}
         onMouseLeave={e=>{if(!dragging.current)e.currentTarget.style.background=C.panelBorder;}}/>
 
-      <div className="preview-panel" style={{flex:1,display:"flex",alignItems:"stretch",justifyContent:"flex-start",flexDirection:"column",gap:12,padding:16,minWidth:0,background:`repeating-conic-gradient(#1a1d27 0% 25%, #14161e 0% 50%) 50%/20px 20px`,position:"relative",overflow:"auto"}}>
+      <div className="preview-panel" style={{flex:1,display:"flex",alignItems:"stretch",justifyContent:"flex-start",flexDirection:"column",gap:12,padding:16,minWidth:0,background:"#191e27",position:"relative",overflow:"auto"}}>
         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-          <div className="preview-actions">
+          <div className="preview-actions" role="group" aria-label="출력 맵 선택">
             <label>채널 보기 <select aria-label="미리보기 채널" value={viewChannel} onChange={event=>setViewChannel(event.target.value)}>
               {["rgba","r","g","b","a"].map(channel=><option key={channel} value={channel}>{channel.toUpperCase()}</option>)}
             </select></label>
             <p className="control-help">채널 보기는 검사 전용이며 PNG·ZIP 출력은 원본 RGBA입니다.</p>
-            {[["height","Height"],["normal","Normal"],["ao","AO"],["curvature","Curvature"],["edge","Edge"]].map(([v,l])=><OutputButton key={v} val={v} label={l} active={!useChannelPack&&outputType===v} onClick={()=>{setUseChannelPack(false);setOutputType(v);}}/>)}
-            <button type="button" disabled={exporting} onClick={useChannelPack?handlePackExport:handleExport}>현재 맵 PNG ({resolution}px)</button>
+            {[["height","Height"],["normal","Normal"],["ao","AO"],["curvature","Curvature"],["edge","Edge"],["colorRamp","Color Ramp"],["packed","Packed"]].map(([v,l])=><OutputButton key={v} val={v} label={l} active={displayedMap===v} onClick={()=>history.change(selectMap(v))}/>)}
+            <button type="button" disabled={exporting} onClick={handleExport}>현재 맵 PNG · {displayedMap} ({resolution}px)</button>
             <p className="control-help">계산 {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} · 출력 {resolution}×{resolution} · {useChannelPack?"Packed 출력":"일반 맵 출력"}</p>
           </div>
+        <section aria-label="생성 작업" className="job-status">
+          <p role="status">{preview.state.label}{!preview.current&&preview.result?" · 이전 결과 표시 중":""}</p>
+          {preview.state.error&&<p role="alert">{preview.state.error}</p>}
+          {preview.state.busy&&<button type="button" onClick={preview.cancel}>미리보기 취소</button>}
+          {!preview.state.busy&&(preview.state.error||preview.state.cancelled)&&<button type="button" onClick={preview.retry}>미리보기 재시도</button>}
+          {exporting&&<div>
+            <p role="status">{exportStatus?.stage} · 완료 단계 {exportStatus?.done}/{exportStatus?.total}</p>
+            <progress aria-label="출력 완료 단계" value={exportStatus?.done||0} max={exportStatus?.total||1}/>
+            <button type="button" onClick={cancelExport}>출력 취소</button>
+            <p className="control-help">출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다.</p>
+          </div>}
+        </section>
+          <section className="map-adjustments" aria-label="표시 맵 세부 설정">
+        {(useChannelPack?[packR,packG,packB,packA].some(v=>["normalR","normalG","normalB"].includes(v)):outputType==="normal")&&<><Slider label="Normal 강도" defaultValue={D.normalStrength} integer={false} value={normalStrength} onChange={setNormalStrength} min={0} max={20} step={0.5}/>
+          <ResetBtn label="Normal 초기화" onClick={()=>setNormalStrength(D.normalStrength)}/></>}
+        {(useChannelPack?[packR,packG,packB,packA].includes("ao"):outputType==="ao")&&<><Slider label="AO 반경" defaultValue={D.aoRadius} integer={true} value={aoRadius} onChange={setAoRadius} min={1} max={12}/><Slider label="AO 강도" defaultValue={D.aoIntensity} integer={false} value={aoIntensity} onChange={setAoIntensity} min={0} max={30} step={0.5}/>
+          <ResetBtn label="AO 초기화" onClick={()=>{setAoRadius(D.aoRadius);setAoIntensity(D.aoIntensity);}}/></>}
+        {(useChannelPack?[packR,packG,packB,packA].some(v=>["curvature","edge"].includes(v)):(outputType==="curvature"||outputType==="edge"))&&<><Slider label={useChannelPack?"곡률·경계 강도":outputType==="edge"?"경계 강도":"곡률 강도"} defaultValue={D.curvatureStrength} integer={false} value={curvatureStrength} onChange={setCurvatureStrength} min={0} max={40}/>
+          <ResetBtn label="곡률·경계 초기화" onClick={()=>setCurvatureStrength(D.curvatureStrength)}/></>}
+          </section>
           <Tag color={tagColor}>{useChannelPack?"PACKED":actualOutput.toUpperCase()}</Tag>
           {seamless&&<Tag color="#56d364">SEAMLESS</Tag>}
           {tiledPreview&&seamless&&<Tag color="#56d364">2x2</Tag>}
@@ -511,20 +444,20 @@ function NoiseForgeFinal({initialSections={}}={}){
           {useColorRamp&&actualOutput==="colorRamp"&&<Tag color="#f0883e">COLOR RAMP</Tag>}
           {useChannelPack&&<Tag color="#7c4dbd">R:{packR.substring(0,3)} G:{packG.substring(0,3)} B:{packB.substring(0,3)} A:{packA.substring(0,3)}</Tag>}
         </div>
-        <div style={{position:"relative",alignSelf:"center",width:`min(${previewSize}px, 100%)`}}>
+        <div className="preview-surface" style={{position:"relative",alignSelf:"center",width:`min(${previewSize}px, 100%)`}}>
           <canvas className="preview-image" aria-label={HELP_TEXT.preview} ref={canvasRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",imageRendering:"pixelated",borderRadius:2,boxShadow:`0 0 60px ${tagColor}12`,display:tiledPreview&&seamless?"none":"block"}}>{HELP_TEXT.preview}</canvas>
           {tiledPreview&&seamless&&<div className="preview-image" ref={tileRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",borderRadius:2,backgroundSize:"50% 50%",backgroundRepeat:"repeat",imageRendering:"pixelated",boxShadow:`0 0 60px ${tagColor}12`}}/>}
           {seamless&&!tiledPreview&&<div style={{position:"absolute",top:-4,left:-4,right:-4,bottom:-4,border:`2px dashed ${tagColor}50`,borderRadius:4,pointerEvents:"none"}}/>}
         </div>
         <div style={{alignSelf:"flex-end",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-          <div style={{fontSize:11,color:C.textDim,fontFamily:FONT,background:"rgba(13,15,20,0.85)",padding:"4px 10px",borderRadius:4}}>
+          <div style={{fontSize:12,color:C.textDim,fontFamily:FONT,background:C.panel,padding:"4px 10px",borderRadius:4}}>
             {noiseType}{useFbm&&["perlin","value","worley"].includes(noiseType)?" + fBm":""}{useBlend?` + ${blend2Type}`:""}
           </div>
-          <div style={{display:"flex",alignItems:"center",gap:2,background:"rgba(13,15,20,0.85)",borderRadius:4,padding:"2px 4px"}}>
-            <button type="button" onClick={()=>setPreviewSize(s=>Math.max(200,s-50))}
+          <div style={{display:"flex",alignItems:"center",gap:2,background:C.panel,borderRadius:4,padding:"2px 4px"}}>
+            <button type="button" aria-label="미리보기 축소" disabled={previewSize<=200} onClick={()=>setPreviewSize(s=>Math.max(200,s-50))}
               style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize<=200?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize<=200?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>-</button>
-            <span style={{fontSize:10,color:C.textDim,fontFamily:FONT,minWidth:85,textAlign:"center"}}>표시 {previewSize}px</span>
-            <button type="button" onClick={()=>setPreviewSize(s=>Math.min(700,s+50))}
+            <span style={{fontSize:12,color:C.textDim,fontFamily:FONT,minWidth:85,textAlign:"center"}}>표시 {displaySize===null?"측정 중":`${displaySize}px`} · 설정 {previewSize}px</span>
+            <button type="button" aria-label="미리보기 확대" disabled={previewSize>=700} onClick={()=>setPreviewSize(s=>Math.min(700,s+50))}
               style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize>=700?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize>=700?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>+</button>
           </div>
         </div>

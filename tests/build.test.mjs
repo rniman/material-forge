@@ -41,7 +41,9 @@ test('Static React render covers normal, advanced controls and legacy preset lab
     assert.match(defaultMarkup,/프로젝트 저장/);
     assert.match(defaultMarkup,/실행 취소/);
     assert.match(defaultMarkup,/aria-expanded="false"/);
-    assert.ok(defaultMarkup.indexOf('Source Type')<defaultMarkup.indexOf('Output Map'));
+    assert.doesNotMatch(defaultMarkup,/출력 맵 \(Output Map\)/);
+    assert.equal([...defaultMarkup.matchAll(/>Height<\/button>/g)].length,1);
+    assert.match(defaultMarkup,/aria-label="출력 맵 선택"/);
     assert.doesNotMatch(defaultMarkup,/Layer 2 Source/);
     assert.match(defaultMarkup,/type="number"/);
     assert.match(defaultMarkup,/role="separator"/);
@@ -56,7 +58,7 @@ test('Static React render covers normal, advanced controls and legacy preset lab
       const markup=renderToStaticMarkup(React.createElement(NoiseForgeFinal,{initialSections:{fbm:false,blend:false,levels:false,filters:false,ramp:false,pack:false,presets:false}}));
       assert.match(markup,/MATERIAL FORGE/);
       assert.match(markup,/Legacy/);
-      assert.match(markup,/material-forge_(?:height|normal|ao|curvature|colorRamp)_/);
+      assert.match(markup,/material-forge_(?:height|normal|ao|curvature|colorRamp|packed)_/);
       assert.match(markup,/<main\b/);
       const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
       assert.equal(ids.length,new Set(ids).size,'Unique ids');

@@ -5,37 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Material Forge - Procedural Texture &amp; Material Tool</title>
     <style>* { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0d0f14; overflow: hidden; }
+  body { background: #11151c; overflow: hidden; }
   input[type="range"] { -webkit-appearance: auto; }
   select { -webkit-appearance: auto; }
   ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #141821; }
-  ::-webkit-scrollbar-thumb { background: #2a3244; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3a4a64; }
-  :focus-visible { outline: 2px solid #4ea8de; outline-offset: 2px; }
+  ::-webkit-scrollbar-track { background: #242b36; }
+  ::-webkit-scrollbar-thumb { background: #627189; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #627189; }
+  :focus-visible { outline: 2px solid #66b3ff; outline-offset: 2px; }
   button, summary { cursor: pointer; }
   button:disabled { opacity: 0.45; cursor: default; }
   .project-actions, .preview-actions { display: flex; flex-wrap: wrap; gap: 6px; }
   .project-actions button, .preview-actions button, .settings-panel input + button {
-    padding: 6px 8px; color: #d8e2ee; background: #202b3d;
-    border: 1px solid #3a4a64; border-radius: 4px; font-size: 13px;
+    padding: 6px 8px; color: #edf2f7; background: #151b24;
+    border: 1px solid #627189; border-radius: 4px; font-size: 13px;
   }
   .project-actions { padding: 8px 0; }
   .project-actions details { width: 100%; font-size: 13px; }
   .control-help, .operation-status, .input-error { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
-  .control-help { color: #a8b7ca; margin: 6px 0; }
+  .control-help { color: #b5c0d0; margin: 6px 0; }
   .operation-status { color: #e6c177; }
   .input-error { color: #ffb4b4; max-width: 180px; }
-  .preview-actions { width: 100%; background: #141821ed; padding: 6px; border-radius: 4px; }
+  .preview-actions { width: 100%; background: #242b36; padding: 12px; border: 1px solid #465267; border-radius: 8px; }
   .preview-actions p { width: 100%; }
-  .job-status, .guide, .zip-options { margin: 10px 0; padding: 8px; border: 1px solid #3a4a64; border-radius: 4px; font-size: 13px; line-height: 1.5; }
-  .job-status button, .guide button { padding: 5px; margin: 3px; background: #202b3d; color: #d8e2ee; border: 1px solid #3a4a64; border-radius: 4px; }
+  .job-status, .guide, .zip-options { margin: 10px 0; padding: 8px; border: 1px solid #627189; border-radius: 4px; font-size: 13px; line-height: 1.5; }
+  .job-status button, .guide button { padding: 5px; margin: 3px; background: #151b24; color: #edf2f7; border: 1px solid #627189; border-radius: 4px; }
   .job-status progress { max-width: 100%; }
   .zip-options label { display: inline-flex; gap: 4px; margin: 4px; }
   .guide h2 { font-size: 14px; margin-top: 12px; }
   .guide ol { padding-left: 20px; }
   .guide a { color: #79c0ff; }
-  .example-card { border-bottom: 1px solid #3a4a64; padding-bottom: 10px; }
+  .example-card { border-bottom: 1px solid #627189; padding-bottom: 10px; }
   .preview-image { max-width: 100%; object-fit: contain; }
   @media (max-width: 720px) {
     body { overflow: auto; }
@@ -45,6 +45,36 @@
     .preview-panel { min-height: 620px; flex: auto !important; }
     .preview-image { max-width: 90vw; max-height: 90vw; }
   }
+
+/* Shared controls follow the panel/input contrast hierarchy. */
+:root { color-scheme: dark; }
+button, input, select, summary { font-family: inherit; }
+button, select, summary { min-height: 32px; }
+input[type="number"] { font-family: 'Cascadia Code', Consolas, monospace; font-variant-numeric: tabular-nums; }
+.preview-actions select { background: #151b24; color: #edf2f7; border: 1px solid #627189; border-radius: 6px; padding: 5px 8px; }
+button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
+.job-status, .guide, .zip-options { background: #191e27; border-color: #465267; padding: 12px; border-radius: 6px; }
+.preview-image { background: repeating-conic-gradient(#303946 0% 25%, #242b36 0% 50%) 50% / 20px 20px; }
+.source-categories { display: flex; gap: 6px; margin: 0 0 12px; }
+.source-categories button { flex: 1; padding: 8px 4px; border: 1px solid #627189; border-radius: 6px; background: #151b24; color: #edf2f7; font-size: 13px; }
+.source-categories button[aria-pressed="true"] { background: #66b3ff; color: #151b24; font-weight: 700; box-shadow: inset 0 -3px #151b24; }
+.source-octaves { min-width: 0; padding: 10px; margin: 12px 0; border: 1px solid #627189; border-radius: 6px; }
+.source-octaves legend { font-size: 13px; padding: 0 4px; }
+.source-octaves:disabled { opacity: 0.6; }
+.map-adjustments { width: 100%; max-width: 420px; }
+.map-adjustments:empty { display: none; }
+.map-adjustments:not(:empty) { padding: 12px; background: #242b36; border: 1px solid #465267; border-radius: 8px; }
+
+/* Keep the preview reachable while scrolling settings on narrow screens. */
+.job-status { width: 100%; margin: 0; padding: 6px 10px; }
+@media (max-width: 720px) {
+  body { overflow: hidden; }
+  .workspace { height: 100dvh !important; min-height: 0; overflow: hidden !important; }
+  .settings-panel { flex: 0 0 44%; height: 44% !important; min-height: 0; overflow-y: auto !important; border-bottom: 2px solid #627189; }
+  .preview-panel { min-height: 0; flex: 1 !important; padding: 10px !important; }
+  .preview-surface { max-width: 28dvh; }
+  .preview-actions { padding: 8px; }
+}
 </style>
   </head>
   <body>
@@ -7515,11 +7545,11 @@ SOFTWARE.
   });
 
   // src/main.jsx
-  var import_react6 = __toESM(require_react(), 1);
+  var import_react7 = __toESM(require_react(), 1);
   var import_client3 = __toESM(require_client(), 1);
 
   // src/ui/app.jsx
-  var import_react5 = __toESM(require_react(), 1);
+  var import_react6 = __toESM(require_react(), 1);
 
   // src/settings/defaults.js
   var DEFAULTS = {
@@ -7788,7 +7818,7 @@ SOFTWARE.
     const cancel = () => {
       generation.current++;
       client.current?.cancel();
-      setState({ busy: false, error: "", label: "미리보기 취소됨 · 재시도 또는 설정 변경" });
+      setState({ busy: false, error: "", cancelled: true, label: "미리보기 취소됨 · 재시도 또는 설정 변경" });
     };
     return { result, state, cancel, retry: () => setRetry((value) => value + 1), current: result?.key === key };
   }
@@ -7798,11 +7828,11 @@ SOFTWARE.
   var mapFilename = (settings, map, size = Number(settings.resolution)) => `${fileStem(settings)}_${map}_${size}x${size}_s${settings.seed}.png`;
 
   // src/ui/theme.js
-  var FONT = `'JetBrains Mono','Fira Code','SF Mono','Cascadia Code',monospace`;
-  var C = { bg: "#0d0f14", panel: "#141821", panelBorder: "#1e2433", input: "#0d0f14", inputBorder: "#2a3244", accent: "#4ea8de", accentDim: "#2b6b94", text: "#c9d1d9", textDim: "#9ca9ba", textBright: "#ecf0f5", export: "#2ea043", exportHover: "#3fb950" };
-  var OUTPUT_COLORS = { height: "#4ea8de", normal: "#da7756", ao: "#b392f0", curvature: "#56d364", edge: "#d2a8ff", colorRamp: "#f0883e", packed: "#7c4dbd" };
-  var inputStyle = { width: "100%", padding: "7px 10px", background: C.input, border: `1px solid ${C.inputBorder}`, borderRadius: 4, color: C.text, fontSize: 12, fontFamily: FONT, boxSizing: "border-box" };
-  var smallBtnStyle = { padding: "7px 12px", background: C.inputBorder, border: "none", borderRadius: 4, color: C.text, fontSize: 11, fontFamily: FONT, cursor: "pointer" };
+  var FONT = `system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif`;
+  var C = { bg: "#11151c", panel: "#242b36", panelBorder: "#465267", input: "#151b24", inputBorder: "#627189", accent: "#66b3ff", accentDim: "#66b3ff", text: "#edf2f7", textDim: "#b5c0d0", textBright: "#ffffff", export: "#24733c", exportHover: "#2c8648" };
+  var OUTPUT_COLORS = { height: "#66b3ff", normal: "#ffab85", ao: "#cbb0ff", curvature: "#76df9b", edge: "#e0b5ff", colorRamp: "#ffbb70", packed: "#cbb0ff" };
+  var inputStyle = { width: "100%", padding: "8px 10px", background: C.input, border: `1px solid ${C.inputBorder}`, borderRadius: 6, color: C.text, fontSize: 14, fontFamily: FONT, boxSizing: "border-box" };
+  var smallBtnStyle = { padding: "8px 12px", background: C.input, border: `1px solid ${C.inputBorder}`, borderRadius: 6, color: C.text, fontSize: 13, fontFamily: FONT, cursor: "pointer" };
 
   // src/ui/controls.jsx
   var import_react3 = __toESM(require_react(), 1);
@@ -8085,7 +8115,7 @@ SOFTWARE.
     };
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { marginBottom: 11 }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", gap: 6, alignItems: "center", marginBottom: 3 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { fontSize: 13, color: C.textDim }, children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { fontSize: 14, color: C.text }, children: label }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, { id: `${id}-number`, label: `${label} 직접 입력`, value, onChange, min, max, integer })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 8 }, children: [
@@ -8126,43 +8156,36 @@ SOFTWARE.
   function Select({ label, value, onChange, options }) {
     const id = (0, import_react3.useId)();
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { marginBottom: 11 }, children: [
-      label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { display: "block", fontSize: 13, color: C.textDim, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 3 }, children: label }),
+      label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { display: "block", fontSize: 14, color: C.text, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 3 }, children: label }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", { id, value, onChange: (e) => onChange(e.target.value), style: { ...inputStyle, cursor: "pointer" }, children: options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: o.value, children: o.label }, o.value)) })
     ] });
   }
-  function GroupedSelect({ label, value, onChange, groups, ariaLabel }) {
-    const id = (0, import_react3.useId)();
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { marginBottom: 11 }, children: [
-      label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { display: "block", fontSize: 13, color: C.textDim, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 3 }, children: label }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", { id, "aria-label": label ? void 0 : ariaLabel, value, onChange: (e) => onChange(e.target.value), style: { ...inputStyle, cursor: "pointer" }, children: groups.map((g) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", { label: g.label, children: g.options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", { value: o.value, children: o.label }, o.value)) }, g.label)) })
-    ] });
-  }
   function Toggle({ label, value, onChange }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", role: "switch", "aria-checked": value, onClick: () => onChange(!value), style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10, cursor: "pointer", fontSize: 12, color: C.text, border: 0, background: "transparent", fontFamily: FONT, textAlign: "left" }, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", role: "switch", "aria-checked": value, onClick: () => onChange(!value), style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10, cursor: "pointer", fontSize: 14, color: C.text, border: 0, background: "transparent", fontFamily: FONT, textAlign: "left" }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { "aria-hidden": "true", style: { width: 36, height: 20, borderRadius: 10, position: "relative", background: value ? C.accent : C.inputBorder, transition: "background 0.2s", flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { width: 16, height: 16, borderRadius: 8, background: "#fff", position: "absolute", top: 2, left: value ? 18 : 2, transition: "left 0.2s" } }) }),
       label
     ] });
   }
   function SectionHeader({ children, collapsed, onToggle }) {
-    if (onToggle === void 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 13, fontWeight: 700, color: C.accentDim, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 7, marginTop: 14, borderBottom: `1px solid ${C.panelBorder}`, paddingBottom: 4 }, children });
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", "aria-expanded": !collapsed, onClick: onToggle, style: { width: "100%", border: 0, background: "transparent", fontFamily: FONT, textAlign: "left", fontSize: 13, fontWeight: 700, color: C.accentDim, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: collapsed ? 4 : 7, marginTop: 14, borderBottom: `1px solid ${C.panelBorder}`, paddingBottom: 4, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", userSelect: "none" }, children: [
+    if (onToggle === void 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 13, fontWeight: 700, color: C.textBright, letterSpacing: "0.02em", textTransform: "uppercase", marginBottom: 7, marginTop: 22, borderBottom: `1px solid ${C.panelBorder}`, paddingBottom: 10 }, children });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", "aria-expanded": !collapsed, onClick: onToggle, style: { width: "100%", border: 0, background: "transparent", fontFamily: FONT, textAlign: "left", fontSize: 13, fontWeight: 700, color: C.textBright, letterSpacing: "0.02em", textTransform: "uppercase", marginBottom: collapsed ? 4 : 7, marginTop: 22, borderBottom: `1px solid ${C.panelBorder}`, paddingBottom: 10, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", userSelect: "none" }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 8, color: C.textDim, transition: "transform 0.2s", transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)" }, children: "▼" })
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 12, color: C.textDim, transition: "transform 0.2s", transform: collapsed ? "rotate(-90deg)" : "rotate(0deg)" }, children: "▼" })
     ] });
   }
   function SeedInput({ label, value, onChange }) {
     const id = (0, import_react3.useId)();
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 6, marginBottom: 10, alignItems: "flex-end" }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { flex: 1 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { display: "block", fontSize: 13, color: C.textDim, marginBottom: 3 }, children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", { htmlFor: id, style: { display: "block", fontSize: 14, color: C.text, marginBottom: 3 }, children: label }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, { id, label, value, onChange, min: -2147483648, max: 2147483647, integer: true })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => onChange(Math.floor(Math.random() * 99999)), style: smallBtnStyle, title: "Random Seed", children: "Dice" })
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => onChange(Math.floor(Math.random() * 99999)), style: smallBtnStyle, title: "Seed 무작위 변경", children: "무작위" })
     ] });
   }
   function OutputButton({ val, label, active, onClick }) {
     const bc = OUTPUT_COLORS[val];
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick, style: { padding: "6px 10px", border: `1px solid ${active ? bc : C.inputBorder}`, borderRadius: 4, background: active ? bc + "18" : "transparent", color: active ? bc : C.textDim, fontSize: 13, fontFamily: FONT, cursor: "pointer", fontWeight: active ? 700 : 400, transition: "all 0.15s" }, children: label });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", "aria-pressed": active, onClick, style: { padding: "8px 12px", border: `1px solid ${active ? bc : C.inputBorder}`, borderRadius: 4, background: active ? bc : C.input, color: active ? C.input : C.text, fontSize: 13, fontFamily: FONT, cursor: "pointer", boxShadow: active ? `inset 0 -3px 0 ${C.input}` : "none", fontWeight: active ? 700 : 400, transition: "all 0.15s" }, children: label });
   }
   function Tag({ color, children }) {
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 11, color, background: color + "18", padding: "3px 10px", borderRadius: 3, border: `1px solid ${color}40`, fontFamily: FONT }, children });
@@ -8174,7 +8197,7 @@ SOFTWARE.
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { height: 16, borderRadius: 3, marginBottom: 10, border: `1px solid ${C.inputBorder}`, background: `linear-gradient(90deg, ${stops})` } });
   }
   function ResetBtn({ onClick, label }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick, style: { width: "100%", padding: "4px", background: "transparent", border: `1px solid ${C.inputBorder}`, borderRadius: 3, color: C.textDim, fontSize: 13, fontFamily: FONT, cursor: "pointer", marginBottom: 2, marginTop: 2 }, children: label || "Reset" });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick, style: { width: "100%", padding: "4px", background: "transparent", border: `1px solid ${C.inputBorder}`, borderRadius: 3, color: C.textDim, fontSize: 13, fontFamily: FONT, cursor: "pointer", marginBottom: 2, marginTop: 2 }, children: label || "초기화" });
   }
 
   // src/data/help.js
@@ -8326,6 +8349,84 @@ SOFTWARE.
     ] });
   }
 
+  // src/ui/source-controls.jsx
+  var import_react5 = __toESM(require_react(), 1);
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+  var CATEGORY_LABELS = { Noise: "노이즈", Pattern: "패턴", Gradient: "그라디언트" };
+  var usesSeed = (type) => ["perlin", "value", "worley", "domainWarp", "scratches", "truchet"].includes(type);
+  var usesScale = (type) => !["gradientLinear", "gradientRadial", "gradientDiamond"].includes(type);
+  var usesFbm = (type) => ["perlin", "value", "worley"].includes(type);
+  var DETAILS = {
+    brick: [["patternMortar", "줄눈 폭", 0.01, 0.2, 0.01], ["patternRowOffset", "행 어긋남", 0, 1, 0.05]],
+    checker: [["patternSoftness", "경계 부드러움", 0, 0.5, 0.01]],
+    hexagon: [["patternEdgeWidth", "육각형 폭", 0.1, 0.8, 0.01]],
+    gradientLinear: [["patternAngle", "방향", 0, 360, 1]],
+    grid: [["patternLineWidth", "선 폭", 0.02, 0.5, 0.01], ["patternAngle", "방향", 0, 360, 1]],
+    stripes: [["patternLineWidth", "선 폭", 0.02, 0.5, 0.01], ["patternAngle", "방향", 0, 360, 1]],
+    weave: [["patternLineWidth", "실 폭", 0.02, 0.5, 0.01]],
+    dots: [["patternDotSize", "점 크기", 0.05, 0.5, 0.01]],
+    crosshatch: [["patternLineWidth", "선 폭", 0.02, 0.5, 0.01], ["patternAngle", "방향", 0, 360, 1]],
+    scratches: [["patternAngle", "방향", 0, 360, 1]],
+    herringbone: [["patternLineWidth", "선 폭", 0.02, 0.5, 0.01]],
+    domainWarp: [["warpStrength", "Warp Strength", 0.1, 8, 0.1], ["warpIterations", "Warp Iterations", 1, 5, 1]]
+  };
+  function SourceControls({ settings, field, layer2 = false }) {
+    const typeKey = layer2 ? "blend2Type" : "noiseType";
+    const type = settings[typeKey];
+    const group = NOISE_GROUPS.find((group2) => group2.options.some((option) => option.value === type));
+    const prefix = layer2 ? "Layer 2 " : "";
+    const slider = ([key, label, min, max, step]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: prefix + label, value: settings[key], onChange: field(key), defaultValue: DEFAULTS[key], min, max, step, integer: key === "octaves" || key === "warpIterations" }, key);
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { "aria-label": layer2 ? "레이어 2 소스 설정" : "기본 소스 설정", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "source-categories", role: "group", "aria-label": prefix + "소스 분류", children: NOISE_GROUPS.map((category) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        "button",
+        {
+          type: "button",
+          "aria-pressed": category === group,
+          onClick: () => {
+            if (category !== group) field(typeKey)(category.options[0].value);
+          },
+          children: CATEGORY_LABELS[category.label]
+        },
+        category.label
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: layer2 ? "Layer 2 Source" : "Source Type", value: type, onChange: field(typeKey), options: group.options }),
+      usesScale(type) && slider([layer2 ? "blend2Scale" : "scale", "Scale", 0.5, 50, 0.5]),
+      usesSeed(type) && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SeedInput, { label: prefix + "Seed", value: settings[layer2 ? "blend2Seed" : "seed"], onChange: field(layer2 ? "blend2Seed" : "seed") }),
+      !usesSeed(type) && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "control-help", children: [
+        "이 소스는 Seed를 사용하지 않습니다.",
+        !usesScale(type) && " Scale도 적용되지 않습니다."
+      ] }),
+      settings.useBlend && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "소스·Scale·Seed는 레이어별 값입니다. 아래 세부 값은 해당 값을 사용하는 두 레이어가 공유합니다." }),
+      (DETAILS[type] || []).map(slider),
+      type === "worley" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: prefix + "Distance", value: settings.distanceMetric, onChange: field("distanceMetric"), options: ["euclidean", "manhattan", "chebyshev"].map((value) => ({ value, label: value })) }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: prefix + "Worley Output", value: settings.worleyOutput, onChange: field("worleyOutput"), options: ["f1", "f2", "f2-f1"].map((value) => ({ value, label: value })) })
+      ] }),
+      usesFbm(type) && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: prefix + "Enable fBm", value: settings.useFbm, onChange: field("useFbm") }),
+      type === "domainWarp" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "왜곡 계산은 아래 옥타브 값을 항상 사용합니다." }),
+      (usesFbm(type) || type === "domainWarp") && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("fieldset", { className: "source-octaves", disabled: usesFbm(type) && !settings.useFbm, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("legend", { children: type === "domainWarp" ? "왜곡 세부 설정" : "fBm 세부 설정" }),
+        usesFbm(type) && !settings.useFbm && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "Enable fBm을 켜면 조절할 수 있습니다." }),
+        slider(["octaves", "Octaves", 1, 10, 1]),
+        slider(["lacunarity", "Lacunarity", 1, 4, 0.1]),
+        slider(["persistence", "Persistence", 0.1, 1, 0.05])
+      ] })
+    ] });
+  }
+
+  // src/ui/map-actions.js
+  function currentMap(settings) {
+    if (settings.useChannelPack) return "packed";
+    return settings.useColorRamp && settings.outputType === "height" ? "colorRamp" : settings.outputType;
+  }
+  function selectMap(map) {
+    if (map === "packed") return { useChannelPack: true };
+    return { useChannelPack: false, useColorRamp: map === "colorRamp", outputType: map === "colorRamp" ? "height" : map };
+  }
+  function resetParameters(defaults) {
+    return { generatorMode: defaults.generatorMode, seamless: defaults.seamless };
+  }
+
   // src/settings/preset-storage.js
   function readPresets(storage) {
     const raw = storage.getItem(PRESET_STORAGE_KEY);
@@ -8353,25 +8454,16 @@ SOFTWARE.
   }
 
   // src/ui/app.jsx
-  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
   var PREVIEW = 256;
   function NoiseForgeFinal({ initialSections = {} } = {}) {
     const D = DEFAULTS;
     const history = useSettingsHistory(D);
     const settings = history.state.present;
     const field = (key) => (value) => history.change((current) => ({ [key]: typeof value === "function" ? value(current[key]) : value }));
-    const noiseType = settings.noiseType, setNoiseType = field("noiseType");
-    const scale = settings.scale, setScale = field("scale");
-    const seed = settings.seed, setSeed = field("seed");
-    const octaves = settings.octaves, setOctaves = field("octaves");
-    const lacunarity = settings.lacunarity, setLacunarity = field("lacunarity");
-    const persistence = settings.persistence, setPersistence = field("persistence");
-    const useFbm = settings.useFbm, setUseFbm = field("useFbm");
+    const noiseType = settings.noiseType;
+    const useFbm = settings.useFbm;
     const seamless = settings.seamless, setSeamless = field("seamless");
-    const worleyOutput = settings.worleyOutput, setWorleyOutput = field("worleyOutput");
-    const distanceMetric = settings.distanceMetric, setDistanceMetric = field("distanceMetric");
-    const warpStrength = settings.warpStrength, setWarpStrength = field("warpStrength");
-    const warpIterations = settings.warpIterations, setWarpIterations = field("warpIterations");
     const outputType = settings.outputType, setOutputType = field("outputType");
     const normalStrength = settings.normalStrength, setNormalStrength = field("normalStrength");
     const aoRadius = settings.aoRadius, setAoRadius = field("aoRadius");
@@ -8384,17 +8476,10 @@ SOFTWARE.
     const blendMode = settings.blendMode, setBlendMode = field("blendMode");
     const blendOpacity = settings.blendOpacity, setBlendOpacity = field("blendOpacity");
     const blend2Type = settings.blend2Type, setBlend2Type = field("blend2Type");
-    const blend2Scale = settings.blend2Scale, setBlend2Scale = field("blend2Scale");
-    const blend2Seed = settings.blend2Seed, setBlend2Seed = field("blend2Seed");
+    const setBlend2Scale = field("blend2Scale");
+    const setBlend2Seed = field("blend2Seed");
     const useColorRamp = settings.useColorRamp, setUseColorRamp = field("useColorRamp");
     const colorRampPreset = settings.colorRampPreset, setColorRampPreset = field("colorRampPreset");
-    const patternMortar = settings.patternMortar, setPatternMortar = field("patternMortar");
-    const patternRowOffset = settings.patternRowOffset, setPatternRowOffset = field("patternRowOffset");
-    const patternAngle = settings.patternAngle, setPatternAngle = field("patternAngle");
-    const patternLineWidth = settings.patternLineWidth, setPatternLineWidth = field("patternLineWidth");
-    const patternSoftness = settings.patternSoftness, setPatternSoftness = field("patternSoftness");
-    const patternEdgeWidth = settings.patternEdgeWidth, setPatternEdgeWidth = field("patternEdgeWidth");
-    const patternDotSize = settings.patternDotSize, setPatternDotSize = field("patternDotSize");
     const filterEnabled = settings.filterEnabled, setFilterEnabled = field("filterEnabled");
     const filterBlurAmt = settings.filterBlurAmt, setFilterBlurAmt = field("filterBlurAmt");
     const filterSharpenAmt = settings.filterSharpenAmt, setFilterSharpenAmt = field("filterSharpenAmt");
@@ -8414,39 +8499,40 @@ SOFTWARE.
     const channelMode = settings.channelMode, setChannelMode = field("channelMode");
     const invert = settings.invert, setInvert = field("invert");
     const textureName = settings.textureName, setTextureName = field("textureName");
-    const [exporting, setExporting] = (0, import_react5.useState)(false);
+    const [exporting, setExporting] = (0, import_react6.useState)(false);
     const preview = useWorkerPreview(settings, history.interacting);
     const genTime = preview.result?.ms || 0;
-    const [viewChannel, setViewChannel] = (0, import_react5.useState)("rgba");
-    const [selectedMaps, setSelectedMaps] = (0, import_react5.useState)(["height", "normal", "ao", "curvature", "edge"]);
-    const [exportStatus, setExportStatus] = (0, import_react5.useState)(null);
-    const exportClient = (0, import_react5.useRef)(null);
-    const exportSequence = (0, import_react5.useRef)(0);
-    (0, import_react5.useEffect)(() => () => exportClient.current?.dispose(), []);
-    const [exportHover, setExportHover] = (0, import_react5.useState)(false);
-    const [batchHover, setBatchHover] = (0, import_react5.useState)(false);
-    const [tiledPreview, setTiledPreview] = (0, import_react5.useState)(false);
-    const [previewSize, setPreviewSize] = (0, import_react5.useState)(400);
-    const [panelWidth, setPanelWidth] = (0, import_react5.useState)(290);
-    const dragging = (0, import_react5.useRef)(false);
-    const [storageState] = (0, import_react5.useState)(() => {
+    const [viewChannel, setViewChannel] = (0, import_react6.useState)("rgba");
+    const [selectedMaps, setSelectedMaps] = (0, import_react6.useState)(["height", "normal", "ao", "curvature", "edge"]);
+    const [exportStatus, setExportStatus] = (0, import_react6.useState)(null);
+    const exportClient = (0, import_react6.useRef)(null);
+    const exportSequence = (0, import_react6.useRef)(0);
+    (0, import_react6.useEffect)(() => () => exportClient.current?.dispose(), []);
+    const [exportHover, setExportHover] = (0, import_react6.useState)(false);
+    const [batchHover, setBatchHover] = (0, import_react6.useState)(false);
+    const [tiledPreview, setTiledPreview] = (0, import_react6.useState)(false);
+    const [previewSize, setPreviewSize] = (0, import_react6.useState)(400);
+    const [displaySize, setDisplaySize] = (0, import_react6.useState)(null);
+    const [panelWidth, setPanelWidth] = (0, import_react6.useState)(290);
+    const dragging = (0, import_react6.useRef)(false);
+    const [storageState] = (0, import_react6.useState)(() => {
       try {
         return { presets: readPresets(globalThis.localStorage), error: "" };
       } catch (error) {
         return { presets: {}, error: `프리셋 읽기 실패: ${error.message} 원본은 유지됩니다. JSON 저장을 이용하세요.` };
       }
     });
-    const [presets, setPresets] = (0, import_react5.useState)(storageState.presets);
-    const [notice, setNotice] = (0, import_react5.useState)(storageState.error);
-    const [reading, setReading] = (0, import_react5.useState)(false);
-    const fileRef = (0, import_react5.useRef)(null);
-    const importToken = (0, import_react5.useRef)(0);
-    const [presetName, setPresetName] = (0, import_react5.useState)("");
-    const [collapsed, setCollapsed] = (0, import_react5.useState)({ fbm: true, blend: true, levels: true, filters: true, ramp: true, pack: true, presets: true, ...initialSections });
-    const canvasRef = (0, import_react5.useRef)(null);
-    const tileRef = (0, import_react5.useRef)(null);
+    const [presets, setPresets] = (0, import_react6.useState)(storageState.presets);
+    const [notice, setNotice] = (0, import_react6.useState)(storageState.error);
+    const [reading, setReading] = (0, import_react6.useState)(false);
+    const fileRef = (0, import_react6.useRef)(null);
+    const importToken = (0, import_react6.useRef)(0);
+    const [presetName, setPresetName] = (0, import_react6.useState)("");
+    const [collapsed, setCollapsed] = (0, import_react6.useState)({ blend: true, levels: true, filters: true, ramp: true, pack: true, presets: true, ...initialSections });
+    const canvasRef = (0, import_react6.useRef)(null);
+    const tileRef = (0, import_react6.useRef)(null);
     const tog = (key) => setCollapsed((p) => ({ ...p, [key]: !p[key] }));
-    (0, import_react5.useEffect)(() => {
+    (0, import_react6.useEffect)(() => {
       const onMove = (e) => {
         if (!dragging.current) return;
         setPanelWidth(Math.max(290, Math.min(600, e.clientX)));
@@ -8464,8 +8550,22 @@ SOFTWARE.
       };
     }, []);
     const actualOutput = useColorRamp && outputType === "height" ? "colorRamp" : outputType;
+    const displayedMap = currentMap(settings);
+    (0, import_react6.useEffect)(() => {
+      const element = tiledPreview && seamless ? tileRef.current : canvasRef.current;
+      if (!element) return;
+      const measure = () => setDisplaySize(Math.round(element.getBoundingClientRect().width));
+      measure();
+      const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+      observer?.observe(element);
+      window.addEventListener("resize", measure);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener("resize", measure);
+      };
+    }, [tiledPreview, seamless, previewSize, panelWidth]);
     const getCurrentSettings = () => settings;
-    (0, import_react5.useEffect)(() => {
+    (0, import_react6.useEffect)(() => {
       const canvas = canvasRef.current, result = preview.result;
       if (!canvas || !result) return;
       const size = result.size;
@@ -8510,7 +8610,7 @@ SOFTWARE.
       setExportStatus(null);
       setNotice("출력을 취소했습니다. 다시 출력할 수 있습니다.");
     };
-    const handleExport = () => runExport("png", [actualOutput]);
+    const handleExport = () => runExport("png", [displayedMap]);
     const handleBatchExport = () => runExport("zip", selectedMaps);
     const handlePackExport = () => runExport("png", ["packed"]);
     const applyPreset = (p, legacy = false) => {
@@ -8572,7 +8672,7 @@ SOFTWARE.
         if (token === importToken.current) setReading(false);
       }
     };
-    (0, import_react5.useEffect)(() => {
+    (0, import_react6.useEffect)(() => {
       const onKey = (event) => {
         if (!(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing) return;
         const target = event.target;
@@ -8588,200 +8688,114 @@ SOFTWARE.
       return () => window.removeEventListener("keydown", onKey);
     }, [history.undo, history.redo]);
     const tagColor = useChannelPack ? OUTPUT_COLORS.packed : OUTPUT_COLORS[actualOutput] || C.accent;
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(HistoryGesture.Provider, { value: { begin: history.begin, end: history.end }, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { className: "workspace", style: { display: "flex", height: "100vh", width: "100vw", background: C.bg, fontFamily: FONT, color: C.text, overflow: "hidden" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "settings-panel", style: { width: panelWidth, minWidth: 290, maxWidth: 600, height: "100%", background: C.panel, borderRight: "none", overflowY: "auto", padding: "12px 14px", boxSizing: "border-box" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "baseline", gap: 8, marginBottom: 1 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { style: { fontSize: 16, fontWeight: 700, color: C.textBright, letterSpacing: "-0.02em" }, children: "MATERIAL FORGE" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { fontSize: 10, color: C.textDim }, children: settings.generatorMode === "stable" ? "v4" : "v3 호환" })
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(HistoryGesture.Provider, { value: { begin: history.begin, end: history.end }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { className: "workspace", style: { display: "flex", height: "100vh", width: "100vw", background: C.bg, fontFamily: FONT, color: C.text, overflow: "hidden" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "settings-panel", style: { width: panelWidth, minWidth: 290, maxWidth: 600, height: "100%", background: C.panel, borderRight: "none", overflowY: "auto", padding: "12px 14px", boxSizing: "border-box" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "baseline", gap: 8, marginBottom: 1 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { style: { fontSize: 16, fontWeight: 700, color: C.textBright, letterSpacing: "-0.02em" }, children: "MATERIAL FORGE" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { fontSize: 12, color: C.textDim }, children: settings.generatorMode === "stable" ? "v4" : "v3 호환" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 10, color: C.textDim, marginBottom: 8 }, children: HELP_TEXT.tagline }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "project-actions", "aria-label": "프로젝트와 이력", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => fileRef.current.click(), disabled: reading, children: "열기 (JSON)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { ref: fileRef, type: "file", "aria-label": "프로젝트 또는 프리셋 JSON", accept: ".json,application/json", hidden: true, onChange: openJson }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => saveJson("project"), children: "프로젝트 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => saveJson("preset"), children: "프리셋 JSON 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 8 }, children: HELP_TEXT.tagline }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "project-actions", "aria-label": "프로젝트와 이력", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => fileRef.current.click(), disabled: reading, children: "열기 (JSON)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { ref: fileRef, type: "file", "aria-label": "프로젝트 또는 프리셋 JSON", accept: ".json,application/json", hidden: true, onChange: openJson }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("project"), children: "프로젝트 저장" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("preset"), children: "프리셋 JSON 저장" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => {
             setCollapsed((p) => ({ ...p, xport: false }));
             document.getElementById("export-section")?.scrollIntoView({ block: "start" });
           }, children: "PNG 출력으로 이동" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("details", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("summary", { children: "초기화" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => history.change(DEFAULTS, true), children: "전체 초기화 (Reset All)" })
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("summary", { children: "초기화" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => history.change(DEFAULTS, true), children: "전체 초기화" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { role: "status", className: "operation-status", children: notice }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { "aria-label": "생성 작업", className: "job-status", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { role: "status", children: [
-            preview.state.label,
-            !preview.current && preview.result ? " · 이전 결과 표시 중" : ""
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.presets, onToggle: () => tog("presets"), children: "프리셋 (Presets)" }),
+        !collapsed.presets && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 6 }, children: "내장 프리셋" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 8, flexWrap: "wrap" }, children: Object.keys(BUILTIN_PRESETS).map((name) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: () => applyPreset(BUILTIN_PRESETS[name]),
+              style: { padding: "4px 8px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.text, fontSize: 12, fontFamily: FONT, cursor: "pointer" },
+              children: name
+            },
+            name
+          )) }),
+          Object.keys(presets).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 6 }, children: "저장한 프리셋" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Object.keys(presets).map((name) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 4, alignItems: "center" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => applyPreset(presets[name], true),
+                  style: { flex: 1, padding: "4px 8px", border: `1px solid ${C.accent}40`, borderRadius: 3, background: C.accent + "10", color: C.accent, fontSize: 12, fontFamily: FONT, cursor: "pointer", textAlign: "left" },
+                  children: name
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("preset", presets[name], true), "aria-label": `${name} JSON 저장`, children: "JSON" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "button",
+                {
+                  type: "button",
+                  "aria-label": `${name} 삭제`,
+                  onClick: () => deletePreset(name),
+                  style: { padding: "4px 6px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.textDim, fontSize: 12, fontFamily: FONT, cursor: "pointer" },
+                  children: "삭제"
+                }
+              )
+            ] }, name)) })
           ] }),
-          preview.state.error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { role: "alert", children: preview.state.error }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: !preview.state.busy, onClick: preview.cancel, children: "미리보기 취소" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: preview.retry, children: "미리보기 재시도" }),
-          exporting && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { role: "status", children: [
-              exportStatus?.stage,
-              " · 완료 단계 ",
-              exportStatus?.done,
-              "/",
-              exportStatus?.total
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("progress", { "aria-label": "출력 완료 단계", value: exportStatus?.done || 0, max: exportStatus?.total || 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: cancelExport, children: "출력 취소" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다." })
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 4, marginBottom: 4 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "input",
+              {
+                type: "text",
+                "aria-label": "프리셋 이름",
+                value: presetName,
+                onChange: (e) => setPresetName(e.target.value),
+                placeholder: "프리셋 이름",
+                style: { ...inputStyle, flex: 1, fontSize: 12 }
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                onClick: () => savePreset(presetName),
+                style: { ...smallBtnStyle, fontSize: 12 },
+                children: "저장"
+              }
+            )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Guide, { onApply: (values) => {
-          history.end();
-          history.change(values, true);
-          setNotice("예제 전체 설정을 적용했습니다. Undo로 복원할 수 있습니다.");
-        }, onSave: (values) => saveJson("project", values) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "프로젝트: 전체 복원 · 프리셋: 포함된 값만 적용. 기본 설정 아래의 고급 항목은 펼쳐서 조절합니다." }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.source, onToggle: () => tog("source"), children: "소스 (Source Type)" }),
-        !collapsed.source && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(GroupedSelect, { label: "", ariaLabel: "Source Type", value: noiseType, onChange: setNoiseType, groups: NOISE_GROUPS }),
-          noiseType === "brick" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Mortar Width", defaultValue: D.patternMortar, integer: false, value: patternMortar, onChange: setPatternMortar, min: 0.01, max: 0.2, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Row Offset", defaultValue: D.patternRowOffset, integer: false, value: patternRowOffset, onChange: setPatternRowOffset, min: 0, max: 1, step: 0.05 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Brick", onClick: () => {
-              setPatternMortar(D.patternMortar);
-              setPatternRowOffset(D.patternRowOffset);
-            } })
-          ] }),
-          noiseType === "checker" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Softness", defaultValue: D.patternSoftness, integer: false, value: patternSoftness, onChange: setPatternSoftness, min: 0, max: 0.5, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Checker", onClick: () => setPatternSoftness(D.patternSoftness) })
-          ] }),
-          noiseType === "hexagon" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Edge Width", defaultValue: D.patternEdgeWidth, integer: false, value: patternEdgeWidth, onChange: setPatternEdgeWidth, min: 0.1, max: 0.8, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Hexagon", onClick: () => setPatternEdgeWidth(D.patternEdgeWidth) })
-          ] }),
-          noiseType === "gradientLinear" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Angle", defaultValue: D.patternAngle, integer: false, value: patternAngle, onChange: setPatternAngle, min: 0, max: 360, step: 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Angle", onClick: () => setPatternAngle(D.patternAngle) })
-          ] }),
-          noiseType === "grid" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Line Width", defaultValue: D.patternLineWidth, integer: false, value: patternLineWidth, onChange: setPatternLineWidth, min: 0.02, max: 0.5, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Angle", defaultValue: D.patternAngle, integer: false, value: patternAngle, onChange: setPatternAngle, min: 0, max: 90, step: 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Grid", onClick: () => {
-              setPatternLineWidth(D.patternLineWidth);
-              setPatternAngle(D.patternAngle);
-            } })
-          ] }),
-          noiseType === "stripes" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Line Width", defaultValue: D.patternLineWidth, integer: false, value: patternLineWidth, onChange: setPatternLineWidth, min: 0.02, max: 0.5, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Angle", defaultValue: D.patternAngle, integer: false, value: patternAngle, onChange: setPatternAngle, min: 0, max: 360, step: 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Stripes", onClick: () => {
-              setPatternLineWidth(D.patternLineWidth);
-              setPatternAngle(D.patternAngle);
-            } })
-          ] }),
-          noiseType === "weave" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Thread Width", defaultValue: D.patternLineWidth, integer: false, value: patternLineWidth, onChange: setPatternLineWidth, min: 0.1, max: 0.8, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Weave", onClick: () => setPatternLineWidth(D.patternLineWidth) })
-          ] }),
-          noiseType === "dots" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Dot Size", defaultValue: D.patternDotSize, integer: false, value: patternDotSize, onChange: setPatternDotSize, min: 0.05, max: 0.5, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Dots", onClick: () => setPatternDotSize(D.patternDotSize) })
-          ] }),
-          noiseType === "crosshatch" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Line Width", defaultValue: D.patternLineWidth, integer: false, value: patternLineWidth, onChange: setPatternLineWidth, min: 0.02, max: 0.5, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Angle", defaultValue: D.patternAngle, integer: false, value: patternAngle, onChange: setPatternAngle, min: 0, max: 90, step: 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Crosshatch", onClick: () => {
-              setPatternLineWidth(D.patternLineWidth);
-              setPatternAngle(45);
-            } })
-          ] }),
-          noiseType === "scratches" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Angle", defaultValue: D.patternAngle, integer: false, value: patternAngle, onChange: setPatternAngle, min: 0, max: 180, step: 1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Scratches", onClick: () => setPatternAngle(D.patternAngle) })
-          ] }),
-          noiseType === "herringbone" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Line Width", defaultValue: D.patternLineWidth, integer: false, value: patternLineWidth, onChange: setPatternLineWidth, min: 0.02, max: 0.3, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Herringbone", onClick: () => setPatternLineWidth(D.patternLineWidth) })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.params, onToggle: () => tog("params"), children: "기본 설정 (Parameters)" }),
-        !collapsed.params && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Scale", defaultValue: D.scale, integer: false, value: scale, onChange: setScale, min: 0.5, max: 50, step: 0.5 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SeedInput, { label: "Seed", value: seed, onChange: setSeed }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "생성기", value: settings.generatorMode, onChange: field("generatorMode"), options: [{ value: "stable", label: "안정화 v4 (새 작업)" }, { value: "legacy", label: "호환 v3 (기존 결과)" }] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: settings.generatorMode === "stable" ? "256px 기준 UV 범위로 파생 맵·필터를 계산합니다. 모드 전환 시 결과가 바뀝니다." : "기존 픽셀 기준과 Packed 결함까지 보존합니다. 수정된 출력을 원하면 안정화 v4로 전환하세요." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Seamless Tiling", value: seamless, onChange: setSeamless }),
-          seamless && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Tiled Preview (2x2)", value: tiledPreview, onChange: setTiledPreview }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: seamlessAdvice(settings) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Parameters", onClick: () => {
-            setScale(D.scale);
-            setSeed(D.seed);
-            setSeamless(D.seamless);
+        notice && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { role: "status", className: "operation-status", children: notice }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { children: "소스 (Source Type)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SourceControls, { settings, field }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.params, onToggle: () => tog("params"), children: "기본 설정 (Parameters)" }),
+        !collapsed.params && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "생성기", value: settings.generatorMode, onChange: field("generatorMode"), options: [{ value: "stable", label: "안정화 v4 (새 작업)" }, { value: "legacy", label: "호환 v3 (기존 결과)" }] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: settings.generatorMode === "stable" ? "256px 기준 UV 범위로 파생 맵·필터를 계산합니다. 모드 전환 시 결과가 바뀝니다." : "기존 픽셀 기준과 Packed 결함까지 보존합니다. 수정된 출력을 원하면 안정화 v4로 전환하세요." }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "반복 연결 (Seamless)", value: seamless, onChange: setSeamless }),
+          seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "반복 보기 (2×2)", value: tiledPreview, onChange: setTiledPreview }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: seamlessAdvice(settings) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "기본 설정 초기화", onClick: () => {
+            history.change(resetParameters(D));
+            setTiledPreview(false);
           } })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.output, onToggle: () => tog("output"), children: "출력 맵 (Output Map)" }),
-        !collapsed.output && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 10, flexWrap: "wrap" }, children: [["height", "Height"], ["normal", "Normal"], ["ao", "AO"], ["curvature", "Curvature"], ["edge", "Edge"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(OutputButton, { val: v, label: l, active: outputType === v, onClick: () => setOutputType(v) }, v)) }),
-          outputType === "normal" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Normal Strength", defaultValue: D.normalStrength, integer: false, value: normalStrength, onChange: setNormalStrength, min: 0, max: 20, step: 0.5 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Normal", onClick: () => setNormalStrength(D.normalStrength) })
-          ] }),
-          outputType === "ao" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "AO Radius", defaultValue: D.aoRadius, integer: true, value: aoRadius, onChange: setAoRadius, min: 1, max: 12 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "AO Intensity", defaultValue: D.aoIntensity, integer: false, value: aoIntensity, onChange: setAoIntensity, min: 0, max: 30, step: 0.5 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset AO", onClick: () => {
-              setAoRadius(D.aoRadius);
-              setAoIntensity(D.aoIntensity);
-            } })
-          ] }),
-          (outputType === "curvature" || outputType === "edge") && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Curvature Strength", defaultValue: D.curvatureStrength, integer: false, value: curvatureStrength, onChange: setCurvatureStrength, min: 0, max: 40 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Curvature", onClick: () => setCurvatureStrength(D.curvatureStrength) })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "고급 설정 (Advanced)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.fbm, onToggle: () => tog("fbm"), children: "Fractal (fBm)" }),
-        !collapsed.fbm && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "Perlin·Value·Worley에 fBm 토글이 적용됩니다. Domain Warp는 토글과 무관하게 아래 값을 사용합니다. 패턴은 fBm을 사용하지 않습니다. 레이어 2도 이 값을 공유합니다." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Enable fBm", value: useFbm, onChange: setUseFbm }),
-          (useFbm || noiseType === "domainWarp") && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Octaves", defaultValue: D.octaves, integer: true, value: octaves, onChange: setOctaves, min: 1, max: 10 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Lacunarity", defaultValue: D.lacunarity, integer: false, value: lacunarity, onChange: setLacunarity, min: 1, max: 4, step: 0.1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Persistence", defaultValue: D.persistence, integer: false, value: persistence, onChange: setPersistence, min: 0.1, max: 1, step: 0.05 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset fBm", onClick: () => {
-              setOctaves(D.octaves);
-              setLacunarity(D.lacunarity);
-              setPersistence(D.persistence);
-            } })
-          ] })
-        ] }),
-        noiseType === "worley" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { children: "Worley Options" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Distance", value: distanceMetric, onChange: setDistanceMetric, options: [{ value: "euclidean", label: "Euclidean" }, { value: "manhattan", label: "Manhattan" }, { value: "chebyshev", label: "Chebyshev" }] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Output", value: worleyOutput, onChange: setWorleyOutput, options: [{ value: "f1", label: "F1 (nearest)" }, { value: "f2", label: "F2 (2nd nearest)" }, { value: "f2-f1", label: "F2 - F1 (edges)" }] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Worley", onClick: () => {
-            setDistanceMetric(D.distanceMetric);
-            setWorleyOutput(D.worleyOutput);
-          } })
-        ] }),
-        noiseType === "domainWarp" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { children: "Warp Options" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Warp Strength", defaultValue: D.warpStrength, integer: false, value: warpStrength, onChange: setWarpStrength, min: 0.1, max: 8, step: 0.1 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Warp Iterations", defaultValue: D.warpIterations, integer: true, value: warpIterations, onChange: setWarpIterations, min: 1, max: 5 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Warp", onClick: () => {
-            setWarpStrength(D.warpStrength);
-            setWarpIterations(D.warpIterations);
-          } })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.blend, onToggle: () => tog("blend"), children: "레이어 합성 (Layer Blend)" }),
-        !collapsed.blend && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Enable Blend Layer", value: useBlend, onChange: setUseBlend }),
-          useBlend && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(GroupedSelect, { label: "Layer 2 Source", value: blend2Type, onChange: setBlend2Type, groups: NOISE_GROUPS }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Layer 2 Scale", defaultValue: D.blend2Scale, integer: false, value: blend2Scale, onChange: setBlend2Scale, min: 0.5, max: 50, step: 0.5 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SeedInput, { label: "Layer 2 Seed", value: blend2Seed, onChange: setBlend2Seed }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Blend Mode", value: blendMode, onChange: setBlendMode, options: BLEND_MODE_OPTIONS }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Blend Opacity", defaultValue: D.blendOpacity, integer: false, value: blendOpacity, onChange: setBlendOpacity, min: 0, max: 1, step: 0.05 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Blend", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "고급 설정 (Advanced)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.blend, onToggle: () => tog("blend"), children: "레이어 합성 (Layer Blend)" }),
+        !collapsed.blend && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "레이어 합성 사용", value: useBlend, onChange: setUseBlend }),
+          useBlend && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SourceControls, { settings, field, layer2: true }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "합성 방식", value: blendMode, onChange: setBlendMode, options: BLEND_MODE_OPTIONS }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "합성 비율", defaultValue: D.blendOpacity, integer: false, value: blendOpacity, onChange: setBlendOpacity, min: 0, max: 1, step: 0.05 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "합성 초기화", onClick: () => {
               setBlendMode(D.blendMode);
               setBlendOpacity(D.blendOpacity);
               setBlend2Type(D.blend2Type);
@@ -8790,27 +8804,27 @@ SOFTWARE.
             } })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.levels, onToggle: () => tog("levels"), children: "밝기·대비 (Levels)" }),
-        !collapsed.levels && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Brightness", defaultValue: D.brightness, integer: false, value: brightness, onChange: setBrightness, min: -0.5, max: 0.5, step: 0.01 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Contrast", defaultValue: D.contrast, integer: false, value: contrast, onChange: setContrast, min: 0.1, max: 3, step: 0.05 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Gamma", defaultValue: D.gamma, integer: false, value: gamma, onChange: setGamma, min: 0.2, max: 3, step: 0.05 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Levels", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.levels, onToggle: () => tog("levels"), children: "밝기·대비 (Levels)" }),
+        !collapsed.levels && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "밝기", defaultValue: D.brightness, integer: false, value: brightness, onChange: setBrightness, min: -0.5, max: 0.5, step: 0.01 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "대비", defaultValue: D.contrast, integer: false, value: contrast, onChange: setContrast, min: 0.1, max: 3, step: 0.05 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "감마", defaultValue: D.gamma, integer: false, value: gamma, onChange: setGamma, min: 0.2, max: 3, step: 0.05 }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "밝기·대비 초기화", onClick: () => {
             setBrightness(D.brightness);
             setContrast(D.contrast);
             setGamma(D.gamma);
           } })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.filters, onToggle: () => tog("filters"), children: "필터 (Filters)" }),
-        !collapsed.filters && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Enable Filters", value: filterEnabled, onChange: setFilterEnabled }),
-          filterEnabled && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Blur Radius", defaultValue: D.filterBlurAmt, integer: true, value: filterBlurAmt, onChange: setFilterBlurAmt, min: 0, max: 8 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Sharpen", defaultValue: D.filterSharpenAmt, integer: false, value: filterSharpenAmt, onChange: setFilterSharpenAmt, min: 0, max: 5, step: 0.1 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Posterize Steps", defaultValue: D.filterPosterizeSteps, integer: true, value: filterPosterizeSteps, onChange: setFilterPosterizeSteps, min: 0, max: 16 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Threshold", value: filterUseThreshold, onChange: setFilterUseThreshold }),
-            filterUseThreshold && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Slider, { label: "Threshold Value", defaultValue: D.filterThreshold, integer: false, value: filterThreshold, onChange: setFilterThreshold, min: 0, max: 1, step: 0.01 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Filters", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.filters, onToggle: () => tog("filters"), children: "필터 (Filters)" }),
+        !collapsed.filters && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "필터 사용", value: filterEnabled, onChange: setFilterEnabled }),
+          filterEnabled && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "흐림 반경", defaultValue: D.filterBlurAmt, integer: true, value: filterBlurAmt, onChange: setFilterBlurAmt, min: 0, max: 8 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "선명도", defaultValue: D.filterSharpenAmt, integer: false, value: filterSharpenAmt, onChange: setFilterSharpenAmt, min: 0, max: 5, step: 0.1 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "명암 단계 수", defaultValue: D.filterPosterizeSteps, integer: true, value: filterPosterizeSteps, onChange: setFilterPosterizeSteps, min: 0, max: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "임계값 사용", value: filterUseThreshold, onChange: setFilterUseThreshold }),
+            filterUseThreshold && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "임계값", defaultValue: D.filterThreshold, integer: false, value: filterThreshold, onChange: setFilterThreshold, min: 0, max: 1, step: 0.01 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "필터 초기화", onClick: () => {
               setFilterBlurAmt(D.filterBlurAmt);
               setFilterSharpenAmt(D.filterSharpenAmt);
               setFilterPosterizeSteps(D.filterPosterizeSteps);
@@ -8819,87 +8833,26 @@ SOFTWARE.
             } })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.ramp, onToggle: () => tog("ramp"), children: "Color Ramp" }),
-        !collapsed.ramp && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Enable Color Ramp", value: useColorRamp, onChange: (v) => {
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.ramp, onToggle: () => tog("ramp"), children: "Color Ramp" }),
+        !collapsed.ramp && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "색상 변환 사용", value: useColorRamp, onChange: (v) => {
             setUseColorRamp(v);
             if (v) setOutputType("height");
           } }),
-          useColorRamp && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Preset", value: colorRampPreset, onChange: setColorRampPreset, options: [{ value: "terrain", label: "Terrain" }, { value: "lava", label: "Lava" }, { value: "ocean", label: "Ocean" }, { value: "heatmap", label: "Heatmap" }, { value: "moss", label: "Moss" }, { value: "grayscale", label: "Grayscale" }] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(RampPreview, { preset: colorRampPreset }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Color Ramp", onClick: () => {
+          useColorRamp && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "Preset", value: colorRampPreset, onChange: setColorRampPreset, options: [{ value: "terrain", label: "Terrain" }, { value: "lava", label: "Lava" }, { value: "ocean", label: "Ocean" }, { value: "heatmap", label: "Heatmap" }, { value: "moss", label: "Moss" }, { value: "grayscale", label: "Grayscale" }] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(RampPreview, { preset: colorRampPreset }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "색상 초기화", onClick: () => {
               setColorRampPreset(D.colorRampPreset);
             } })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.presets, onToggle: () => tog("presets"), children: "프리셋 (Presets)" }),
-        !collapsed.presets && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 10, color: C.textDim, marginBottom: 6 }, children: "Built-in" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 8, flexWrap: "wrap" }, children: Object.keys(BUILTIN_PRESETS).map((name) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => applyPreset(BUILTIN_PRESETS[name]),
-              style: { padding: "4px 8px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.text, fontSize: 10, fontFamily: FONT, cursor: "pointer" },
-              children: name
-            },
-            name
-          )) }),
-          Object.keys(presets).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 10, color: C.textDim, marginBottom: 6 }, children: "Saved" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Object.keys(presets).map((name) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 4, alignItems: "center" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => applyPreset(presets[name], true),
-                  style: { flex: 1, padding: "4px 8px", border: `1px solid ${C.accent}40`, borderRadius: 3, background: C.accent + "10", color: C.accent, fontSize: 10, fontFamily: FONT, cursor: "pointer", textAlign: "left" },
-                  children: name
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => saveJson("preset", presets[name], true), "aria-label": `${name} JSON 저장`, children: "JSON" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                "button",
-                {
-                  type: "button",
-                  "aria-label": `${name} 삭제`,
-                  onClick: () => deletePreset(name),
-                  style: { padding: "4px 6px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.textDim, fontSize: 9, fontFamily: FONT, cursor: "pointer" },
-                  children: "X"
-                }
-              )
-            ] }, name)) })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 4, marginBottom: 4 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-              "input",
-              {
-                type: "text",
-                "aria-label": "Preset name",
-                value: presetName,
-                onChange: (e) => setPresetName(e.target.value),
-                placeholder: "Preset name...",
-                style: { ...inputStyle, flex: 1, fontSize: 11 }
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-              "button",
-              {
-                type: "button",
-                onClick: () => savePreset(presetName),
-                style: { ...smallBtnStyle, fontSize: 10 },
-                children: "Save"
-              }
-            )
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { id: "export-section" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.xport, onToggle: () => tog("xport"), children: "PNG 출력 (Export)" }),
-        !collapsed.xport && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { marginBottom: 10 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: "texture-name", style: { display: "block", fontSize: 11, color: C.textDim, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 3 }, children: "Texture Name" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { id: "export-section" }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.xport, onToggle: () => tog("xport"), children: "PNG 출력 (Export)" }),
+        !collapsed.xport && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { marginBottom: 10 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { htmlFor: "texture-name", style: { display: "block", fontSize: 12, color: C.textDim, letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 3 }, children: "파일 이름" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "input",
               {
                 id: "texture-name",
@@ -8907,22 +8860,22 @@ SOFTWARE.
                 maxLength: 256,
                 value: textureName,
                 onChange: (e) => setTextureName(e.target.value),
-                placeholder: "(optional prefix)",
-                style: { ...inputStyle, fontSize: 11 }
+                placeholder: "파일 이름 접두사 (선택)",
+                style: { ...inputStyle, fontSize: 12 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 9, color: C.textDim, marginTop: 3 }, children: buildFilename(actualOutput, parseInt(resolution)) })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginTop: 3 }, children: buildFilename(displayedMap, parseInt(resolution)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Resolution", value: resolution, onChange: setResolution, options: [{ value: "256", label: "256" }, { value: "512", label: "512" }, { value: "1024", label: "1024" }, { value: "2048", label: "2048" }] }),
-          outputType === "height" && !useColorRamp && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Select, { label: "Channels", value: channelMode, onChange: setChannelMode, options: [{ value: "grayscale", label: "Grayscale" }, { value: "rgba", label: "RGBA (4ch)" }] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Invert", value: invert, onChange: setInvert }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Export", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "출력 해상도", value: resolution, onChange: setResolution, options: [{ value: "256", label: "256" }, { value: "512", label: "512" }, { value: "1024", label: "1024" }, { value: "2048", label: "2048" }] }),
+          displayedMap === "height" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "채널 구성", value: channelMode, onChange: setChannelMode, options: [{ value: "grayscale", label: "Grayscale" }, { value: "rgba", label: "RGBA (4ch)" }] }),
+          !useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "반전", value: invert, onChange: setInvert }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "출력 설정 초기화", onClick: () => {
             setResolution(D.resolution);
             setChannelMode(D.channelMode);
             setInvert(D.invert);
             setTextureName(D.textureName);
           } }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
             "button",
             {
               type: "button",
@@ -8931,18 +8884,18 @@ SOFTWARE.
               onMouseEnter: () => setExportHover(true),
               onMouseLeave: () => setExportHover(false),
               style: { width: "100%", padding: "11px 0", marginTop: 6, background: exporting ? C.accentDim : exportHover ? C.exportHover : C.export, border: "none", borderRadius: 6, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: FONT, cursor: exporting ? "wait" : "pointer", letterSpacing: "0.04em", transition: "background 0.2s" },
-              children: exporting ? "Generating..." : `Export PNG  (${resolution}x${resolution})`
+              children: exporting ? "생성 중…" : `현재 맵 PNG · ${displayedMap} (${resolution}×${resolution})`
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("fieldset", { className: "zip-options", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("legend", { children: "ZIP에 포함할 맵" }),
-            ["height", "normal", "ao", "curvature", "edge", "colorRamp", "packed"].map((map) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "checkbox", "aria-label": `ZIP ${map}`, checked: selectedMaps.includes(map), onChange: (event) => setSelectedMaps((list) => event.target.checked ? [...list, map] : list.filter((value) => value !== map)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: "zip-options", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { children: "ZIP에 포함할 맵" }),
+            ["height", "normal", "ao", "curvature", "edge", "colorRamp", "packed"].map((map) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { type: "checkbox", "aria-label": `ZIP ${map}`, checked: selectedMaps.includes(map), onChange: (event) => setSelectedMaps((list) => event.target.checked ? [...list, map] : list.filter((value) => value !== map)) }),
               map
             ] }, map)),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "project.json과 채널 설명(manifest.json)을 함께 저장합니다. Color Ramp는 선택한 Ramp를, Packed는 채널 할당을 사용합니다." })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "project.json과 채널 설명(manifest.json)을 함께 저장합니다. Color Ramp는 선택한 Ramp를, Packed는 채널 할당을 사용합니다." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
             "button",
             {
               type: "button",
@@ -8951,18 +8904,18 @@ SOFTWARE.
               onMouseEnter: () => setBatchHover(true),
               onMouseLeave: () => setBatchHover(false),
               style: { width: "100%", padding: "9px 0", marginTop: 6, background: exporting ? C.accentDim : batchHover ? "#5a9bd5" : "#3578a8", border: "none", borderRadius: 6, color: "#fff", fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: exporting ? "wait" : "pointer", letterSpacing: "0.04em", transition: "background 0.2s" },
-              children: exporting ? "Generating..." : `선택 맵 ZIP 저장 (${selectedMaps.length})`
+              children: exporting ? "생성 중…" : `선택 맵 ZIP 저장 (${selectedMaps.length})`
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(SectionHeader, { collapsed: collapsed.pack, onToggle: () => tog("pack"), children: "채널 패킹 (Channel Pack)" }),
-        !collapsed.pack && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Toggle, { label: "Enable Channel Packing", value: useChannelPack, onChange: setUseChannelPack }),
-          useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 9, color: C.textDim, marginBottom: 8 }, children: "Assign map types to RGBA channels for packed texture export. Preview shows packed result." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { fontSize: 10, color: C.textDim, marginBottom: 4 }, children: "Convention Presets" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "UE5 ORM: AO / Height / 0 / 1. Unity Mask: 0 / AO / 0 / 반전 Height. Height는 Roughness·Smoothness가 아닙니다. 안정화 v4는 상수 0·1과 반전을 지원하며, 호환 v3에는 기존 상수 제한이 남습니다." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 10, flexWrap: "wrap" }, children: PACK_PRESETS.map(([name, cfg]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.pack, onToggle: () => tog("pack"), children: "채널 패킹 (Channel Pack)" }),
+        !collapsed.pack && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "채널 패킹 사용", value: useChannelPack, onChange: setUseChannelPack }),
+          useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 8 }, children: "RGBA 채널에 저장할 맵을 지정합니다. 미리보기에서 패킹 결과를 확인하세요." }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 4 }, children: "채널 구성 프리셋" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "UE5 ORM: AO / Height / 0 / 1. Unity Mask: 0 / AO / 0 / 반전 Height. Height는 Roughness·Smoothness가 아닙니다. 안정화 v4는 상수 0·1과 반전을 지원하며, 호환 v3에는 기존 상수 제한이 남습니다." }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 10, flexWrap: "wrap" }, children: PACK_PRESETS.map(([name, cfg]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "button",
               {
                 type: "button",
@@ -8976,7 +8929,7 @@ SOFTWARE.
                   setPackInvB(!!cfg.ib);
                   setPackInvA(!!cfg.ia);
                 },
-                style: { padding: "4px 8px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.text, fontSize: 9, fontFamily: FONT, cursor: "pointer" },
+                style: { padding: "4px 8px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.text, fontSize: 12, fontFamily: FONT, cursor: "pointer" },
                 children: name
               },
               name
@@ -8986,35 +8939,35 @@ SOFTWARE.
               ["G", packG, setPackG, packInvG, setPackInvG, "#69db7c"],
               ["B", packB, setPackB, packInvB, setPackInvB, "#74c0fc"],
               ["A", packA, setPackA, packInvA, setPackInvA, "#868e96"]
-            ].map(([ch, val, setter, inv, invSetter, color]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 5, marginBottom: 5 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { fontSize: 12, fontWeight: 700, color, fontFamily: FONT, width: 14, flexShrink: 0 }, children: ch }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+            ].map(([ch, val, setter, inv, invSetter, color]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 5, marginBottom: 5 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { fontSize: 12, fontWeight: 700, color, fontFamily: FONT, width: 14, flexShrink: 0 }, children: ch }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
                 "select",
                 {
                   "aria-label": `${ch} channel source`,
                   value: val,
                   onChange: (e) => setter(e.target.value),
-                  style: { ...inputStyle, flex: 1, fontSize: 10, padding: "5px 6px", cursor: "pointer" },
+                  style: { ...inputStyle, flex: 1, fontSize: 12, padding: "5px 6px", cursor: "pointer" },
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("optgroup", { label: "Maps", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "height", children: "Height" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "ao", children: "AO" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "curvature", children: "Curvature" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "edge", children: "Edge" })
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("optgroup", { label: "Maps", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "height", children: "Height" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "ao", children: "AO" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "curvature", children: "Curvature" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "edge", children: "Edge" })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("optgroup", { label: "Normal", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "normalR", children: "Normal.X" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "normalG", children: "Normal.Y" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "normalB", children: "Normal.Z" })
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("optgroup", { label: "Normal", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "normalR", children: "Normal.X" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "normalG", children: "Normal.Y" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "normalB", children: "Normal.Z" })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("optgroup", { label: "Constant", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "const0", children: "Black (0)" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: "const1", children: "White (1)" })
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("optgroup", { label: "Constant", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "const0", children: "Black (0)" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "const1", children: "White (1)" })
                     ] })
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
                 "button",
                 {
                   type: "button",
@@ -9034,11 +8987,11 @@ SOFTWARE.
                     justifyContent: "center",
                     flexShrink: 0
                   },
-                  children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { fontSize: 9, color: inv ? color : C.textDim, fontFamily: FONT, fontWeight: 700 }, children: "I" })
+                  children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { fontSize: 12, color: inv ? color : C.textDim, fontFamily: FONT, fontWeight: 700 }, children: "I" })
                 }
               )
             ] }, ch)),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { fontSize: 9, color: C.textDim, marginTop: 4, marginBottom: 8, padding: "4px 6px", background: C.input, borderRadius: 3, border: `1px solid ${C.panelBorder}` }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { fontSize: 12, color: C.textDim, marginTop: 4, marginBottom: 8, padding: "4px 6px", background: C.input, borderRadius: 3, border: `1px solid ${C.panelBorder}` }, children: [
               "R=",
               packR,
               packInvR ? "(inv)" : "",
@@ -9052,17 +9005,17 @@ SOFTWARE.
               packA,
               packInvA ? "(inv)" : ""
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "button",
               {
                 type: "button",
                 onClick: handlePackExport,
                 disabled: exporting,
                 style: { width: "100%", padding: "9px 0", marginTop: 2, background: exporting ? C.accentDim : "#7c4dbd", border: "none", borderRadius: 6, color: "#fff", fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: exporting ? "wait" : "pointer", letterSpacing: "0.04em", transition: "background 0.2s" },
-                children: exporting ? "Generating..." : `Export Packed  (${resolution}x${resolution})`
+                children: exporting ? "생성 중…" : `Packed PNG 저장 (${resolution}x${resolution})`
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ResetBtn, { label: "Reset Pack", onClick: () => {
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "패킹 초기화", onClick: () => {
               setPackR(D.packR);
               setPackG(D.packG);
               setPackB(D.packB);
@@ -9074,7 +9027,7 @@ SOFTWARE.
             } })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { fontSize: 10, color: C.textDim, marginTop: 8, textAlign: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { fontSize: 12, color: C.textDim, marginTop: 8, textAlign: "center" }, children: [
           "계산: ",
           preview.result?.size || PREVIEW,
           "×",
@@ -9082,11 +9035,16 @@ SOFTWARE.
           " | ",
           genTime.toFixed(0),
           "ms",
-          parseInt(resolution) >= 2048 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { color: "#d29922" }, children: " | Export may take a few seconds" })
+          parseInt(resolution) >= 2048 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "#d29922" }, children: " | 고해상도 출력은 시간이 걸릴 수 있습니다" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { height: 20 } })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Guide, { onApply: (values) => {
+          history.end();
+          history.change(values, true);
+          setNotice("예제 전체 설정을 적용했습니다. Undo로 복원할 수 있습니다.");
+        }, onSave: (values) => saveJson("project", values) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { height: 20 } })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
         "div",
         {
           className: "panel-resizer",
@@ -9116,24 +9074,23 @@ SOFTWARE.
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "preview-panel", style: { flex: 1, display: "flex", alignItems: "stretch", justifyContent: "flex-start", flexDirection: "column", gap: 12, padding: 16, minWidth: 0, background: `repeating-conic-gradient(#1a1d27 0% 25%, #14161e 0% 50%) 50%/20px 20px`, position: "relative", overflow: "auto" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "preview-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-panel", style: { flex: 1, display: "flex", alignItems: "stretch", justifyContent: "flex-start", flexDirection: "column", gap: 12, padding: 16, minWidth: 0, background: "#191e27", position: "relative", overflow: "auto" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-actions", role: "group", "aria-label": "출력 맵 선택", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
               "채널 보기 ",
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { "aria-label": "미리보기 채널", value: viewChannel, onChange: (event) => setViewChannel(event.target.value), children: ["rgba", "r", "g", "b", "a"].map((channel) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: channel, children: channel.toUpperCase() }, channel)) })
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { "aria-label": "미리보기 채널", value: viewChannel, onChange: (event) => setViewChannel(event.target.value), children: ["rgba", "r", "g", "b", "a"].map((channel) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: channel, children: channel.toUpperCase() }, channel)) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "control-help", children: "채널 보기는 검사 전용이며 PNG·ZIP 출력은 원본 RGBA입니다." }),
-            [["height", "Height"], ["normal", "Normal"], ["ao", "AO"], ["curvature", "Curvature"], ["edge", "Edge"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(OutputButton, { val: v, label: l, active: !useChannelPack && outputType === v, onClick: () => {
-              setUseChannelPack(false);
-              setOutputType(v);
-            } }, v)),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", disabled: exporting, onClick: useChannelPack ? handlePackExport : handleExport, children: [
-              "현재 맵 PNG (",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "채널 보기는 검사 전용이며 PNG·ZIP 출력은 원본 RGBA입니다." }),
+            [["height", "Height"], ["normal", "Normal"], ["ao", "AO"], ["curvature", "Curvature"], ["edge", "Edge"], ["colorRamp", "Color Ramp"], ["packed", "Packed"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(OutputButton, { val: v, label: l, active: displayedMap === v, onClick: () => history.change(selectMap(v)) }, v)),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", disabled: exporting, onClick: handleExport, children: [
+              "현재 맵 PNG · ",
+              displayedMap,
+              " (",
               resolution,
               "px)"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "control-help", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "control-help", children: [
               "계산 ",
               preview.result?.size || PREVIEW,
               "×",
@@ -9146,12 +9103,51 @@ SOFTWARE.
               useChannelPack ? "Packed 출력" : "일반 맵 출력"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { color: tagColor, children: useChannelPack ? "PACKED" : actualOutput.toUpperCase() }),
-          seamless && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { color: "#56d364", children: "SEAMLESS" }),
-          tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { color: "#56d364", children: "2x2" }),
-          useBlend && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { color: "#d2a8ff", children: "BLEND" }),
-          useColorRamp && actualOutput === "colorRamp" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { color: "#f0883e", children: "COLOR RAMP" }),
-          useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Tag, { color: "#7c4dbd", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { "aria-label": "생성 작업", className: "job-status", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { role: "status", children: [
+              preview.state.label,
+              !preview.current && preview.result ? " · 이전 결과 표시 중" : ""
+            ] }),
+            preview.state.error && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { role: "alert", children: preview.state.error }),
+            preview.state.busy && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: preview.cancel, children: "미리보기 취소" }),
+            !preview.state.busy && (preview.state.error || preview.state.cancelled) && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: preview.retry, children: "미리보기 재시도" }),
+            exporting && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { role: "status", children: [
+                exportStatus?.stage,
+                " · 완료 단계 ",
+                exportStatus?.done,
+                "/",
+                exportStatus?.total
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("progress", { "aria-label": "출력 완료 단계", value: exportStatus?.done || 0, max: exportStatus?.total || 1 }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: cancelExport, children: "출력 취소" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다." })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "map-adjustments", "aria-label": "표시 맵 세부 설정", children: [
+            (useChannelPack ? [packR, packG, packB, packA].some((v) => ["normalR", "normalG", "normalB"].includes(v)) : outputType === "normal") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "Normal 강도", defaultValue: D.normalStrength, integer: false, value: normalStrength, onChange: setNormalStrength, min: 0, max: 20, step: 0.5 }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "Normal 초기화", onClick: () => setNormalStrength(D.normalStrength) })
+            ] }),
+            (useChannelPack ? [packR, packG, packB, packA].includes("ao") : outputType === "ao") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 반경", defaultValue: D.aoRadius, integer: true, value: aoRadius, onChange: setAoRadius, min: 1, max: 12 }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 강도", defaultValue: D.aoIntensity, integer: false, value: aoIntensity, onChange: setAoIntensity, min: 0, max: 30, step: 0.5 }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "AO 초기화", onClick: () => {
+                setAoRadius(D.aoRadius);
+                setAoIntensity(D.aoIntensity);
+              } })
+            ] }),
+            (useChannelPack ? [packR, packG, packB, packA].some((v) => ["curvature", "edge"].includes(v)) : outputType === "curvature" || outputType === "edge") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: useChannelPack ? "곡률·경계 강도" : outputType === "edge" ? "경계 강도" : "곡률 강도", defaultValue: D.curvatureStrength, integer: false, value: curvatureStrength, onChange: setCurvatureStrength, min: 0, max: 40 }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "곡률·경계 초기화", onClick: () => setCurvatureStrength(D.curvatureStrength) })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: tagColor, children: useChannelPack ? "PACKED" : actualOutput.toUpperCase() }),
+          seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#56d364", children: "SEAMLESS" }),
+          tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#56d364", children: "2x2" }),
+          useBlend && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#d2a8ff", children: "BLEND" }),
+          useColorRamp && actualOutput === "colorRamp" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#f0883e", children: "COLOR RAMP" }),
+          useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Tag, { color: "#7c4dbd", children: [
             "R:",
             packR.substring(0, 3),
             " G:",
@@ -9162,36 +9158,42 @@ SOFTWARE.
             packA.substring(0, 3)
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { position: "relative", alignSelf: "center", width: `min(${previewSize}px, 100%)` }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("canvas", { className: "preview-image", "aria-label": HELP_TEXT.preview, ref: canvasRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", imageRendering: "pixelated", borderRadius: 2, boxShadow: `0 0 60px ${tagColor}12`, display: tiledPreview && seamless ? "none" : "block" }, children: HELP_TEXT.preview }),
-          tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "preview-image", ref: tileRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", borderRadius: 2, backgroundSize: "50% 50%", backgroundRepeat: "repeat", imageRendering: "pixelated", boxShadow: `0 0 60px ${tagColor}12` } }),
-          seamless && !tiledPreview && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { position: "absolute", top: -4, left: -4, right: -4, bottom: -4, border: `2px dashed ${tagColor}50`, borderRadius: 4, pointerEvents: "none" } })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-surface", style: { position: "relative", alignSelf: "center", width: `min(${previewSize}px, 100%)` }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("canvas", { className: "preview-image", "aria-label": HELP_TEXT.preview, ref: canvasRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", imageRendering: "pixelated", borderRadius: 2, boxShadow: `0 0 60px ${tagColor}12`, display: tiledPreview && seamless ? "none" : "block" }, children: HELP_TEXT.preview }),
+          tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "preview-image", ref: tileRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", borderRadius: 2, backgroundSize: "50% 50%", backgroundRepeat: "repeat", imageRendering: "pixelated", boxShadow: `0 0 60px ${tagColor}12` } }),
+          seamless && !tiledPreview && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { position: "absolute", top: -4, left: -4, right: -4, bottom: -4, border: `2px dashed ${tagColor}50`, borderRadius: 4, pointerEvents: "none" } })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { alignSelf: "flex-end", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { fontSize: 11, color: C.textDim, fontFamily: FONT, background: "rgba(13,15,20,0.85)", padding: "4px 10px", borderRadius: 4 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { alignSelf: "flex-end", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { fontSize: 12, color: C.textDim, fontFamily: FONT, background: C.panel, padding: "4px 10px", borderRadius: 4 }, children: [
             noiseType,
             useFbm && ["perlin", "value", "worley"].includes(noiseType) ? " + fBm" : "",
             useBlend ? ` + ${blend2Type}` : ""
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 2, background: "rgba(13,15,20,0.85)", borderRadius: 4, padding: "2px 4px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 2, background: C.panel, borderRadius: 4, padding: "2px 4px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "button",
               {
                 type: "button",
+                "aria-label": "미리보기 축소",
+                disabled: previewSize <= 200,
                 onClick: () => setPreviewSize((s) => Math.max(200, s - 50)),
                 style: { width: 24, height: 24, border: "none", borderRadius: 3, background: "transparent", color: previewSize <= 200 ? C.inputBorder : C.textDim, fontSize: 16, fontFamily: FONT, cursor: previewSize <= 200 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
                 children: "-"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { style: { fontSize: 10, color: C.textDim, fontFamily: FONT, minWidth: 85, textAlign: "center" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { style: { fontSize: 12, color: C.textDim, fontFamily: FONT, minWidth: 85, textAlign: "center" }, children: [
               "표시 ",
+              displaySize === null ? "측정 중" : `${displaySize}px`,
+              " · 설정 ",
               previewSize,
               "px"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
               "button",
               {
                 type: "button",
+                "aria-label": "미리보기 확대",
+                disabled: previewSize >= 700,
                 onClick: () => setPreviewSize((s) => Math.min(700, s + 50)),
                 style: { width: 24, height: 24, border: "none", borderRadius: 3, background: "transparent", color: previewSize >= 700 ? C.inputBorder : C.textDim, fontSize: 16, fontFamily: FONT, cursor: previewSize >= 700 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
                 children: "+"
@@ -9204,8 +9206,8 @@ SOFTWARE.
   }
 
   // src/main.jsx
-  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
-  (0, import_client3.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime4.jsx)(NoiseForgeFinal, {}));
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+  (0, import_client3.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NoiseForgeFinal, {}));
 })();
 </script>
   </body>

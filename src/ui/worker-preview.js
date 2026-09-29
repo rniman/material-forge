@@ -30,6 +30,6 @@ export function useWorkerPreview(settings,interacting) {
     return()=>{generation.current++;clearTimeout(timer);if(client.current?.pending)client.current.cancel();};
   },[key,interacting,retry]);
   useEffect(()=>()=>client.current?.dispose(),[]);
-  const cancel=()=>{generation.current++;client.current?.cancel();setState({busy:false,error:'',label:'미리보기 취소됨 · 재시도 또는 설정 변경'});};
+  const cancel=()=>{generation.current++;client.current?.cancel();setState({busy:false,error:'',cancelled:true,label:'미리보기 취소됨 · 재시도 또는 설정 변경'});};
   return {result,state,cancel,retry:()=>setRetry(value=>value+1),current:result?.key===key};
 }

@@ -1,7 +1,7 @@
-const FONT=`'JetBrains Mono','Fira Code','SF Mono','Cascadia Code',monospace`;
-const C={bg:"#0d0f14",panel:"#141821",panelBorder:"#1e2433",input:"#0d0f14",inputBorder:"#2a3244",accent:"#4ea8de",accentDim:"#2b6b94",text:"#c9d1d9",textDim:"#9ca9ba",textBright:"#ecf0f5",export:"#2ea043",exportHover:"#3fb950"};
-const OUTPUT_COLORS={height:"#4ea8de",normal:"#da7756",ao:"#b392f0",curvature:"#56d364",edge:"#d2a8ff",colorRamp:"#f0883e",packed:"#7c4dbd"};
-const inputStyle={width:"100%",padding:"7px 10px",background:C.input,border:`1px solid ${C.inputBorder}`,borderRadius:4,color:C.text,fontSize:12,fontFamily:FONT,boxSizing:"border-box"};
-const smallBtnStyle={padding:"7px 12px",background:C.inputBorder,border:"none",borderRadius:4,color:C.text,fontSize:11,fontFamily:FONT,cursor:"pointer"};
+const FONT=`system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif`;
+const C={bg:"#11151c",panel:"#242b36",panelBorder:"#465267",input:"#151b24",inputBorder:"#627189",accent:"#66b3ff",accentDim:"#66b3ff",text:"#edf2f7",textDim:"#b5c0d0",textBright:"#ffffff",export:"#24733c",exportHover:"#2c8648"};
+const OUTPUT_COLORS={height:"#66b3ff",normal:"#ffab85",ao:"#cbb0ff",curvature:"#76df9b",edge:"#e0b5ff",colorRamp:"#ffbb70",packed:"#cbb0ff"};
+const inputStyle={width:"100%",padding:"8px 10px",background:C.input,border:`1px solid ${C.inputBorder}`,borderRadius:6,color:C.text,fontSize:14,fontFamily:FONT,boxSizing:"border-box"};
+const smallBtnStyle={padding:"8px 12px",background:C.input,border:`1px solid ${C.inputBorder}`,borderRadius:6,color:C.text,fontSize:13,fontFamily:FONT,cursor:"pointer"};
 
 export { FONT, C, OUTPUT_COLORS, inputStyle, smallBtnStyle };

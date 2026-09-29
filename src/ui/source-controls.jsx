@@ -1,0 +1,57 @@
+import React from 'react';
+import { NOISE_GROUPS } from '../data/options.js';
+import { DEFAULTS } from '../settings/defaults.js';
+import { Select, Slider, SeedInput, Toggle } from './controls.jsx';
+
+const CATEGORY_LABELS = {Noise:'노이즈', Pattern:'패턴', Gradient:'그라디언트'};
+const usesSeed = type => ['perlin','value','worley','domainWarp','scratches','truchet'].includes(type);
+const usesScale = type => !['gradientLinear','gradientRadial','gradientDiamond'].includes(type);
+const usesFbm = type => ['perlin','value','worley'].includes(type);
+const DETAILS = {
+  brick: [['patternMortar','줄눈 폭',0.01,0.2,0.01],['patternRowOffset','행 어긋남',0,1,0.05]],
+  checker: [['patternSoftness','경계 부드러움',0,0.5,0.01]],
+  hexagon: [['patternEdgeWidth','육각형 폭',0.1,0.8,0.01]],
+  gradientLinear: [['patternAngle','방향',0,360,1]],
+  grid: [['patternLineWidth','선 폭',0.02,0.5,0.01],['patternAngle','방향',0,360,1]],
+  stripes: [['patternLineWidth','선 폭',0.02,0.5,0.01],['patternAngle','방향',0,360,1]],
+  weave: [['patternLineWidth','실 폭',0.02,0.5,0.01]],
+  dots: [['patternDotSize','점 크기',0.05,0.5,0.01]],
+  crosshatch: [['patternLineWidth','선 폭',0.02,0.5,0.01],['patternAngle','방향',0,360,1]],
+  scratches: [['patternAngle','방향',0,360,1]],
+  herringbone: [['patternLineWidth','선 폭',0.02,0.5,0.01]],
+  domainWarp: [['warpStrength','Warp Strength',0.1,8,0.1],['warpIterations','Warp Iterations',1,5,1]],
+};
+
+function SourceControls({settings, field, layer2=false}) {
+  const typeKey=layer2?'blend2Type':'noiseType';
+  const type=settings[typeKey];
+  const group=NOISE_GROUPS.find(group=>group.options.some(option=>option.value===type));
+  const prefix=layer2?'Layer 2 ':'';
+  const slider=([key,label,min,max,step])=><Slider key={key} label={prefix+label} value={settings[key]} onChange={field(key)} defaultValue={DEFAULTS[key]} min={min} max={max} step={step} integer={key==='octaves'||key==='warpIterations'}/>;
+  return <section aria-label={layer2?'레이어 2 소스 설정':'기본 소스 설정'}>
+    <div className="source-categories" role="group" aria-label={prefix+'소스 분류'}>
+      {NOISE_GROUPS.map(category=><button type="button" key={category.label} aria-pressed={category===group}
+        onClick={()=>{if(category!==group)field(typeKey)(category.options[0].value);}}>{CATEGORY_LABELS[category.label]}</button>)}
+    </div>
+    <Select label={layer2?'Layer 2 Source':'Source Type'} value={type} onChange={field(typeKey)} options={group.options}/>
+    {usesScale(type)&&slider([layer2?'blend2Scale':'scale', 'Scale',0.5,50,0.5])}
+    {usesSeed(type)&&<SeedInput label={prefix+'Seed'} value={settings[layer2?'blend2Seed':'seed']} onChange={field(layer2?'blend2Seed':'seed')}/>}
+    {!usesSeed(type)&&<p className="control-help">이 소스는 Seed를 사용하지 않습니다.{!usesScale(type)&&' Scale도 적용되지 않습니다.'}</p>}
+    {settings.useBlend&&<p className="control-help">소스·Scale·Seed는 레이어별 값입니다. 아래 세부 값은 해당 값을 사용하는 두 레이어가 공유합니다.</p>}
+    {(DETAILS[type]||[]).map(slider)}
+    {type==='worley'&&<>
+      <Select label={prefix+'Distance'} value={settings.distanceMetric} onChange={field('distanceMetric')} options={['euclidean','manhattan','chebyshev'].map(value=>({value,label:value}))}/>
+      <Select label={prefix+'Worley Output'} value={settings.worleyOutput} onChange={field('worleyOutput')} options={['f1','f2','f2-f1'].map(value=>({value,label:value}))}/>
+    </>}
+    {usesFbm(type)&&<Toggle label={prefix+'Enable fBm'} value={settings.useFbm} onChange={field('useFbm')}/>}
+    {type==='domainWarp'&&<p className="control-help">왜곡 계산은 아래 옥타브 값을 항상 사용합니다.</p>}
+    {(usesFbm(type)||type==='domainWarp')&&<fieldset className="source-octaves" disabled={usesFbm(type)&&!settings.useFbm}>
+      <legend>{type==='domainWarp'?'왜곡 세부 설정':'fBm 세부 설정'}</legend>
+      {usesFbm(type)&&!settings.useFbm&&<p className="control-help">Enable fBm을 켜면 조절할 수 있습니다.</p>}
+      {slider(['octaves','Octaves',1,10,1])}
+      {slider(['lacunarity','Lacunarity',1,4,0.1])}
+      {slider(['persistence','Persistence',0.1,1,0.05])}
+    </fieldset>}
+  </section>;
+}
+export {SourceControls, usesSeed, usesScale};
