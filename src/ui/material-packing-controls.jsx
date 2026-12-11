@@ -18,6 +18,6 @@ export function MaterialPackingControls({ settings, onChange, onPreview, onShowC
     </fieldset>)}
     <button type="button" onClick={() => { onShowCurrent?.(); onPreview(); }}>Packed 2D 확인</button>
     <button type="button" disabled={exporting} onClick={onExport}>Packed PNG 저장</button>
-    <p className="control-help">Packed를 ZIP에 넣으려면 아래에서 체크하세요. 알파도 데이터이며 PNG의 원본 RGBA를 유지합니다. 선형 데이터로 가져오고 엔진의 채널 연결·압축 설정을 맞추세요. 프리셋 이름만으로 자동 호환을 보장하지 않습니다.</p>
+    <p className="control-help">Packed를 ZIP에 포함하려면 ‘ZIP에 넣을 맵’에서 Packed를 선택하세요. 알파도 데이터이며 PNG의 원본 RGBA를 유지합니다. 선형 데이터로 가져오고 엔진의 채널 연결·압축 설정을 맞추세요. 프리셋 이름만으로 자동 호환을 보장하지 않습니다.</p>
   </section>;
 }

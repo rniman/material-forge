@@ -5,7 +5,10 @@ import { WORKSPACE_HELP } from '../data/help.js';
 
 export function ForgeWorkspace({ initialMode = 'custom', initialMaterial = 'brick' } = {}) {
   const [mode, setMode] = useState(initialMode === 'texture' ? 'texture' : 'custom');
-  return <div className="app-shell">
+  const [pane, setPane] = useState('preview');
+  return <div className="app-shell" data-pane={pane}>
+    <header className="app-bar">
+    <h1 className="wordmark"><i aria-hidden="true" />Material Forge</h1>
     <nav className="mode-switch" aria-label="작업 모드">
       <button type="button" aria-pressed={mode === 'custom'} onClick={() => setMode('custom')}>
         <span>{WORKSPACE_HELP.material.name}</span><small>{WORKSPACE_HELP.material.purpose}</small>
@@ -14,7 +17,12 @@ export function ForgeWorkspace({ initialMode = 'custom', initialMaterial = 'bric
         <span>{WORKSPACE_HELP.texture.name}</span><small>{WORKSPACE_HELP.texture.purpose}</small>
       </button>
     </nav>
-    <div className="mode-host" hidden={mode !== 'custom'}><CustomMaterialWorkspace active={mode === 'custom'} initialMaterial={initialMode === 'brick' ? 'brick' : initialMaterial} /></div>
-    <div className="mode-host" hidden={mode !== 'texture'}><NoiseForgeFinal active={mode === 'texture'} /></div>
+    </header>
+    <div className="pane-switch" role="group" aria-label="작은 화면 작업 영역">
+      <button type="button" aria-pressed={pane === 'preview'} onClick={() => setPane('preview')}>미리보기</button>
+      <button type="button" aria-pressed={pane === 'settings'} onClick={() => setPane('settings')}>설정</button>
+    </div>
+    <div className="mode-host" hidden={mode !== 'custom'}><CustomMaterialWorkspace active={mode === 'custom'} initialMaterial={initialMode === 'brick' ? 'brick' : initialMaterial} onPaneChange={setPane} /></div>
+    <div className="mode-host" hidden={mode !== 'texture'}><NoiseForgeFinal active={mode === 'texture'} onPaneChange={setPane} /></div>
   </div>;
 }

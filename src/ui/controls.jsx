@@ -90,7 +90,7 @@ function SeedInput({label,value,onChange}){
 }
 function OutputButton({val,label,active,onClick}){
   const bc=OUTPUT_COLORS[val];
-  return <button type="button" aria-pressed={active} onClick={onClick} style={{padding:"8px 12px",border:`1px solid ${active?bc:C.inputBorder}`,borderRadius:4,background:active?bc:C.input,color:active?C.input:C.text,fontSize:13,fontFamily:FONT,cursor:"pointer",boxShadow:active?`inset 0 -3px 0 ${C.input}`:"none",fontWeight:active?700:400,transition:"all 0.15s"}}>{label}</button>;
+  return <button type="button" className="map-choice" aria-pressed={active} onClick={onClick} style={{'--map-color':bc}}>{label}</button>;
 }
 function Tag({color,children}){
   return <span style={{fontSize:11,color,background:color+"18",padding:"3px 10px",borderRadius:3,border:`1px solid ${color}40`,fontFamily:FONT}}>{children}</span>;

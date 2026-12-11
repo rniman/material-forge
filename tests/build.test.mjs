@@ -56,7 +56,7 @@ test('Static React render covers normal, advanced controls and legacy preset lab
     for (const patch of [{},{useBlend:true,useChannelPack:true,filterEnabled:true,useColorRamp:true},{noiseType:'domainWarp',outputType:'normal'},{noiseType:'worley',outputType:'ao'},{noiseType:'brick',outputType:'curvature'}]) {
       Object.assign(DEFAULTS,initial,patch);
       const markup=renderToStaticMarkup(React.createElement(NoiseForgeFinal,{initialSections:{fbm:false,blend:false,levels:false,filters:false,ramp:false,pack:false,presets:false}}));
-      assert.match(markup,/MATERIAL FORGE/);
+      assert.match(markup,/<h2[^>]*>텍스처·마스크 도구<\/h2>/);
       assert.match(markup,/Legacy/);
       assert.match(markup,/material-forge_(?:height|normal|ao|curvature|colorRamp|packed)_/);
       assert.match(markup,/<main\b/);

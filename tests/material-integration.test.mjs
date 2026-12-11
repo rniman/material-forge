@@ -42,6 +42,12 @@ test('Material creation selects dedicated and custom generators with independent
   }
   for (const initialMode of ['custom', 'brick', 'texture']) {
     const markup = renderToStaticMarkup(React.createElement(ForgeWorkspace, { initialMode }));
+    assert.equal([...markup.matchAll(/<h1\b/g)].length, 1);
+    assert.match(markup, /Material Forge<\/h1>/);
+    assert.match(markup, /data-pane="preview"/);
+    const paneSwitch = markup.match(/role="group" aria-label="작은 화면 작업 영역">(.*?)<\/div>/)?.[1];
+    assert.match(paneSwitch, /aria-pressed="true">미리보기/);
+    assert.match(paneSwitch, /aria-pressed="false">설정/);
     const nav = markup.slice(markup.indexOf('<nav'), markup.indexOf('</nav>'));
     assert.equal([...nav.matchAll(/<button/g)].length, 2);
     assert.match(nav, /재질 제작/); assert.match(nav, /텍스처·마스크 도구/); assert.doesNotMatch(nav, /벽돌 재질/);

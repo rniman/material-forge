@@ -245,7 +245,7 @@ test('Custom workspace renders shared 2D/3D, independent source controls, projec
   const { BrickWorkspace, CustomControls } = createRequire(import.meta.url)(outfile);
   for (const initialViewMode of ['2d', '3d']) {
     const markup = renderToStaticMarkup(React.createElement(BrickWorkspace, { material: 'custom', initialViewMode }));
-    for (const term of ['재질 제작', 'Material Seed', 'Height Sources', 'Low Color', 'High Color', 'Roughness', 'Height Influence', '프로젝트 저장', '선택 맵 ZIP 저장']) assert.ok(markup.includes(term), term);
+    for (const term of ['재질 설정', 'Material Seed', 'Height Sources', 'Low Color', 'High Color', 'Roughness', 'Height Influence', '프로젝트 저장', '선택 맵 ZIP 저장']) assert.ok(markup.includes(term), term);
     assert.doesNotMatch(markup, /커스텀 예제 프리셋|예제 레시피|적용<\/button>/);
     assert.match(markup, /Pattern → Brick/);
     assert.match(markup, /프리셋 없이 기본 소스부터 자유롭게 조합/);

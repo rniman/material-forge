@@ -21,7 +21,7 @@ import { readSettingsFile, downloadSettings } from '../output/settings-file.js';
 import { HistoryGesture, useSettingsHistory } from './history.jsx';
 const PREVIEW=256;
 
-function NoiseForgeFinal({initialSections={},active=true}={}){
+function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
   const D=DEFAULTS;
   const history=useSettingsHistory(D);
   const settings=history.state.present;
@@ -221,30 +221,34 @@ function NoiseForgeFinal({initialSections={},active=true}={}){
     return()=>window.removeEventListener("keydown",onKey);
   },[history.undo,history.redo,active]);
 
+  const openExportSettings = () => {
+    setCollapsed(current => ({ ...current, xport: false }));
+    onPaneChange?.('settings');
+    requestAnimationFrame(() => document.getElementById('texture-name')?.focus());
+  };
+
   const tagColor=useChannelPack?OUTPUT_COLORS.packed:(OUTPUT_COLORS[actualOutput]||C.accent);
 
   return(
     <HistoryGesture.Provider value={{begin:history.begin,end:history.end}}>
-    <main className="workspace" style={{display:"flex",height:"100vh",width:"100vw",background:C.bg,fontFamily:FONT,color:C.text,overflow:"hidden"}}>
+    <main className="workspace texture-workspace" style={{display:"flex",height:"100vh",width:"100vw",background:C.bg,fontFamily:FONT,color:C.text,overflow:"hidden"}}>
       <div className="settings-panel" style={{width:panelWidth,minWidth:290,maxWidth:600,height:"100%",background:C.panel,borderRight:"none",overflowY:"auto",padding:"12px 14px",boxSizing:"border-box"}}>
 
-        <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:1}}>
-          <h1 style={{fontSize:16,fontWeight:700,color:C.textBright,letterSpacing:"-0.02em"}}>MATERIAL FORGE</h1>
-          <span style={{fontSize:12,color:C.textDim}}>{settings.generatorMode==="stable"?"v4":"v3 호환"}</span>
-        </div>
-        <div style={{fontSize:12,color:C.textDim,marginBottom:8}}>{HELP_TEXT.tagline}</div>
-        <h2 className="workspace-role-title">{WORKSPACE_HELP.texture.name}</h2>
-        <p className="control-help">{WORKSPACE_HELP.texture.description}</p>
-        <p className="control-help">표면용 맵 5종과 3D 미리보기는 상단 ‘재질 제작’에서 시작하세요. 이 도구의 Color Ramp는 색상 변환이며 Roughness를 생성하지 않습니다.</p>
+        <header className="material-brand">
+          <h2 className="workspace-role-title">{WORKSPACE_HELP.texture.name}</h2>
+          <span className="material-badge">{settings.generatorMode==="stable"?"안정화 v4":"호환 v3"}</span>
+        </header>
         <section className="project-actions" aria-label="프로젝트와 이력">
           <button type="button" onClick={()=>fileRef.current.click()} disabled={reading}>열기 (JSON)</button>
           <input ref={fileRef} type="file" aria-label="프로젝트 또는 프리셋 JSON" accept=".json,application/json" hidden onChange={openJson}/>
           <button type="button" onClick={()=>saveJson("project")}>프로젝트 저장</button>
+          <details className="project-more"><summary>이력·기타</summary><div>
           <button type="button" onClick={()=>saveJson("preset")}>프리셋 JSON 저장</button>
           <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
           <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
-          <button type="button" onClick={()=>{setCollapsed(p=>({...p,xport:false}));document.getElementById("export-section")?.scrollIntoView({block:"start"});}}>PNG 출력으로 이동</button>
+          <button type="button" onClick={openExportSettings}>PNG 출력으로 이동</button>
           <button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화</button>
+          </div></details>
         </section>
         <SectionHeader collapsed={collapsed.presets} onToggle={()=>tog("presets")}>프리셋 (Presets)</SectionHeader>
         {!collapsed.presets&&<>
@@ -327,7 +331,6 @@ function NoiseForgeFinal({initialSections={},active=true}={}){
           <RampPreview preset={colorRampPreset}/>
           <ResetBtn label="색상 초기화" onClick={()=>{setColorRampPreset(D.colorRampPreset);}}/></>}</>}
 
-        <div id="export-section"/>
         <SectionHeader collapsed={collapsed.xport} onToggle={()=>tog("xport")}>PNG 출력 (Export)</SectionHeader>
         {!collapsed.xport&&<>
         <div style={{marginBottom:10}}>
@@ -425,16 +428,12 @@ function NoiseForgeFinal({initialSections={},active=true}={}){
         onMouseLeave={e=>{if(!dragging.current)e.currentTarget.style.background=C.panelBorder;}}/>
 
       <div className="preview-panel" style={{flex:1,display:"flex",alignItems:"stretch",justifyContent:"flex-start",flexDirection:"column",gap:12,padding:16,minWidth:0,background:"#191e27",position:"relative",overflow:"auto"}}>
-        <h2 className="workspace-role-title">2D 텍스처·마스크 확인</h2>
+        <header className="material-preview-header"><div>
+          <p className="material-eyebrow">{noiseType} · Seed {settings.seed}</p><h2>2D 텍스처·마스크 확인</h2>
+        </div></header>
         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-          <div className="preview-actions" role="group" aria-label="출력 맵 선택">
-            <label>채널 보기 <select aria-label="미리보기 채널" value={viewChannel} onChange={event=>setViewChannel(event.target.value)}>
-              {["rgba","r","g","b","a"].map(channel=><option key={channel} value={channel}>{channel.toUpperCase()}</option>)}
-            </select></label>
-            <p className="control-help">채널 보기는 검사 전용이며 PNG·ZIP 출력은 원본 RGBA입니다.</p>
+          <div className="preview-actions texture-map-toolbar" role="group" aria-label="출력 맵 선택">
             {[["height","Height"],["normal","Normal"],["ao","AO"],["curvature","Curvature"],["edge","Edge"],["colorRamp","Color Ramp"],["packed","Packed"]].map(([v,l])=><OutputButton key={v} val={v} label={l} active={displayedMap===v} onClick={()=>history.change(selectMap(v))}/>)}
-            <button type="button" disabled={exporting} onClick={handleExport}>현재 맵 PNG · {displayedMap} ({resolution}px)</button>
-            <p className="control-help">계산 {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} · 출력 {resolution}×{resolution} · {useChannelPack?"Packed 출력":"일반 맵 출력"}</p>
           </div>
         <section aria-label="생성 작업" className="job-status">
           <p role="status">{preview.state.label}{!preview.current&&preview.result?" · 이전 결과 표시 중":""}</p>
@@ -448,6 +447,29 @@ function NoiseForgeFinal({initialSections={},active=true}={}){
             <p className="control-help">출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다.</p>
           </div>}
         </section>
+          <Tag color={tagColor}>{useChannelPack?"PACKED":actualOutput.toUpperCase()}</Tag>
+          {seamless&&<Tag color="#56d364">SEAMLESS</Tag>}
+          {tiledPreview&&seamless&&<Tag color="#56d364">2x2</Tag>}
+          {useBlend&&<Tag color="#d2a8ff">BLEND</Tag>}
+          {useColorRamp&&actualOutput==="colorRamp"&&<Tag color="#f0883e">COLOR RAMP</Tag>}
+          {useChannelPack&&<Tag color="#7c4dbd">R:{packR.substring(0,3)} G:{packG.substring(0,3)} B:{packB.substring(0,3)} A:{packA.substring(0,3)}</Tag>}
+        </div>
+        {notice && <p role="status" className="operation-status pane-feedback">{notice}</p>}
+        <div className="material-stage">
+        <div className="preview-surface" style={{position:"relative",alignSelf:"center",width:`min(${previewSize}px, 100%)`}}>
+          <canvas className="preview-image" aria-label={HELP_TEXT.preview} ref={canvasRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",imageRendering:"pixelated",borderRadius:2,boxShadow:`0 0 60px ${tagColor}12`,display:tiledPreview&&seamless?"none":"block"}}>{HELP_TEXT.preview}</canvas>
+          {tiledPreview&&seamless&&<div className="preview-image" ref={tileRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",borderRadius:2,backgroundSize:"50% 50%",backgroundRepeat:"repeat",imageRendering:"pixelated",boxShadow:`0 0 60px ${tagColor}12`}}/>}
+          {seamless&&!tiledPreview&&<div style={{position:"absolute",top:-4,left:-4,right:-4,bottom:-4,border:`2px dashed ${tagColor}50`,borderRadius:4,pointerEvents:"none"}}/>}
+        </div>
+        </div>
+        <div className="texture-output-tools">
+            <label>채널 보기 <select aria-label="미리보기 채널" value={viewChannel} onChange={event=>setViewChannel(event.target.value)}>
+              {["rgba","r","g","b","a"].map(channel=><option key={channel} value={channel}>{channel.toUpperCase()}</option>)}
+            </select></label>
+          <button type="button" onClick={openExportSettings}>출력 설정</button>
+            <button type="button" className="primary-export" disabled={exporting} onClick={handleExport}>현재 맵 PNG · {displayedMap} ({resolution}px)</button>
+        </div>
+            <p className="control-help">계산 {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} · 출력 {resolution}×{resolution} · {useChannelPack?"Packed 출력":"일반 맵 출력"}</p>
           <section className="map-adjustments" aria-label="표시 맵 세부 설정">
         {(useChannelPack?[packR,packG,packB,packA].some(v=>["normalR","normalG","normalB"].includes(v)):outputType==="normal")&&<><Slider label="Normal 강도" defaultValue={D.normalStrength} integer={false} value={normalStrength} onChange={setNormalStrength} min={0} max={20} step={0.5}/>
           <ResetBtn label="Normal 초기화" onClick={()=>setNormalStrength(D.normalStrength)}/></>}
@@ -456,18 +478,6 @@ function NoiseForgeFinal({initialSections={},active=true}={}){
         {(useChannelPack?[packR,packG,packB,packA].some(v=>["curvature","edge"].includes(v)):(outputType==="curvature"||outputType==="edge"))&&<><Slider label={useChannelPack?"곡률·경계 강도":outputType==="edge"?"경계 강도":"곡률 강도"} defaultValue={D.curvatureStrength} integer={false} value={curvatureStrength} onChange={setCurvatureStrength} min={0} max={40}/>
           <ResetBtn label="곡률·경계 초기화" onClick={()=>setCurvatureStrength(D.curvatureStrength)}/></>}
           </section>
-          <Tag color={tagColor}>{useChannelPack?"PACKED":actualOutput.toUpperCase()}</Tag>
-          {seamless&&<Tag color="#56d364">SEAMLESS</Tag>}
-          {tiledPreview&&seamless&&<Tag color="#56d364">2x2</Tag>}
-          {useBlend&&<Tag color="#d2a8ff">BLEND</Tag>}
-          {useColorRamp&&actualOutput==="colorRamp"&&<Tag color="#f0883e">COLOR RAMP</Tag>}
-          {useChannelPack&&<Tag color="#7c4dbd">R:{packR.substring(0,3)} G:{packG.substring(0,3)} B:{packB.substring(0,3)} A:{packA.substring(0,3)}</Tag>}
-        </div>
-        <div className="preview-surface" style={{position:"relative",alignSelf:"center",width:`min(${previewSize}px, 100%)`}}>
-          <canvas className="preview-image" aria-label={HELP_TEXT.preview} ref={canvasRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",imageRendering:"pixelated",borderRadius:2,boxShadow:`0 0 60px ${tagColor}12`,display:tiledPreview&&seamless?"none":"block"}}>{HELP_TEXT.preview}</canvas>
-          {tiledPreview&&seamless&&<div className="preview-image" ref={tileRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",borderRadius:2,backgroundSize:"50% 50%",backgroundRepeat:"repeat",imageRendering:"pixelated",boxShadow:`0 0 60px ${tagColor}12`}}/>}
-          {seamless&&!tiledPreview&&<div style={{position:"absolute",top:-4,left:-4,right:-4,bottom:-4,border:`2px dashed ${tagColor}50`,borderRadius:4,pointerEvents:"none"}}/>}
-        </div>
         <div style={{alignSelf:"flex-end",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
           <div style={{fontSize:12,color:C.textDim,fontFamily:FONT,background:C.panel,padding:"4px 10px",borderRadius:4}}>
             {noiseType}{useFbm&&["perlin","value","worley"].includes(noiseType)?" + fBm":""}{useBlend?` + ${blend2Type}`:""}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,15 +36,6 @@
   .guide a { color: #79c0ff; }
   .example-card { border-bottom: 1px solid #627189; padding-bottom: 10px; }
   .preview-image { max-width: 100%; object-fit: contain; }
-  @media (max-width: 720px) {
-    body { overflow: auto; }
-    .workspace { flex-direction: column; height: auto !important; min-height: 100vh; overflow: visible !important; }
-    .settings-panel { width: 100% !important; min-width: 0 !important; max-width: none !important; height: auto !important; overflow: visible !important; }
-    .panel-resizer { display: none; }
-    .preview-panel { min-height: 620px; flex: auto !important; }
-    .preview-image { max-width: 90vw; max-height: 90vw; }
-  }
-
 /* Shared controls follow the panel/input contrast hierarchy. */
 :root { color-scheme: dark; }
 button, input, select, summary { font-family: inherit; }
@@ -64,25 +55,23 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .map-adjustments:empty { display: none; }
 .map-adjustments:not(:empty) { padding: 12px; background: #242b36; border: 1px solid #465267; border-radius: 8px; }
 
-/* Keep the preview reachable while scrolling settings on narrow screens. */
 .job-status { width: 100%; margin: 0; padding: 6px 10px; }
-@media (max-width: 720px) {
-  body { overflow: hidden; }
-  .workspace { height: 100dvh !important; min-height: 0; overflow: hidden !important; }
-  .settings-panel { flex: 0 0 44%; height: 44% !important; min-height: 0; overflow-y: auto !important; border-bottom: 2px solid #627189; }
-  .preview-panel { min-height: 0; flex: 1 !important; padding: 10px !important; }
-  .preview-surface { max-width: 28dvh; }
-  .preview-actions { padding: 8px; }
-}
 
 /* Mode containers preserve settings while hidden workspaces pause their workers. */
 .app-shell { height: 100dvh; display: flex; flex-direction: column; font-family: system-ui, 'Malgun Gothic', sans-serif; color: #edf2f7; background: #11151c; overflow: hidden; }
-.mode-switch { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 8px; padding: 8px 14px; border-bottom: 1px solid #465267; }
-.mode-switch button, .brick-workspace button { color: #edf2f7; background: #151b24; border: 1px solid #627189; border-radius: 5px; padding: 6px 10px; font-family: inherit; }
-.mode-switch button[aria-pressed="true"] { color: #151b24; background: #66b3ff; font-weight: 700; box-shadow: inset 0 -3px #151b24; }
-.mode-switch button { text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+.app-bar { display: flex; align-items: center; gap: clamp(18px, 4vw, 64px); padding: 10px 22px; background: #182029; border-bottom: 1px solid #35424d; }
+.wordmark { display: flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: -.045em; white-space: nowrap; }
+.wordmark i { width: 25px; height: 25px; border-radius: 5px; background: linear-gradient(90deg, transparent 44%, #182029 44% 55%, transparent 55%) 0 0/100% 44% no-repeat, linear-gradient(#f1b46c 44%, transparent 44% 56%, #e59c50 56%); }
+.mode-switch, .pane-switch { display: flex; gap: 4px; }
+.mode-switch { padding: 3px; border: 1px solid #384551; border-radius: 9px; background: #111820; }
+.mode-switch button, .pane-switch button, .brick-workspace button, .texture-output-tools button { color: #edf2f7; background: #19212b; border: 1px solid #516170; border-radius: 6px; padding: 6px 10px; }
+.mode-switch button { padding: 5px 15px; border-color: transparent; text-align: left; background: transparent; }
 .mode-switch button span, .mode-switch button small { display: block; }
-.mode-switch button small { margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; }
+.mode-switch button span { font-size: 14px; font-weight: 650; }
+.mode-switch button small { margin-top: 2px; font-size: 11px; color: #aebdc9; }
+.mode-switch button[aria-pressed="true"] { background: #2e3a45; color: #fff; border-color: #52616e; }
+.mode-switch button[aria-pressed="true"] span { color: #ffd39d; }
+.pane-switch, .pane-feedback { display: none; }
 .workspace .workspace-role-title { font-size: 15px; line-height: 1.4; margin: 10px 0 6px; }
 .mode-host { flex: 1; min-height: 0; overflow: hidden; }
 .mode-host[hidden] { display: none; }
@@ -91,7 +80,7 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .material-generator-host[hidden] { display: none; }
 .mode-host .workspace { width: 100% !important; height: 100% !important; min-height: 0; }
 .brick-workspace { display: flex; overflow: hidden; }
-.brick-settings-panel { width: 330px; min-width: 300px; max-width: 360px; padding: 16px; background: #242b36; overflow-y: auto; }
+.brick-settings-panel { overflow-y: auto; }
 .brick-workspace h1 { font-size: 16px; }
 .brick-workspace h2 { font-size: 15px; margin: 16px 0 12px; }
 .brick-workspace h3 { font-size: 14px; margin: 16px 0 12px; }
@@ -142,9 +131,8 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 }
 
 /* Material workspace hierarchy; legacy texture-tool layout stays independent. */
-.brick-settings-panel { width: clamp(320px, 30vw, 390px); min-width: 320px; max-width: 420px; padding: 18px; background: #1c2531; }
+.brick-settings-panel { width: clamp(320px, 30vw, 390px); min-width: 320px; max-width: 420px; padding: 16px; background: #1c252e; border-right: 1px solid #374550; }
 .material-brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #3d4c61; }
-.material-brand h1 { font-size: 13px; letter-spacing: 0.09em; color: #b5c4d6; }
 .material-brand .workspace-role-title { margin: 6px 0 0; font-size: 19px; }
 .material-badge { display: inline-flex; flex: 0 0 auto; padding: 4px 8px; border: 1px solid #536882; border-radius: 5px; color: #c5ddf8; background: #233247; font-size: 12px; line-height: 1.4; }
 .material-panel-switch { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; margin: 6px 0 14px; border: 1px solid #46566d; border-radius: 8px; background: #141d29; box-shadow: 0 5px 12px #11151c44; }
@@ -161,23 +149,23 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .material-output-pane > h2 { margin-top: 0; }
 .material-workspace-help { margin-top: 18px; border-top: 1px solid #46566d; padding-top: 10px; font-size: 13px; color: #b5c4d6; line-height: 1.6; }
 .material-workspace-help summary { color: #d0e4ff; }
-.brick-preview-panel { gap: 10px; background: #121b26; }
+.brick-preview-panel { gap: 12px; background: #111820; }
 .material-preview-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 6px; }
-.material-preview-header h2 { margin: 4px 0 0; font-size: 18px; }
+.material-preview-header h2 { margin: 3px 0 0; font-size: clamp(19px, 2vw, 26px); letter-spacing: -.035em; line-height: 1.25; }
 .material-eyebrow { color: #adc1d9; font-size: 12px; letter-spacing: 0.06em; }
 .material-view-switch { padding: 3px; gap: 4px; border: 1px solid #46566d; background: #182332; border-radius: 7px; }
 .material-view-switch button { border-color: transparent; font-size: 13px; }
 .material-map-toolbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 8px; background: #1c2838; }
 .material-map-toolbar > button { min-width: 0; overflow-wrap: anywhere; }
 .material-map-name, .material-map-meaning { display: block; }
-.material-map-meaning { margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; }
+.material-map-meaning { color: #b6c2ce; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.4; }
 .material-map-toolbar > div { grid-column: 1 / -1; }
 .material-generation-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: #172332; border-color: #3f546e; }
 .material-generation-status p { margin: 0; font-size: 12px; }
 .material-generation-status[data-state="error"] { border-color: #d58b8b; }
-.material-stage { min-width: 0; display: grid; place-items: center; padding: 20px; border: 1px solid #3f5168; border-radius: 10px; background: radial-gradient(ellipse at 50% 30%, #29394c, #182330 70%); }
+.material-stage { grid-template-columns: minmax(0, 1fr); min-width: 0; display: grid; place-items: center; padding: 20px; border: 1px solid #3f5168; border-radius: 10px; background-color: #131a20; background-image: radial-gradient(#33414c 1px, transparent 1px); background-size: 14px 14px; }
 .material-stage .brick-preview-surface { margin: 0; }
-.material-stage .preview-image { border: 1px solid #536882; box-shadow: 0 8px 26px #080c1255; }
+.material-stage .preview-image { border: 1px solid #59636d; box-shadow: 0 8px 26px #080c1255; }
 .material-dimensions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .material-dimensions > div { padding: 8px 10px; border: 1px solid #3d5068; border-radius: 6px; background: #192637; }
 .material-dimensions dt { font-size: 12px; color: #b5c4d6; margin-bottom: 4px; }
@@ -193,7 +181,7 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .material-map-strengths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 6px 16px; padding: 12px; border: 1px solid #46566d; border-radius: 8px; background: #1b2839; }
 .material-map-strengths > h3, .material-map-strengths > p { grid-column: 1 / -1; margin: 0; }
 .material-map-strengths > h3 { font-size: 14px; margin-bottom: 6px; color: #d0e4ff; }
-.material-quick-export { border-color: #74a99a !important; background: #214639 !important; }
+
 .material-export-link { color: #c5ddf8 !important; }
 .material-save-status { margin: 4px 0 10px; padding: 8px 10px; border: 1px solid #46566d; border-left: 3px solid #8dbdf5; border-radius: 6px; background: #172231; font-size: 13px; }
 .material-save-status[data-state="dirty"] { border-left-color: #edbd7e; }
@@ -222,11 +210,61 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
   .material-dimensions > div { padding: 6px; }
   .material-map-toolbar { gap: 4px; }
 }
+
+/* Editing, preview and export share the same control hierarchy in both modes. */
+.project-actions { align-items: flex-start; }
+.project-more { position: relative; font-size: 13px; }
+.project-more summary, .material-save-status summary { padding: 6px 8px; color: #c1ced8; }
+.project-more[open] { flex-basis: 100%; }
+.project-more > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.material-save-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.material-save-status > details { margin-left: auto; font-size: 12px; }
+.material-save-status details[open] { flex-basis: 100%; }
+.material-save-status summary { min-height: 24px; padding: 2px 4px; }
+.material-save-status .material-current-target { width: 100%; }
+.preview-actions .map-choice { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 5px; background: #1c252e; color: #e5edf4; border: 1px solid #485560; border-radius: 6px; }
+.preview-actions .map-choice[aria-pressed="true"] { color: var(--map-color); border-color: var(--map-color); background: #293441; box-shadow: inset 0 -2px var(--map-color); }
+.texture-map-toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); }
+.material-map-toolbar, .texture-map-toolbar { padding: 0; border: 0; background: transparent; }
+.brick-view-actions, .texture-output-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 10px; }
+.brick-view-actions [role="switch"] { margin: 0 !important; }
+.brick-view-actions .material-export-link, .texture-output-tools label { margin-right: auto; }
+.brick-workspace .primary-export, .texture-workspace .primary-export { border: 1px solid #f0b473; border-radius: 6px; color: #271c10; background: #f0b473; font-weight: 700; }
+.texture-output-tools label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.texture-output-tools select { padding: 4px 8px; border-radius: 5px; }
+.material-dimensions { padding: 8px 0; border-block: 1px solid #394854; }
+.material-dimensions > div { border: 0; padding: 0 10px; background: transparent; }
+.material-dimensions > div + div { border-left: 1px solid #394854; border-radius: 0; }
+.settings-panel, .preview-panel { scrollbar-gutter: stable; }
+.material-brand .workspace-role-title { margin: 0; }
+.material-generation-status[data-state="idle"] { background: transparent; border-color: transparent; padding: 0; }
+.texture-workspace .settings-panel { background: #1c252e !important; }
+.texture-workspace .preview-panel { background: #111820 !important; }
+.texture-workspace .preview-surface { justify-self: center; min-width: 0; }
+@media (max-width: 720px) {
+  .app-bar { padding: 8px 12px; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+  .wordmark { font-size: 17px; gap: 6px; }
+  .wordmark i { width: 18px; height: 18px; }
+  .mode-switch button { padding: 5px 7px; min-height: 34px; }
+  .mode-switch button span { font-size: 12px; }
+  .mode-switch button small { display: none; }
+  .pane-switch { display: flex; padding: 6px 12px; background: #182029; border-bottom: 1px solid #394854; }
+  .pane-switch button { flex: 1; min-height: 38px; background: transparent; border-color: transparent; }
+  .pane-switch button[aria-pressed="true"] { background: #2e3a45; box-shadow: inset 0 -2px #f0b473; }
+  .app-shell[data-pane="preview"] .settings-panel, .app-shell[data-pane="settings"] .preview-panel, .panel-resizer { display: none !important; }
+  .settings-panel, .preview-panel { width: 100% !important; min-width: 0 !important; max-width: none !important; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .app-shell[data-pane="preview"] .pane-feedback { display: block; }
+  .material-stage { padding: 12px; }
+  .material-generator-choice { margin-bottom: 8px; }
+  .brick-view-actions .primary-export { flex: 1 1 auto; }
+  .material-panel-switch { scroll-margin-top: 8px; }
+  input, select, button, .project-more summary { scroll-margin-block: 54px; }
+}
 </style>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Material Forge requires JavaScript to generate textures.</noscript>
+    <noscript>Material Forge에서 텍스처를 생성하려면 JavaScript를 켜세요.</noscript>
     <!--
 # Third-party notices
 
@@ -8339,7 +8377,7 @@ SOFTWARE.
   }
   function OutputButton({ val, label, active, onClick }) {
     const bc = OUTPUT_COLORS[val];
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", "aria-pressed": active, onClick, style: { padding: "8px 12px", border: `1px solid ${active ? bc : C.inputBorder}`, borderRadius: 4, background: active ? bc : C.input, color: active ? C.input : C.text, fontSize: 13, fontFamily: FONT, cursor: "pointer", boxShadow: active ? `inset 0 -3px 0 ${C.input}` : "none", fontWeight: active ? 700 : 400, transition: "all 0.15s" }, children: label });
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "map-choice", "aria-pressed": active, onClick, style: { "--map-color": bc }, children: label });
   }
   function Tag({ color, children }) {
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { fontSize: 11, color, background: color + "18", padding: "3px 10px", borderRadius: 3, border: `1px solid ${color}40`, fontFamily: FONT }, children });
@@ -8636,7 +8674,7 @@ SOFTWARE.
   // src/ui/app.jsx
   var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
   var PREVIEW = 256;
-  function NoiseForgeFinal({ initialSections = {}, active = true } = {}) {
+  function NoiseForgeFinal({ initialSections = {}, active = true, onPaneChange } = {}) {
     const D = DEFAULTS;
     const history = useSettingsHistory(D);
     const settings = history.state.present;
@@ -8884,29 +8922,32 @@ SOFTWARE.
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }, [history.undo, history.redo, active]);
+    const openExportSettings = () => {
+      setCollapsed((current) => ({ ...current, xport: false }));
+      onPaneChange?.("settings");
+      requestAnimationFrame(() => document.getElementById("texture-name")?.focus());
+    };
     const tagColor = useChannelPack ? OUTPUT_COLORS.packed : OUTPUT_COLORS[actualOutput] || C.accent;
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(HistoryGesture.Provider, { value: { begin: history.begin, end: history.end }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { className: "workspace", style: { display: "flex", height: "100vh", width: "100vw", background: C.bg, fontFamily: FONT, color: C.text, overflow: "hidden" }, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(HistoryGesture.Provider, { value: { begin: history.begin, end: history.end }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("main", { className: "workspace texture-workspace", style: { display: "flex", height: "100vh", width: "100vw", background: C.bg, fontFamily: FONT, color: C.text, overflow: "hidden" }, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "settings-panel", style: { width: panelWidth, minWidth: 290, maxWidth: 600, height: "100%", background: C.panel, borderRight: "none", overflowY: "auto", padding: "12px 14px", boxSizing: "border-box" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", alignItems: "baseline", gap: 8, marginBottom: 1 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { style: { fontSize: 16, fontWeight: 700, color: C.textBright, letterSpacing: "-0.02em" }, children: "MATERIAL FORGE" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { fontSize: 12, color: C.textDim }, children: settings.generatorMode === "stable" ? "v4" : "v3 호환" })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("header", { className: "material-brand", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "workspace-role-title", children: WORKSPACE_HELP.texture.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "material-badge", children: settings.generatorMode === "stable" ? "안정화 v4" : "호환 v3" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 8 }, children: HELP_TEXT.tagline }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "workspace-role-title", children: WORKSPACE_HELP.texture.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: WORKSPACE_HELP.texture.description }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "표면용 맵 5종과 3D 미리보기는 상단 ‘재질 제작’에서 시작하세요. 이 도구의 Color Ramp는 색상 변환이며 Roughness를 생성하지 않습니다." }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "project-actions", "aria-label": "프로젝트와 이력", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => fileRef.current.click(), disabled: reading, children: "열기 (JSON)" }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { ref: fileRef, type: "file", "aria-label": "프로젝트 또는 프리셋 JSON", accept: ".json,application/json", hidden: true, onChange: openJson }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("project"), children: "프로젝트 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("preset"), children: "프리셋 JSON 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => {
-            setCollapsed((p) => ({ ...p, xport: false }));
-            document.getElementById("export-section")?.scrollIntoView({ block: "start" });
-          }, children: "PNG 출력으로 이동" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => history.change(DEFAULTS, true), children: "전체 초기화" })
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { className: "project-more", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("summary", { children: "이력·기타" }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => saveJson("preset"), children: "프리셋 JSON 저장" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: openExportSettings, children: "PNG 출력으로 이동" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => history.change(DEFAULTS, true), children: "전체 초기화" })
+            ] })
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.presets, onToggle: () => tog("presets"), children: "프리셋 (Presets)" }),
         !collapsed.presets && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
@@ -9044,7 +9085,6 @@ SOFTWARE.
             } })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { id: "export-section" }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.xport, onToggle: () => tog("xport"), children: "PNG 출력 (Export)" }),
         !collapsed.xport && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { marginBottom: 10 }, children: [
@@ -9272,35 +9312,16 @@ SOFTWARE.
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-panel", style: { flex: 1, display: "flex", alignItems: "stretch", justifyContent: "flex-start", flexDirection: "column", gap: 12, padding: 16, minWidth: 0, background: "#191e27", position: "relative", overflow: "auto" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "workspace-role-title", children: "2D 텍스처·마스크 확인" }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-actions", role: "group", "aria-label": "출력 맵 선택", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-              "채널 보기 ",
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { "aria-label": "미리보기 채널", value: viewChannel, onChange: (event) => setViewChannel(event.target.value), children: ["rgba", "r", "g", "b", "a"].map((channel2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: channel2, children: channel2.toUpperCase() }, channel2)) })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "채널 보기는 검사 전용이며 PNG·ZIP 출력은 원본 RGBA입니다." }),
-            [["height", "Height"], ["normal", "Normal"], ["ao", "AO"], ["curvature", "Curvature"], ["edge", "Edge"], ["colorRamp", "Color Ramp"], ["packed", "Packed"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(OutputButton, { val: v, label: l, active: displayedMap === v, onClick: () => history.change(selectMap(v)) }, v)),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", disabled: exporting, onClick: handleExport, children: [
-              "현재 맵 PNG · ",
-              displayedMap,
-              " (",
-              resolution,
-              "px)"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "control-help", children: [
-              "계산 ",
-              preview.result?.size || PREVIEW,
-              "×",
-              preview.result?.size || PREVIEW,
-              " · 출력 ",
-              resolution,
-              "×",
-              resolution,
-              " · ",
-              useChannelPack ? "Packed 출력" : "일반 맵 출력"
-            ] })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("header", { className: "material-preview-header", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "material-eyebrow", children: [
+            noiseType,
+            " · Seed ",
+            settings.seed
           ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "2D 텍스처·마스크 확인" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "preview-actions texture-map-toolbar", role: "group", "aria-label": "출력 맵 선택", children: [["height", "Height"], ["normal", "Normal"], ["ao", "AO"], ["curvature", "Curvature"], ["edge", "Edge"], ["colorRamp", "Color Ramp"], ["packed", "Packed"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(OutputButton, { val: v, label: l, active: displayedMap === v, onClick: () => history.change(selectMap(v)) }, v)) }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { "aria-label": "생성 작업", className: "job-status", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { role: "status", children: [
               preview.state.label,
@@ -9322,24 +9343,6 @@ SOFTWARE.
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다." })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "map-adjustments", "aria-label": "표시 맵 세부 설정", children: [
-            (useChannelPack ? [packR, packG, packB, packA].some((v) => ["normalR", "normalG", "normalB"].includes(v)) : outputType === "normal") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "Normal 강도", defaultValue: D.normalStrength, integer: false, value: normalStrength, onChange: setNormalStrength, min: 0, max: 20, step: 0.5 }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "Normal 초기화", onClick: () => setNormalStrength(D.normalStrength) })
-            ] }),
-            (useChannelPack ? [packR, packG, packB, packA].includes("ao") : outputType === "ao") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 반경", defaultValue: D.aoRadius, integer: true, value: aoRadius, onChange: setAoRadius, min: 1, max: 12 }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 강도", defaultValue: D.aoIntensity, integer: false, value: aoIntensity, onChange: setAoIntensity, min: 0, max: 30, step: 0.5 }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "AO 초기화", onClick: () => {
-                setAoRadius(D.aoRadius);
-                setAoIntensity(D.aoIntensity);
-              } })
-            ] }),
-            (useChannelPack ? [packR, packG, packB, packA].some((v) => ["curvature", "edge"].includes(v)) : outputType === "curvature" || outputType === "edge") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: useChannelPack ? "곡률·경계 강도" : outputType === "edge" ? "경계 강도" : "곡률 강도", defaultValue: D.curvatureStrength, integer: false, value: curvatureStrength, onChange: setCurvatureStrength, min: 0, max: 40 }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "곡률·경계 초기화", onClick: () => setCurvatureStrength(D.curvatureStrength) })
-            ] })
-          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: tagColor, children: useChannelPack ? "PACKED" : actualOutput.toUpperCase() }),
           seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#56d364", children: "SEAMLESS" }),
           tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Tag, { color: "#56d364", children: "2x2" }),
@@ -9356,10 +9359,55 @@ SOFTWARE.
             packA.substring(0, 3)
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-surface", style: { position: "relative", alignSelf: "center", width: `min(${previewSize}px, 100%)` }, children: [
+        notice && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { role: "status", className: "operation-status pane-feedback", children: notice }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "material-stage", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "preview-surface", style: { position: "relative", alignSelf: "center", width: `min(${previewSize}px, 100%)` }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("canvas", { className: "preview-image", "aria-label": HELP_TEXT.preview, ref: canvasRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", imageRendering: "pixelated", borderRadius: 2, boxShadow: `0 0 60px ${tagColor}12`, display: tiledPreview && seamless ? "none" : "block" }, children: HELP_TEXT.preview }),
           tiledPreview && seamless && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "preview-image", ref: tileRef, style: { width: "100%", height: "auto", aspectRatio: "1 / 1", borderRadius: 2, backgroundSize: "50% 50%", backgroundRepeat: "repeat", imageRendering: "pixelated", boxShadow: `0 0 60px ${tagColor}12` } }),
           seamless && !tiledPreview && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { position: "absolute", top: -4, left: -4, right: -4, bottom: -4, border: `2px dashed ${tagColor}50`, borderRadius: 4, pointerEvents: "none" } })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "texture-output-tools", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
+            "채널 보기 ",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("select", { "aria-label": "미리보기 채널", value: viewChannel, onChange: (event) => setViewChannel(event.target.value), children: ["rgba", "r", "g", "b", "a"].map((channel2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: channel2, children: channel2.toUpperCase() }, channel2)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: openExportSettings, children: "출력 설정" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "primary-export", disabled: exporting, onClick: handleExport, children: [
+            "현재 맵 PNG · ",
+            displayedMap,
+            " (",
+            resolution,
+            "px)"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "control-help", children: [
+          "계산 ",
+          preview.result?.size || PREVIEW,
+          "×",
+          preview.result?.size || PREVIEW,
+          " · 출력 ",
+          resolution,
+          "×",
+          resolution,
+          " · ",
+          useChannelPack ? "Packed 출력" : "일반 맵 출력"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "map-adjustments", "aria-label": "표시 맵 세부 설정", children: [
+          (useChannelPack ? [packR, packG, packB, packA].some((v) => ["normalR", "normalG", "normalB"].includes(v)) : outputType === "normal") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "Normal 강도", defaultValue: D.normalStrength, integer: false, value: normalStrength, onChange: setNormalStrength, min: 0, max: 20, step: 0.5 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "Normal 초기화", onClick: () => setNormalStrength(D.normalStrength) })
+          ] }),
+          (useChannelPack ? [packR, packG, packB, packA].includes("ao") : outputType === "ao") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 반경", defaultValue: D.aoRadius, integer: true, value: aoRadius, onChange: setAoRadius, min: 1, max: 12 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: "AO 강도", defaultValue: D.aoIntensity, integer: false, value: aoIntensity, onChange: setAoIntensity, min: 0, max: 30, step: 0.5 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "AO 초기화", onClick: () => {
+              setAoRadius(D.aoRadius);
+              setAoIntensity(D.aoIntensity);
+            } })
+          ] }),
+          (useChannelPack ? [packR, packG, packB, packA].some((v) => ["curvature", "edge"].includes(v)) : outputType === "curvature" || outputType === "edge") && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Slider, { label: useChannelPack ? "곡률·경계 강도" : outputType === "edge" ? "경계 강도" : "곡률 강도", defaultValue: D.curvatureStrength, integer: false, value: curvatureStrength, onChange: setCurvatureStrength, min: 0, max: 40 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "곡률·경계 초기화", onClick: () => setCurvatureStrength(D.curvatureStrength) })
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { alignSelf: "flex-end", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { fontSize: 12, color: C.textDim, fontFamily: FONT, background: C.panel, padding: "4px 10px", borderRadius: 4 }, children: [
@@ -10783,7 +10831,7 @@ void main() {
         onPreview();
       }, children: "Packed 2D 확인" }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", disabled: exporting, onClick: onExport, children: "Packed PNG 저장" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "control-help", children: "Packed를 ZIP에 넣으려면 아래에서 체크하세요. 알파도 데이터이며 PNG의 원본 RGBA를 유지합니다. 선형 데이터로 가져오고 엔진의 채널 연결·압축 설정을 맞추세요. 프리셋 이름만으로 자동 호환을 보장하지 않습니다." })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "control-help", children: "Packed를 ZIP에 포함하려면 ‘ZIP에 넣을 맵’에서 Packed를 선택하세요. 알파도 데이터이며 PNG의 원본 RGBA를 유지합니다. 선형 데이터로 가져오고 엔진의 채널 연결·압축 설정을 맞추세요. 프리셋 이름만으로 자동 호환을 보장하지 않습니다." })
     ] });
   }
 
@@ -10893,7 +10941,7 @@ void main() {
   var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
   var LABELS = Object.fromEntries(Object.entries(MATERIAL_MAP_DETAILS).map(([key, value]) => [key, value.label]));
   var SURFACE_VALIDATORS = Object.fromEntries(Object.keys(SURFACE_DEFINITIONS).map((type) => [type, (input) => validateSurfaceProjectSettings(type, input)]));
-  function BrickWorkspace({ active = true, initialViewMode = "2d", initialMap = "baseColor", initialSection = "material", material = "brick", onMaterialChange } = {}) {
+  function BrickWorkspace({ active = true, initialViewMode = "2d", initialMap = "baseColor", initialSection = "material", material = "brick", onMaterialChange, onPaneChange } = {}) {
     const custom = material === "custom", surface = isSurfaceMaterial(material), definition = surface ? SURFACE_DEFINITIONS[material] : null;
     const title = definition?.title || (custom ? "커스텀" : "벽돌");
     const defaults = definition?.defaults || (custom ? CUSTOM_PROJECT_DEFAULTS : BRICK_PROJECT_DEFAULTS);
@@ -10925,6 +10973,7 @@ void main() {
     const saveStatus = materialSaveStatus(settings, files);
     const fileRef = (0, import_react15.useRef)(null);
     const settingsRef = (0, import_react15.useRef)(null);
+    const previewHeading = (0, import_react15.useRef)(null);
     const sectionId = (0, import_react15.useId)();
     const [section, setSection] = (0, import_react15.useState)(initialSection === "output" ? "output" : "material");
     const selectSection = (value) => {
@@ -11027,10 +11076,7 @@ void main() {
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(HistoryGesture.Provider, { value: gesture, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("main", { className: "workspace brick-workspace", children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { ref: settingsRef, className: "settings-panel brick-settings-panel", "aria-label": `${title} 재질 설정`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("header", { className: "material-brand", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h1", { children: "MATERIAL FORGE" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "workspace-role-title", children: WORKSPACE_HELP.material.name })
-          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "workspace-role-title", children: "재질 설정" }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "material-badge", children: custom ? "자유 조합" : "전용 생성기" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "project-actions", role: "group", "aria-label": `${title} 설정 이력`, children: [
@@ -11041,16 +11087,24 @@ void main() {
             if (file) files.open(file);
           } }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: files.save, children: "프로젝트 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: () => {
-            history.end();
-            history.change(defaults, true);
-          }, children: "전체 초기화" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "project-more", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: "이력·초기화" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !history.state.past.length, onClick: history.undo, children: "실행 취소 (Undo)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: !history.state.future.length, onClick: history.redo, children: "다시 실행 (Redo)" }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: () => {
+                history.end();
+                history.change(defaults, true);
+              }, children: "전체 초기화" })
+            ] })
+          ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "material-save-status", "aria-label": "프로젝트 변경 상태", "data-state": saveStatus.state, children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "status", children: saveStatus.label }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: saveStatus.detail }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: "저장 기준" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: saveStatus.detail })
+          ] }),
           display.isReference && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "material-current-target", children: "현재 B의 저장 상태 · 프로젝트 저장은 현재 B를 사용합니다." })
         ] }),
         files.notice && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "operation-status", role: "status", children: files.notice }),
@@ -11148,6 +11202,23 @@ void main() {
               options: [256, 512, 1024, 2048].map((value) => ({ value, label: `${value} × ${value}px` }))
             }
           ),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("fieldset", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("legend", { children: "ZIP에 넣을 맵" }),
+            MATERIAL_OUTPUT_MAPS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { htmlFor: `${outputId}-${key}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("input", { id: `${outputId}-${key}`, type: "checkbox", checked: settings.output.maps.includes(key), onChange: (event) => {
+                const checked = event.target.checked;
+                history.change((current) => ({ output: { ...current.output, maps: checked ? MATERIAL_OUTPUT_MAPS.filter((map2) => map2 === key || current.output.maps.includes(map2)) : current.output.maps.filter((map2) => map2 !== key) } }));
+              } }),
+              LABELS[key]
+            ] }, key))
+          ] }),
+          !settings.output.maps.length && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "ZIP에 넣을 맵을 하나 이상 선택하세요. 현재 맵 PNG는 계속 사용할 수 있습니다." }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "primary-export", disabled: files.exporting, onClick: () => files.export(pngKind, map), children: [
+            "현재 맵 PNG · ",
+            LABELS[map]
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: files.exporting || !settings.output.maps.length, onClick: () => files.export(zipKind), children: "선택 맵 ZIP 저장" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "ZIP에는 선택 PNG와 project.json·manifest.json을 포함합니다. 출력은 버튼을 누른 시점의 설정으로 다시 계산하며 2×2 보기·확대는 포함하지 않습니다." }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             MaterialPackingControls,
             {
@@ -11160,28 +11231,13 @@ void main() {
               onPreview: () => {
                 setMap("packed");
                 setViewMode("2d");
+                onPaneChange?.("preview");
+                requestAnimationFrame(() => previewHeading.current?.focus());
               },
               onExport: () => files.export(pngKind, "packed"),
               exporting: files.exporting
             }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("fieldset", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("legend", { children: "ZIP에 넣을 맵" }),
-            MATERIAL_OUTPUT_MAPS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { htmlFor: `${outputId}-${key}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("input", { id: `${outputId}-${key}`, type: "checkbox", checked: settings.output.maps.includes(key), onChange: (event) => {
-                const checked = event.target.checked;
-                history.change((current) => ({ output: { ...current.output, maps: checked ? MATERIAL_OUTPUT_MAPS.filter((map2) => map2 === key || current.output.maps.includes(map2)) : current.output.maps.filter((map2) => map2 !== key) } }));
-              } }),
-              LABELS[key]
-            ] }, key))
-          ] }),
-          !settings.output.maps.length && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "ZIP에 넣을 맵을 하나 이상 선택하세요. 현재 맵 PNG는 계속 사용할 수 있습니다." }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", disabled: files.exporting, onClick: () => files.export(pngKind, map), children: [
-            "현재 맵 PNG · ",
-            LABELS[map]
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", disabled: files.exporting || !settings.output.maps.length, onClick: () => files.export(zipKind), children: "선택 맵 ZIP 저장" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "ZIP에는 선택 PNG와 project.json·manifest.json을 포함합니다. 출력은 버튼을 누른 시점의 설정으로 다시 계산하며 2×2 보기·확대는 포함하지 않습니다." })
+          )
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("details", { className: "material-workspace-help", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("summary", { children: "작업·파일 안내" }),
@@ -11194,8 +11250,12 @@ void main() {
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "preview-panel brick-preview-panel", "aria-label": `${title} 재질 맵 미리보기`, children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("header", { className: "material-preview-header", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "material-eyebrow", children: typeLabel }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("h2", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "material-eyebrow", children: [
+              typeLabel,
+              " · Seed ",
+              display.settings.geometry.seed
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("h2", { tabIndex: -1, ref: previewHeading, children: [
               title,
               " 재질 · ",
               viewMode === "2d" ? "2D 맵" : "3D 미리보기"
@@ -11206,25 +11266,6 @@ void main() {
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", "aria-pressed": viewMode === "3d", onClick: () => setViewMode("3d"), children: "3D 재질" })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
-          MaterialComparisonControls,
-          {
-            reference,
-            isReference: display.isReference,
-            canCapture: !!canCapture,
-            onCapture: captureReference,
-            onToggle: () => {
-              history.end();
-              setReferenceKey(display.isReference ? null : stableKey(settings));
-            },
-            onClear: () => {
-              setReference(null);
-              setReferenceKey(null);
-              setComparisonError("");
-            },
-            error: comparisonError
-          }
-        ),
         viewMode === "2d" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "preview-actions material-map-toolbar", role: "group", "aria-label": "재질 맵 선택", children: [
           MATERIAL_OUTPUT_MAPS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(OutputButton, { val: key, label: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "material-map-name", children: LABELS[key] }),
@@ -11273,10 +11314,38 @@ void main() {
           files.canRetry && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: files.retry, children: "이전 출력 재시도" }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "출력 중에도 편집할 수 있습니다. 이전 출력 재시도는 이후 편집을 반영하지 않습니다." })
         ] }),
+        files.notice && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "status", className: "operation-status pane-feedback", children: files.notice }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "material-stage", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { ref: surfaceRef, className: "preview-surface brick-preview-surface", style: { width: `min(${previewSize}px, 100%)` }, children: viewMode === "2d" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("canvas", { ref: canvasRef, className: "preview-image", "aria-label": `${title} ${LABELS[map]}${display.isReference ? " 기준 A" : ""}${tiled ? " 2×2 반복" : ""}`, children: [
           title,
           " 재질 맵 미리보기"
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MaterialPreview, { result: display.result, view, active, onViewChange: setView, materialLabel: display.isReference ? `${title} 기준 A` : title }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "brick-view-actions", children: [
+          viewMode === "2d" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Toggle, { label: "2×2 반복 보기", value: tiled, onChange: setTiled }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { role: "group", "aria-label": "재질 미리보기 크기", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", title: "미리보기 축소 (-)", "aria-label": "재질 미리보기 축소", disabled: previewSize <= 200, onClick: () => setPreviewSize((size) => Math.max(200, size - 50)), children: "−" }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+              "표시 ",
+              displaySize === null ? "측정 중" : `${displaySize}px`,
+              " · 설정 ",
+              previewSize,
+              "px"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", title: "미리보기 확대 (+ / =)", "aria-label": "재질 미리보기 확대", disabled: previewSize >= 700, onClick: () => setPreviewSize((size) => Math.min(700, size + 50)), children: "+" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "material-export-link", onClick: () => {
+            selectSection("output");
+            onPaneChange?.("settings");
+            requestAnimationFrame(() => document.getElementById(`${outputId}-name`)?.focus());
+          }, children: "출력·패킹 설정" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "primary-export", disabled: files.exporting, onClick: () => files.export(pngKind, map), children: [
+            "현재 맵 PNG · ",
+            LABELS[map],
+            " (",
+            reference ? "현재 B · " : "",
+            settings.output.resolution,
+            "px)"
+          ] })
+        ] }),
         viewMode === "3d" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MaterialMapControls, { maps, defaults: workspaceDefaults.mapSettings, mapField, referenceVisible: display.isReference }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("dl", { className: "material-dimensions", "aria-label": "미리보기와 출력 크기", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
@@ -11312,33 +11381,29 @@ void main() {
           ] })
         ] }),
         viewMode === "2d" && (map === "normal" || map === "ao") && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MaterialMapControls, { maps, defaults: workspaceDefaults.mapSettings, mapField, kind: map, referenceVisible: display.isReference }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "brick-view-actions", children: [
-          viewMode === "2d" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Toggle, { label: "2×2 반복 보기", value: tiled, onChange: setTiled }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { role: "group", "aria-label": "재질 미리보기 크기", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", title: "미리보기 축소 (-)", "aria-label": "재질 미리보기 축소", disabled: previewSize <= 200, onClick: () => setPreviewSize((size) => Math.max(200, size - 50)), children: "−" }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
-              "표시 ",
-              displaySize === null ? "측정 중" : `${displaySize}px`,
-              " · 설정 ",
-              previewSize,
-              "px"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", title: "미리보기 확대 (+ / =)", "aria-label": "재질 미리보기 확대", disabled: previewSize >= 700, onClick: () => setPreviewSize((size) => Math.min(700, size + 50)), children: "+" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "material-export-link", onClick: () => selectSection("output"), children: "출력·패킹 설정" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "material-quick-export", disabled: files.exporting, onClick: () => files.export(pngKind, map), children: [
-            "현재 맵 PNG · ",
-            LABELS[map],
-            " (",
-            reference ? "현재 B · " : "",
-            settings.output.resolution,
-            "px)"
-          ] })
-        ] }),
         viewMode === "3d" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MaterialViewControls, { view, onChange: setView }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "보기·조명·반복은 PNG·ZIP에 포함하지 않습니다. 3D에서 현재 맵 PNG는 마지막으로 선택한 2D 맵을 저장합니다." })
         ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          MaterialComparisonControls,
+          {
+            reference,
+            isReference: display.isReference,
+            canCapture: !!canCapture,
+            onCapture: captureReference,
+            onToggle: () => {
+              history.end();
+              setReferenceKey(display.isReference ? null : stableKey(settings));
+            },
+            onClear: () => {
+              setReference(null);
+              setReferenceKey(null);
+              setComparisonError("");
+            },
+            error: comparisonError
+          }
+        ),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "표시 크기와 계산 해상도는 다릅니다. 조작 중 96px 초안의 Normal·AO는 최종 256px와 차이가 날 수 있습니다." })
       ] })
     ] }) });
@@ -11346,31 +11411,53 @@ void main() {
 
   // src/ui/custom-material-workspace.jsx
   var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
-  function CustomMaterialWorkspace({ active = true, initialMaterial = "brick" } = {}) {
+  function CustomMaterialWorkspace({ active = true, initialMaterial = "brick", onPaneChange } = {}) {
     const [material, setMaterial] = (0, import_react16.useState)(MATERIAL_TYPES.includes(initialMaterial) ? initialMaterial : "brick");
+    const host = (0, import_react16.useRef)(null);
+    const restoreGeneratorFocus = (0, import_react16.useRef)(false);
     const select = (value) => {
-      if (MATERIAL_TYPES.includes(value)) setMaterial(value);
+      if (MATERIAL_TYPES.includes(value) && value !== material) {
+        restoreGeneratorFocus.current = true;
+        setMaterial(value);
+      }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "material-workspace", children: MATERIAL_TYPES.map((type) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { className: "material-generator-host", "aria-label": type === "custom" ? "Custom 자유 조합 작업" : `${type[0].toUpperCase() + type.slice(1)} 전용 재질 작업`, hidden: material !== type, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BrickWorkspace, { material: type, active: active && material === type, onMaterialChange: select }) }, type)) });
+    (0, import_react16.useEffect)(() => {
+      if (restoreGeneratorFocus.current) {
+        host.current?.querySelector(".material-generator-host:not([hidden]) .material-generator-choice select")?.focus();
+        restoreGeneratorFocus.current = false;
+      }
+    }, [material]);
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "material-workspace", ref: host, children: MATERIAL_TYPES.map((type) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { className: "material-generator-host", "aria-label": type === "custom" ? "Custom 자유 조합 작업" : `${type[0].toUpperCase() + type.slice(1)} 전용 재질 작업`, hidden: material !== type, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(BrickWorkspace, { material: type, active: active && material === type, onMaterialChange: select, onPaneChange }) }, type)) });
   }
 
   // src/ui/forge-workspace.jsx
   var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
   function ForgeWorkspace({ initialMode = "custom", initialMaterial = "brick" } = {}) {
     const [mode, setMode] = (0, import_react17.useState)(initialMode === "texture" ? "texture" : "custom");
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "app-shell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("nav", { className: "mode-switch", "aria-label": "작업 모드", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", "aria-pressed": mode === "custom", onClick: () => setMode("custom"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: WORKSPACE_HELP.material.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: WORKSPACE_HELP.material.purpose })
+    const [pane, setPane] = (0, import_react17.useState)("preview");
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "app-shell", "data-pane": pane, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("header", { className: "app-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("h1", { className: "wordmark", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("i", { "aria-hidden": "true" }),
+          "Material Forge"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", "aria-pressed": mode === "texture", onClick: () => setMode("texture"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: WORKSPACE_HELP.texture.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: WORKSPACE_HELP.texture.purpose })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("nav", { className: "mode-switch", "aria-label": "작업 모드", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", "aria-pressed": mode === "custom", onClick: () => setMode("custom"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: WORKSPACE_HELP.material.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: WORKSPACE_HELP.material.purpose })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", "aria-pressed": mode === "texture", onClick: () => setMode("texture"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: WORKSPACE_HELP.texture.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { children: WORKSPACE_HELP.texture.purpose })
+          ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "mode-host", hidden: mode !== "custom", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CustomMaterialWorkspace, { active: mode === "custom", initialMaterial: initialMode === "brick" ? "brick" : initialMaterial }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "mode-host", hidden: mode !== "texture", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(NoiseForgeFinal, { active: mode === "texture" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "pane-switch", role: "group", "aria-label": "작은 화면 작업 영역", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", "aria-pressed": pane === "preview", onClick: () => setPane("preview"), children: "미리보기" }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", "aria-pressed": pane === "settings", onClick: () => setPane("settings"), children: "설정" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "mode-host", hidden: mode !== "custom", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CustomMaterialWorkspace, { active: mode === "custom", initialMaterial: initialMode === "brick" ? "brick" : initialMaterial, onPaneChange: setPane }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "mode-host", hidden: mode !== "texture", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(NoiseForgeFinal, { active: mode === "texture", onPaneChange: setPane }) })
     ] });
   }
 

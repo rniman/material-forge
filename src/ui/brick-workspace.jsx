@@ -29,7 +29,7 @@ import { stableKey } from '../core/cache.js';
 const LABELS = Object.fromEntries(Object.entries(MATERIAL_MAP_DETAILS).map(([key, value]) => [key, value.label]));
 const SURFACE_VALIDATORS = Object.fromEntries(Object.keys(SURFACE_DEFINITIONS).map(type => [type, input => validateSurfaceProjectSettings(type, input)]));
 
-export function BrickWorkspace({ active = true, initialViewMode = '2d', initialMap = 'baseColor', initialSection = 'material', material = 'brick', onMaterialChange } = {}) {
+export function BrickWorkspace({ active = true, initialViewMode = '2d', initialMap = 'baseColor', initialSection = 'material', material = 'brick', onMaterialChange, onPaneChange } = {}) {
   const custom = material === 'custom', surface = isSurfaceMaterial(material), definition = surface ? SURFACE_DEFINITIONS[material] : null;
   const title = definition?.title || (custom ? '커스텀' : '벽돌');
   const defaults = definition?.defaults || (custom ? CUSTOM_PROJECT_DEFAULTS : BRICK_PROJECT_DEFAULTS);
@@ -56,6 +56,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
   const saveStatus = materialSaveStatus(settings, files);
   const fileRef = useRef(null);
   const settingsRef = useRef(null);
+  const previewHeading = useRef(null);
   const sectionId = useId();
   const [section, setSection] = useState(initialSection === 'output' ? 'output' : 'material');
   const selectSection = value => { history.end(); setSection(value); if (settingsRef.current) settingsRef.current.scrollTop = 0; };
@@ -139,19 +140,21 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
     <main className="workspace brick-workspace">
       <section ref={settingsRef} className="settings-panel brick-settings-panel" aria-label={`${title} 재질 설정`}>
         <header className="material-brand">
-          <div><h1>MATERIAL FORGE</h1><h2 className="workspace-role-title">{WORKSPACE_HELP.material.name}</h2></div>
+          <h2 className="workspace-role-title">재질 설정</h2>
           <span className="material-badge">{custom ? '자유 조합' : '전용 생성기'}</span>
         </header>
         <div className="project-actions" role="group" aria-label={`${title} 설정 이력`}>
           <button type="button" disabled={files.reading} onClick={() => fileRef.current.click()}>열기 (JSON)</button>
           <input ref={fileRef} type="file" accept="application/json,.json" aria-label={`${title} 프로젝트 JSON 파일`} hidden onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) files.open(file); }} />
           <button type="button" onClick={files.save}>프로젝트 저장</button>
+          <details className="project-more"><summary>이력·초기화</summary><div>
           <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
           <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
           <button type="button" onClick={() => { history.end(); history.change(defaults, true); }}>전체 초기화</button>
+          </div></details>
         </div>
         <section className="material-save-status" aria-label="프로젝트 변경 상태" data-state={saveStatus.state}>
-          <p role="status">{saveStatus.label}</p><p className="control-help">{saveStatus.detail}</p>
+          <p role="status">{saveStatus.label}</p><details><summary>저장 기준</summary><p className="control-help">{saveStatus.detail}</p></details>
           {display.isReference && <p className="material-current-target">현재 B의 저장 상태 · 프로젝트 저장은 현재 B를 사용합니다.</p>}
         </section>
         {files.notice && <p className="operation-status" role="status">{files.notice}</p>}
@@ -215,18 +218,18 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           <input id={`${outputId}-name`} type="text" maxLength={256} value={settings.output.name} onChange={event => outputField('name')(event.target.value)} placeholder={`material-forge-${material}`} />
           <Select label="재질 출력 해상도" value={settings.output.resolution} onChange={value => outputField('resolution')(Number(value))}
             options={[256, 512, 1024, 2048].map(value => ({ value, label: `${value} × ${value}px` }))} />
-          <MaterialPackingControls settings={settings.output.packing} onChange={outputField('packing')}
-            onShowCurrent={() => { history.end(); setReferenceKey(null); }}
-            onPreview={() => { setMap('packed'); setViewMode('2d'); }} onExport={() => files.export(pngKind, 'packed')} exporting={files.exporting} />
           <fieldset><legend>ZIP에 넣을 맵</legend>
             {MATERIAL_OUTPUT_MAPS.map(key => <label key={key} htmlFor={`${outputId}-${key}`}>
               <input id={`${outputId}-${key}`} type="checkbox" checked={settings.output.maps.includes(key)} onChange={event => { const checked = event.target.checked; history.change(current => ({ output: { ...current.output, maps: checked ? MATERIAL_OUTPUT_MAPS.filter(map => map === key || current.output.maps.includes(map)) : current.output.maps.filter(map => map !== key) } })); }} />{LABELS[key]}
             </label>)}
           </fieldset>
           {!settings.output.maps.length && <p className="control-help">ZIP에 넣을 맵을 하나 이상 선택하세요. 현재 맵 PNG는 계속 사용할 수 있습니다.</p>}
-          <button type="button" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]}</button>
+          <button type="button" className="primary-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]}</button>
           <button type="button" disabled={files.exporting || !settings.output.maps.length} onClick={() => files.export(zipKind)}>선택 맵 ZIP 저장</button>
           <p className="control-help">ZIP에는 선택 PNG와 project.json·manifest.json을 포함합니다. 출력은 버튼을 누른 시점의 설정으로 다시 계산하며 2×2 보기·확대는 포함하지 않습니다.</p>
+          <MaterialPackingControls settings={settings.output.packing} onChange={outputField('packing')}
+            onShowCurrent={() => { history.end(); setReferenceKey(null); }}
+            onPreview={() => { setMap('packed'); setViewMode('2d'); onPaneChange?.('preview'); requestAnimationFrame(() => previewHeading.current?.focus()); }} onExport={() => files.export(pngKind, 'packed')} exporting={files.exporting} />
         </section>
         <details className="material-workspace-help"><summary>작업·파일 안내</summary>
         <p className="control-help">{WORKSPACE_HELP.material.description}</p>
@@ -237,15 +240,12 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
       </section>
       <section className="preview-panel brick-preview-panel" aria-label={`${title} 재질 맵 미리보기`}>
         <header className="material-preview-header">
-        <div><p className="material-eyebrow">{typeLabel}</p><h2>{title} 재질 · {viewMode === '2d' ? '2D 맵' : '3D 미리보기'}</h2></div>
+        <div><p className="material-eyebrow">{typeLabel} · Seed {display.settings.geometry.seed}</p><h2 tabIndex={-1} ref={previewHeading}>{title} 재질 · {viewMode === '2d' ? '2D 맵' : '3D 미리보기'}</h2></div>
         <div className="material-view-switch" role="group" aria-label="재질 미리보기 방식">
           <button type="button" aria-pressed={viewMode === '2d'} onClick={() => setViewMode('2d')}>2D 맵</button>
           <button type="button" aria-pressed={viewMode === '3d'} onClick={() => setViewMode('3d')}>3D 재질</button>
         </div>
         </header>
-        <MaterialComparisonControls reference={reference} isReference={display.isReference} canCapture={!!canCapture} onCapture={captureReference}
-          onToggle={() => { history.end(); setReferenceKey(display.isReference ? null : stableKey(settings)); }}
-          onClear={() => { setReference(null); setReferenceKey(null); setComparisonError(''); }} error={comparisonError} />
         {viewMode === '2d' && <div className="preview-actions material-map-toolbar" role="group" aria-label="재질 맵 선택">
           {MATERIAL_OUTPUT_MAPS.map(key => <OutputButton key={key} val={key} label={<><span className="material-map-name">{LABELS[key]}</span>{' '}<small className="material-map-meaning">{MATERIAL_MAP_DETAILS[key].title}</small></>} active={map === key} onClick={() => setMap(key)} />)}
           {map === 'packed' && <Select label="Packed 채널 보기" value={packedChannel} onChange={setPackedChannel}
@@ -266,11 +266,22 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           {files.canRetry && <button type="button" onClick={files.retry}>이전 출력 재시도</button>}
           <p className="control-help">출력 중에도 편집할 수 있습니다. 이전 출력 재시도는 이후 편집을 반영하지 않습니다.</p>
         </section>}
+        {files.notice && <p role="status" className="operation-status pane-feedback">{files.notice}</p>}
         <div className="material-stage">
         <div ref={surfaceRef} className="preview-surface brick-preview-surface" style={{ width: `min(${previewSize}px, 100%)` }}>
           {viewMode === '2d' ? <canvas ref={canvasRef} className="preview-image" aria-label={`${title} ${LABELS[map]}${display.isReference ? ' 기준 A' : ''}${tiled ? ' 2×2 반복' : ''}`}>{title} 재질 맵 미리보기</canvas>
             : <MaterialPreview result={display.result} view={view} active={active} onViewChange={setView} materialLabel={display.isReference ? `${title} 기준 A` : title} />}
         </div>
+        </div>
+        <div className="brick-view-actions">
+          {viewMode === '2d' && <Toggle label="2×2 반복 보기" value={tiled} onChange={setTiled} />}
+          <div role="group" aria-label="재질 미리보기 크기">
+            <button type="button" title="미리보기 축소 (-)" aria-label="재질 미리보기 축소" disabled={previewSize <= 200} onClick={() => setPreviewSize(size => Math.max(200, size - 50))}>−</button>
+            <span>표시 {displaySize === null ? '측정 중' : `${displaySize}px`} · 설정 {previewSize}px</span>
+            <button type="button" title="미리보기 확대 (+ / =)" aria-label="재질 미리보기 확대" disabled={previewSize >= 700} onClick={() => setPreviewSize(size => Math.min(700, size + 50))}>+</button>
+          </div>
+          <button type="button" className="material-export-link" onClick={() => { selectSection('output'); onPaneChange?.('settings'); requestAnimationFrame(() => document.getElementById(`${outputId}-name`)?.focus()); }}>출력·패킹 설정</button>
+          <button type="button" className="primary-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]} ({reference ? '현재 B · ' : ''}{settings.output.resolution}px)</button>
         </div>
         {viewMode === '3d' && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} referenceVisible={display.isReference} />}
         <dl className="material-dimensions" aria-label="미리보기와 출력 크기">
@@ -284,20 +295,13 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           <details><summary>맵 해석·한계</summary><p className="control-help">{viewMode === '2d' ? help[map] : 'Base Color·Normal·Roughness·AO를 함께 표시합니다. 요철은 Normal로 표현하며 Height로 형상을 변형하지 않습니다. Normal·AO 강도는 위의 재질 요철·차폐에서 조절하고 방향·반경은 2D의 해당 맵에서 조절하세요.'}</p></details>
         </section>
         {viewMode === '2d' && (map === 'normal' || map === 'ao') && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} kind={map} referenceVisible={display.isReference} />}
-        <div className="brick-view-actions">
-          {viewMode === '2d' && <Toggle label="2×2 반복 보기" value={tiled} onChange={setTiled} />}
-          <div role="group" aria-label="재질 미리보기 크기">
-            <button type="button" title="미리보기 축소 (-)" aria-label="재질 미리보기 축소" disabled={previewSize <= 200} onClick={() => setPreviewSize(size => Math.max(200, size - 50))}>−</button>
-            <span>표시 {displaySize === null ? '측정 중' : `${displaySize}px`} · 설정 {previewSize}px</span>
-            <button type="button" title="미리보기 확대 (+ / =)" aria-label="재질 미리보기 확대" disabled={previewSize >= 700} onClick={() => setPreviewSize(size => Math.min(700, size + 50))}>+</button>
-          </div>
-          <button type="button" className="material-export-link" onClick={() => selectSection('output')}>출력·패킹 설정</button>
-          <button type="button" className="material-quick-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]} ({reference ? '현재 B · ' : ''}{settings.output.resolution}px)</button>
-        </div>
         {viewMode === '3d' && <>
           <MaterialViewControls view={view} onChange={setView} />
           <p className="control-help">보기·조명·반복은 PNG·ZIP에 포함하지 않습니다. 3D에서 현재 맵 PNG는 마지막으로 선택한 2D 맵을 저장합니다.</p>
         </>}
+        <MaterialComparisonControls reference={reference} isReference={display.isReference} canCapture={!!canCapture} onCapture={captureReference}
+          onToggle={() => { history.end(); setReferenceKey(display.isReference ? null : stableKey(settings)); }}
+          onClear={() => { setReference(null); setReferenceKey(null); setComparisonError(''); }} error={comparisonError} />
         <p className="control-help">표시 크기와 계산 해상도는 다릅니다. 조작 중 96px 초안의 Normal·AO는 최종 256px와 차이가 날 수 있습니다.</p>
       </section>
     </main>
