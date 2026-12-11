@@ -47,6 +47,10 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .source-octaves:disabled { opacity: 0.6; }
 .map-adjustments { width: 100%; max-width: 420px; }
 .map-adjustments:empty { display: none; }
+.preset-group { min-width: 0; margin: 8px 0; padding: 6px 8px 8px; border: 1px solid #465267; border-radius: 6px; }
+.preset-group legend { padding: 0 4px; color: #ced9e4; font-size: 13px; }
+.preset-group > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.preset-group button { padding: 4px 8px; color: #edf2f7; background: #202b36; border: 1px solid #627189; border-radius: 4px; }
 .map-adjustments:not(:empty) { padding: 12px; background: #242b36; border: 1px solid #465267; border-radius: 8px; }
 
 .job-status { width: 100%; margin: 0; padding: 6px 10px; }

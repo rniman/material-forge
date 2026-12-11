@@ -53,6 +53,10 @@ button:not(:disabled):hover, summary:hover { filter: brightness(1.15); }
 .source-octaves:disabled { opacity: 0.6; }
 .map-adjustments { width: 100%; max-width: 420px; }
 .map-adjustments:empty { display: none; }
+.preset-group { min-width: 0; margin: 8px 0; padding: 6px 8px 8px; border: 1px solid #465267; border-radius: 6px; }
+.preset-group legend { padding: 0 4px; color: #ced9e4; font-size: 13px; }
+.preset-group > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.preset-group button { padding: 4px 8px; color: #edf2f7; background: #202b36; border: 1px solid #627189; border-radius: 4px; }
 .map-adjustments:not(:empty) { padding: 12px; background: #242b36; border: 1px solid #465267; border-radius: 8px; }
 
 .job-status { width: 100%; margin: 0; padding: 6px 10px; }
@@ -7799,20 +7803,34 @@ SOFTWARE.
   };
 
   // src/data/presets.js
-  var BUILTIN_PRESETS = {
-    "Rock": { noiseType: "perlin", scale: 8, octaves: 5, persistence: 0.45, useFbm: true, useBlend: true, blend2Type: "worley", blendMode: "multiply", blendOpacity: 0.6, blend2Scale: 10, contrast: 1.3 },
-    "Clouds": { noiseType: "domainWarp", scale: 4, warpStrength: 3, warpIterations: 2, octaves: 4, useFbm: true, gamma: 1.5, contrast: 0.8 },
-    "Cells": { noiseType: "worley", scale: 12, worleyOutput: "f1", useFbm: false, invert: true },
-    "Cracks": { noiseType: "worley", scale: 10, worleyOutput: "f2-f1", useFbm: true, octaves: 2, contrast: 1.8 },
-    "Marble": { noiseType: "domainWarp", scale: 6, warpStrength: 5, warpIterations: 3, octaves: 5, useFbm: true, persistence: 0.4 },
-    "Brick Wall": { noiseType: "brick", scale: 6, patternMortar: 0.06, patternRowOffset: 0.5, useBlend: true, blend2Type: "perlin", blendMode: "overlay", blendOpacity: 0.3, blend2Scale: 12 },
-    "Tile Floor": { noiseType: "checker", scale: 4, patternSoftness: 0, useBlend: true, blend2Type: "perlin", blendMode: "overlay", blendOpacity: 0.2, blend2Scale: 20 },
-    "Fabric": { noiseType: "weave", scale: 10, patternLineWidth: 0.35, useBlend: true, blend2Type: "perlin", blendMode: "softLight", blendOpacity: 0.4, blend2Scale: 30 },
-    "Caustics": { noiseType: "worley", scale: 8, worleyOutput: "f1", useFbm: true, octaves: 3, persistence: 0.4, invert: true, seamless: true, useBlend: true, blend2Type: "domainWarp", blendMode: "screen", blendOpacity: 0.35, blend2Scale: 6, contrast: 1.4, gamma: 1.3 },
-    "Wave": { noiseType: "perlin", scale: 5, useFbm: true, octaves: 4, persistence: 0.4, lacunarity: 2.2, seamless: true, outputType: "normal", normalStrength: 3, contrast: 0.9 },
-    "Foam": { noiseType: "worley", scale: 14, worleyOutput: "f2-f1", useFbm: true, octaves: 2, persistence: 0.5, seamless: true, useBlend: true, blend2Type: "perlin", blendMode: "multiply", blendOpacity: 0.4, blend2Scale: 8, contrast: 2, brightness: 0.15, gamma: 0.7 },
-    "Ripple": { noiseType: "concentric", scale: 8, useBlend: true, blend2Type: "domainWarp", blendMode: "overlay", blendOpacity: 0.5, blend2Scale: 4, contrast: 1.2 }
-  };
+  var { seed, blend2Seed, generatorMode, resolution, textureName, ...recipeDefaults } = DEFAULTS;
+  var recipe = (name, settings) => ({ name, settings: { ...recipeDefaults, ...settings } });
+  var BUILTIN_PRESETS = [
+    {
+      group: "영역·효과 마스크",
+      recipes: [
+        recipe("구름 농도", { noiseType: "domainWarp", scale: 4, warpStrength: 3, gamma: 1.1, contrast: 1.8 }),
+        recipe("중심 감쇠", { noiseType: "gradientRadial", useFbm: false }),
+        recipe("동심원 파동", { noiseType: "concentric", scale: 8, useBlend: true, blend2Type: "domainWarp", blend2Scale: 4, blendMode: "overlay", contrast: 1.2 }),
+        recipe("도트 스텐실", { noiseType: "dots", scale: 8, patternDotSize: 0.32, useFbm: false })
+      ]
+    },
+    {
+      group: "표면 디테일 마스크",
+      recipes: [
+        recipe("가는 균열", { noiseType: "worley", scale: 14, worleyOutput: "f2-f1", useFbm: false, seamless: true, gamma: 3, contrast: 2, brightness: 0.5, invert: true }),
+        recipe("방향성 긁힘", { noiseType: "scratches", scale: 5, patternAngle: 16, useFbm: false, gamma: 0.6, invert: true }),
+        recipe("직물 짜임", { noiseType: "weave", scale: 10, patternLineWidth: 0.35, useBlend: true, blend2Type: "perlin", blend2Scale: 30, blendMode: "softLight", blendOpacity: 0.4 })
+      ]
+    },
+    {
+      group: "셰이더 입력",
+      recipes: [
+        recipe("물결 Normal", { noiseType: "perlin", scale: 5, persistence: 0.4, lacunarity: 2.2, seamless: true, outputType: "normal", normalStrength: 3, contrast: 0.9 }),
+        recipe("디졸브 노이즈 4채널", { noiseType: "perlin", scale: 5, octaves: 3, seamless: true, contrast: 1.8, channelMode: "rgba" })
+      ]
+    }
+  ];
 
   // src/data/options.js
   var NOISE_GROUPS = [
@@ -7976,7 +7994,7 @@ SOFTWARE.
     const [result, setResult] = (0, import_react.useState)(null);
     const [state, setState] = (0, import_react.useState)({ busy: true, error: "", label: "미리보기 준비" });
     const [retry, setRetry] = (0, import_react.useState)(0);
-    const { textureName, resolution, ...renderSettings } = settings;
+    const { textureName: textureName2, resolution: resolution2, ...renderSettings } = settings;
     const key = JSON.stringify(renderSettings);
     (0, import_react.useEffect)(() => {
       if (!enabled) {
@@ -8156,11 +8174,11 @@ SOFTWARE.
     if (document2.format !== DOCUMENT_FORMAT) throw new SettingsError("Material Forge 설정 파일이 아닙니다.");
     if (document2.formatVersion !== FORMAT_VERSION) throw new SettingsError("지원하지 않는 포맷 버전입니다.");
     if (![GENERATOR_VERSION, LEGACY_GENERATOR_VERSION].includes(document2.generatorVersion)) throw new SettingsError("지원하지 않는 생성기 버전입니다.");
-    const generatorMode = document2.generatorVersion === LEGACY_GENERATOR_VERSION ? "legacy" : "stable";
+    const generatorMode2 = document2.generatorVersion === LEGACY_GENERATOR_VERSION ? "legacy" : "stable";
     requireObject(document2.settings, "settings");
-    if (document2.settings.generatorMode !== void 0 && document2.settings.generatorMode !== generatorMode) throw new SettingsError("생성기 버전과 모드가 일치하지 않습니다.");
+    if (document2.settings.generatorMode !== void 0 && document2.settings.generatorMode !== generatorMode2) throw new SettingsError("생성기 버전과 모드가 일치하지 않습니다.");
     if (!["project", "preset"].includes(document2.kind)) throw new SettingsError("문서 종류가 없거나 지원하지 않습니다.");
-    return createDocument({ ...document2.settings, generatorMode }, document2.kind);
+    return createDocument({ ...document2.settings, generatorMode: generatorMode2 }, document2.kind);
   }
   function applyDocument(current, document2) {
     const validated = parseDocument(JSON.stringify(document2));
@@ -8454,7 +8472,7 @@ SOFTWARE.
       ["scale", "patternMortar", "patternRowOffset", "blendOpacity"],
       "Mortar Width를 높이면 줄눈이 넓어집니다. Multiply 합성이 밝은 벽돌에 표면 변화를 더합니다.",
       ["2×2 타일 보기로 줄눈 연결을 확인합니다.", "Height·Normal·AO를 차례로 비교합니다.", "같은 설정의 맵을 ZIP으로 저장합니다."],
-      "기존 Brick Wall 프리셋과 달리 Multiply를 사용합니다. 완성 재질이 아니며 Seamless 경계 혼합으로 홀수 Scale·Row Offset에 따라 겹친 줄이 나타날 수 있습니다."
+      "벽돌 높이 예제입니다. Seamless 경계 혼합으로 홀수 Scale·Row Offset에 따라 겹친 줄이 나타날 수 있습니다."
     ),
     example(
       "stone",
@@ -8657,8 +8675,8 @@ SOFTWARE.
   }
   function presetSettings(settings) {
     const clean = validateSettings(settings, { partial: true });
-    const { textureName, resolution, ...recipe } = clean;
-    return recipe;
+    const { textureName: textureName2, resolution: resolution2, ...recipe3 } = clean;
+    return recipe3;
   }
 
   // src/output/settings-file.js
@@ -8713,10 +8731,10 @@ SOFTWARE.
     const packInvG = settings.packInvG, setPackInvG = field("packInvG");
     const packInvB = settings.packInvB, setPackInvB = field("packInvB");
     const packInvA = settings.packInvA, setPackInvA = field("packInvA");
-    const resolution = settings.resolution, setResolution = field("resolution");
+    const resolution2 = settings.resolution, setResolution = field("resolution");
     const channelMode = settings.channelMode, setChannelMode = field("channelMode");
     const invert = settings.invert, setInvert = field("invert");
-    const textureName = settings.textureName, setTextureName = field("textureName");
+    const textureName2 = settings.textureName, setTextureName = field("textureName");
     const [exporting, setExporting] = (0, import_react6.useState)(false);
     const preview = useWorkerPreview(settings, history.interacting, active);
     (0, import_react6.useEffect)(() => {
@@ -8847,9 +8865,15 @@ SOFTWARE.
     const handleExport = () => runExport("png", [displayedMap]);
     const handleBatchExport = () => runExport("zip", selectedMaps);
     const handlePackExport = () => runExport("png", ["packed"]);
-    const applyPreset = (p, legacy = false) => {
+    const applyBuiltinPreset = (recipe3) => {
+      history.end();
+      history.change(recipe3.settings);
+      setViewChannel("rgba");
+      setNotice(`${recipe3.name} 적용. Undo로 이전 설정을 복원할 수 있습니다.`);
+    };
+    const applySavedPreset = (p) => {
       try {
-        history.change(legacy ? convertLegacyPreset(p).settings : validateSettings(p, { partial: true }));
+        history.change(convertLegacyPreset(p).settings);
         setNotice("프리셋 적용: 포함된 설정만 변경했습니다.");
       } catch (error) {
         setNotice(`프리셋 적용 실패: ${error.message} 기존 작업을 유지합니다.`);
@@ -8951,17 +8975,11 @@ SOFTWARE.
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(SectionHeader, { collapsed: collapsed.presets, onToggle: () => tog("presets"), children: "프리셋 (Presets)" }),
         !collapsed.presets && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 6 }, children: "내장 프리셋" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", gap: 4, marginBottom: 8, flexWrap: "wrap" }, children: Object.keys(BUILTIN_PRESETS).map((name) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => applyPreset(BUILTIN_PRESETS[name]),
-              style: { padding: "4px 8px", border: `1px solid ${C.inputBorder}`, borderRadius: 3, background: "transparent", color: C.text, fontSize: 12, fontFamily: FONT, cursor: "pointer" },
-              children: name
-            },
-            name
-          )) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "control-help", children: "내장 프리셋은 소스부터 출력 맵까지 함께 적용합니다. Seed·생성기 모드·파일 이름·해상도는 유지합니다." }),
+          BUILTIN_PRESETS.map(({ group: group2, recipes }) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: "preset-group", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("legend", { children: group2 }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: recipes.map((recipe3) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", onClick: () => applyBuiltinPreset(recipe3), children: recipe3.name }, recipe3.name)) })
+          ] }, group2)),
           Object.keys(presets).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginBottom: 6 }, children: "저장한 프리셋" }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Object.keys(presets).map((name) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", gap: 4, alignItems: "center" }, children: [
@@ -8969,7 +8987,7 @@ SOFTWARE.
                 "button",
                 {
                   type: "button",
-                  onClick: () => applyPreset(presets[name], true),
+                  onClick: () => applySavedPreset(presets[name]),
                   style: { flex: 1, padding: "4px 8px", border: `1px solid ${C.accent}40`, borderRadius: 3, background: C.accent + "10", color: C.accent, fontSize: 12, fontFamily: FONT, cursor: "pointer", textAlign: "left" },
                   children: name
                 }
@@ -9095,15 +9113,15 @@ SOFTWARE.
                 id: "texture-name",
                 type: "text",
                 maxLength: 256,
-                value: textureName,
+                value: textureName2,
                 onChange: (e) => setTextureName(e.target.value),
                 placeholder: "파일 이름 접두사 (선택)",
                 style: { ...inputStyle, fontSize: 12 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginTop: 3 }, children: buildFilename(displayedMap, parseInt(resolution)) })
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { fontSize: 12, color: C.textDim, marginTop: 3 }, children: buildFilename(displayedMap, parseInt(resolution2)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "출력 해상도", value: resolution, onChange: setResolution, options: [{ value: "256", label: "256" }, { value: "512", label: "512" }, { value: "1024", label: "1024" }, { value: "2048", label: "2048" }] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "출력 해상도", value: resolution2, onChange: setResolution, options: [{ value: "256", label: "256" }, { value: "512", label: "512" }, { value: "1024", label: "1024" }, { value: "2048", label: "2048" }] }),
           displayedMap === "height" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Select, { label: "채널 구성", value: channelMode, onChange: setChannelMode, options: [{ value: "grayscale", label: "Grayscale" }, { value: "rgba", label: "RGBA (4ch)" }] }),
           !useChannelPack && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Toggle, { label: "반전", value: invert, onChange: setInvert }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "출력 설정 초기화", onClick: () => {
@@ -9121,7 +9139,7 @@ SOFTWARE.
               onMouseEnter: () => setExportHover(true),
               onMouseLeave: () => setExportHover(false),
               style: { width: "100%", padding: "11px 0", marginTop: 6, background: exporting ? C.accentDim : exportHover ? C.exportHover : C.export, border: "none", borderRadius: 6, color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: FONT, cursor: exporting ? "wait" : "pointer", letterSpacing: "0.04em", transition: "background 0.2s" },
-              children: exporting ? "생성 중…" : `현재 맵 PNG · ${displayedMap} (${resolution}×${resolution})`
+              children: exporting ? "생성 중…" : `현재 맵 PNG · ${displayedMap} (${resolution2}×${resolution2})`
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("fieldset", { className: "zip-options", children: [
@@ -9249,7 +9267,7 @@ SOFTWARE.
                 onClick: handlePackExport,
                 disabled: exporting,
                 style: { width: "100%", padding: "9px 0", marginTop: 2, background: exporting ? C.accentDim : "#7c4dbd", border: "none", borderRadius: 6, color: "#fff", fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: exporting ? "wait" : "pointer", letterSpacing: "0.04em", transition: "background 0.2s" },
-                children: exporting ? "생성 중…" : `Packed PNG 저장 (${resolution}x${resolution})`
+                children: exporting ? "생성 중…" : `Packed PNG 저장 (${resolution2}x${resolution2})`
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ResetBtn, { label: "패킹 초기화", onClick: () => {
@@ -9272,7 +9290,7 @@ SOFTWARE.
           " | ",
           genTime.toFixed(0),
           "ms",
-          parseInt(resolution) >= 2048 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "#d29922" }, children: " | 고해상도 출력은 시간이 걸릴 수 있습니다" })
+          parseInt(resolution2) >= 2048 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { style: { color: "#d29922" }, children: " | 고해상도 출력은 시간이 걸릴 수 있습니다" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Guide, { onApply: (values) => {
           history.end();
@@ -9375,7 +9393,7 @@ SOFTWARE.
             "현재 맵 PNG · ",
             displayedMap,
             " (",
-            resolution,
+            resolution2,
             "px)"
           ] })
         ] }),
@@ -9385,9 +9403,9 @@ SOFTWARE.
           "×",
           preview.result?.size || PREVIEW,
           " · 출력 ",
-          resolution,
+          resolution2,
           "×",
-          resolution,
+          resolution2,
           " · ",
           useChannelPack ? "Packed 출력" : "일반 맵 출력"
         ] }),
@@ -10736,6 +10754,65 @@ void main() {
     zipKind: `${material}-material-zip`
   })])));
 
+  // src/data/material-presets.js
+  var recipe2 = (name, geometry, mapSettings) => ({ name, geometry, mapSettings });
+  var MATERIAL_PRESETS = {
+    brick: [
+      recipe2(
+        "낡은 적벽돌",
+        { columns: 4, rows: 10, mortarWidth: 0.12, mortarDepth: 0.8, damage: 0.75, surfaceRelief: 0.62 },
+        { brickColor: "#a34e36", mortarColor: "#b5a48e", damageColor: "#d38a60", roughness: 0.88, colorVariation: 0.3 }
+      ),
+      recipe2(
+        "긴 회색 벽돌",
+        { columns: 3, rows: 14, mortarWidth: 0.045, mortarDepth: 0.32, damage: 0.04, surfaceRelief: 0.14 },
+        { brickColor: "#858886", mortarColor: "#555956", damageColor: "#a7a8a0", roughness: 0.55, colorVariation: 0.07 }
+      )
+    ],
+    stone: [
+      recipe2(
+        "거친 현무암",
+        { count: 8, irregularity: 0.95, jointWidth: 0.065, damage: 0.62, surfaceRelief: 0.72 },
+        { surfaceColor: "#444b4c", jointColor: "#282d2c", damageColor: "#667071", roughness: 0.92 }
+      ),
+      recipe2(
+        "밝은 석회암 판석",
+        { count: 4, irregularity: 0.42, jointWidth: 0.028, bevelWidth: 0.06, heightVariation: 0.12, damage: 0.12, surfaceRelief: 0.18 },
+        { surfaceColor: "#c7b798", jointColor: "#817968", damageColor: "#ddceb1", roughness: 0.62 }
+      )
+    ],
+    concrete: [
+      recipe2(
+        "노출 골재",
+        { aggregateScale: 14, aggregateSize: 0.82, aggregateAmount: 0.86, poreSize: 0.45, surfaceRelief: 0.5 },
+        { surfaceColor: "#ada598", aggregateColor: "#585650", roughness: 0.92 }
+      ),
+      recipe2(
+        "연마 콘크리트",
+        { aggregateScale: 32, aggregateSize: 0.28, aggregateAmount: 0.32, poreSize: 0.12, poreDepth: 0.08, surfaceRelief: 0.04 },
+        { surfaceColor: "#9a9b95", aggregateColor: "#7e827b", roughness: 0.34, aggregateRoughness: 0.3 }
+      )
+    ],
+    tile: [
+      recipe2(
+        "청록 유광 모자이크",
+        { columns: 12, rows: 12, jointWidth: 0.075, heightVariation: 0.04, surfaceRelief: 0.02 },
+        { surfaceColor: "#388a86", jointColor: "#dacfc0", roughness: 0.12, colorVariation: 0.14 }
+      ),
+      recipe2(
+        "무광 테라코타",
+        { columns: 4, rows: 4, jointWidth: 0.09, bevelWidth: 0.065, heightVariation: 0.21, surfaceRelief: 0.38 },
+        { surfaceColor: "#b56e4f", jointColor: "#96846d", roughness: 0.84, colorVariation: 0.18 }
+      )
+    ]
+  };
+  function materialPresetPatch(preset, defaults, current) {
+    return {
+      geometry: { ...defaults.geometry, ...preset.geometry, seed: current.geometry.seed },
+      mapSettings: { ...defaults.mapSettings, ...preset.mapSettings, normalY: current.mapSettings.normalY }
+    };
+  }
+
   // src/ui/surface-controls.jsx
   var import_react11 = __toESM(require_react(), 1);
 
@@ -11129,6 +11206,18 @@ void main() {
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { id: `${sectionId}-material`, className: "material-edit-pane", "aria-label": "재질 조절 내용", hidden: section !== "material", children: [
+          MATERIAL_PRESETS[material] && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("fieldset", { className: "preset-group", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("legend", { children: [
+              title,
+              " 프리셋"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: MATERIAL_PRESETS[material].map((preset) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", onClick: () => {
+              history.end();
+              setReferenceKey(null);
+              history.change((current) => materialPresetPatch(preset, workspaceDefaults, current));
+            }, children: preset.name }, preset.name)) }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "형태·색상·표면 값을 적용합니다. Seed와 출력 설정은 유지합니다." })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "material-core-heading", children: "핵심 설정" }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "control-help", children: "Seed·형태·대표 색상·기본 거칠기부터 조절하세요. 고급 재질 설정에서 세부 값을 펼칠 수 있습니다." }),
           surface ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(SurfaceControls, { material, geometry, maps, geometryField, mapField }) : custom ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(CustomControls, { geometry, maps, geometryField, mapField }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [

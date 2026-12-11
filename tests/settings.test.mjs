@@ -6,11 +6,64 @@ import { SETTINGS_RULES, SettingsError, createDocument, parseDocument, applyDocu
 import { toRenderParams } from '../src/settings/render-params.js';
 import { renderOutput, generateBaseHeights } from '../src/core/render.js';
 import { NOISE_GROUPS } from '../src/data/options.js';
+import { createHistory, historyReducer } from '../src/settings/history.js';
+import { createJobRunner } from '../src/worker/jobs.js';
+import { currentMap } from '../src/ui/map-actions.js';
+import { encodePng } from '../src/output/png-bytes.js';
 
 test('Every saved field has a rule; defaults and all built-in presets are valid', () => {
   assert.deepEqual(Object.keys(SETTINGS_RULES).sort(), Object.keys(DEFAULTS).sort());
   assert.deepEqual(validateSettings(DEFAULTS), DEFAULTS);
-  for (const preset of Object.values(BUILTIN_PRESETS)) assert.deepEqual(validateSettings(preset, {partial:true}), preset);
+  for (const { recipes } of BUILTIN_PRESETS) for (const { settings } of recipes)
+    assert.deepEqual(validateSettings(settings, { partial: true }), settings);
+});
+
+test('Built-in recipes reset competing effects, preserve project choices and undo in one step', () => {
+  for (const generatorMode of ['stable', 'legacy']) {
+    const base = { ...DEFAULTS, seed: -13, blend2Seed: 57, generatorMode, textureName: 'asset', resolution: '512' };
+    const edited = { ...base, useChannelPack: true, useColorRamp: true, outputType: 'edge', filterEnabled: true,
+      filterUseThreshold: true, invert: true, channelMode: 'rgba', useBlend: true, packInvR: true };
+    for (const { recipes } of BUILTIN_PRESETS) for (const { name, settings } of recipes) {
+      const applied = historyReducer(createHistory(edited), { type: 'patch', value: settings });
+      assert.deepEqual(applied.present, { ...base, ...settings }, name);
+      for (const key of ['seed', 'blend2Seed', 'generatorMode', 'textureName', 'resolution'])
+        assert.equal(applied.present[key], base[key], name);
+      assert.deepEqual(historyReducer(applied, { type: 'undo' }).present, edited, name);
+    }
+  }
+});
+
+test('Preset previews produce distinct masks, normals and four seed channels matching the exported PNG', () => {
+  const runner = createJobRunner();
+  const outputs = new Set();
+  for (const { recipes } of BUILTIN_PRESETS) for (const recipe of recipes) {
+    const settings = { ...DEFAULTS, ...recipe.settings, resolution: '256' };
+    const { pixels } = runner.run({ kind: 'preview', size: 256, settings });
+    const output = runner.run({ kind: 'png', maps: [currentMap(settings)], settings });
+    assert.deepEqual(output.bytes, encodePng(pixels, 256), recipe.name);
+    const channels = [0, 1, 2, 3].map(c => pixels.filter((_, i) => i % 4 === c));
+    assert.ok(new Set(channels[0]).size > 1, recipe.name);
+    if (settings.channelMode === 'rgba') {
+      assert.equal(new Set(channels.map(c => Buffer.from(c).toString('base64'))).size, 4);
+      for (const c of channels) assert.ok(new Set(c).size > 1);
+    } else {
+      assert.ok(channels[3].every(v => v === 255), recipe.name);
+      if (currentMap(settings) === 'normal') {
+        assert.notDeepEqual(channels[0], channels[1]);
+        assert.ok(channels[2].every(v => v >= 128));
+      } else {
+        assert.deepEqual(channels[0], channels[1], recipe.name);
+        assert.deepEqual(channels[0], channels[2], recipe.name);
+      }
+    }
+    if (settings.noiseType === 'gradientRadial') {
+      assert.equal(channels[0][128 * 256 + 128], 255);
+      assert.equal(channels[0][0], 0);
+    }
+    const encoded = Buffer.from(output.bytes).toString('base64');
+    assert.ok(!outputs.has(encoded), recipe.name);
+    outputs.add(encoded);
+  }
 });
 test('Project restore resets omitted fields, preserves complete settings and pixels', () => {
   const original = {...DEFAULTS, seed:-73, useBlend:true, filterEnabled:true, filterBlurAmt:2, useColorRamp:true};

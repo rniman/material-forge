@@ -15,7 +15,7 @@ import { Guide } from './guide.jsx';
 import { SourceControls } from './source-controls.jsx';
 import { currentMap, selectMap, resetParameters } from './map-actions.js';
 import { seamlessAdvice } from '../data/guidance.js';
-import { applyDocument, validateSettings, convertLegacyPreset } from '../settings/schema.js';
+import { applyDocument, convertLegacyPreset } from '../settings/schema.js';
 import { readPresets, writePresets, presetSettings } from '../settings/preset-storage.js';
 import { readSettingsFile, downloadSettings } from '../output/settings-file.js';
 import { HistoryGesture, useSettingsHistory } from './history.jsx';
@@ -170,8 +170,14 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
 
   // ---- Preset helpers ----
 
-  const applyPreset=(p,legacy=false)=>{
-    try{history.change(legacy?convertLegacyPreset(p).settings:validateSettings(p,{partial:true}));setNotice("프리셋 적용: 포함된 설정만 변경했습니다.");}
+  const applyBuiltinPreset = recipe => {
+    history.end();
+    history.change(recipe.settings);
+    setViewChannel("rgba");
+    setNotice(`${recipe.name} 적용. Undo로 이전 설정을 복원할 수 있습니다.`);
+  };
+  const applySavedPreset=p=>{
+    try{history.change(convertLegacyPreset(p).settings);setNotice("프리셋 적용: 포함된 설정만 변경했습니다.");}
     catch(error){setNotice(`프리셋 적용 실패: ${error.message} 기존 작업을 유지합니다.`);}
   };
   const persist=(next)=>{
@@ -252,18 +258,17 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
         </section>
         <SectionHeader collapsed={collapsed.presets} onToggle={()=>tog("presets")}>프리셋 (Presets)</SectionHeader>
         {!collapsed.presets&&<>
-        <div style={{fontSize:12,color:C.textDim,marginBottom:6}}>내장 프리셋</div>
-        <div style={{display:"flex",gap:4,marginBottom:8,flexWrap:"wrap"}}>
-          {Object.keys(BUILTIN_PRESETS).map(name=>
-            <button type="button" key={name} onClick={()=>applyPreset(BUILTIN_PRESETS[name])}
-              style={{padding:"4px 8px",border:`1px solid ${C.inputBorder}`,borderRadius:3,background:"transparent",color:C.text,fontSize:12,fontFamily:FONT,cursor:"pointer"}}>{name}</button>)}
-        </div>
+        <p className="control-help">내장 프리셋은 소스부터 출력 맵까지 함께 적용합니다. Seed·생성기 모드·파일 이름·해상도는 유지합니다.</p>
+        {BUILTIN_PRESETS.map(({ group, recipes }) => <fieldset key={group} className="preset-group">
+          <legend>{group}</legend>
+          <div>{recipes.map(recipe => <button type="button" key={recipe.name} onClick={() => applyBuiltinPreset(recipe)}>{recipe.name}</button>)}</div>
+        </fieldset>)}
         {Object.keys(presets).length>0&&<>
           <div style={{fontSize:12,color:C.textDim,marginBottom:6}}>저장한 프리셋</div>
           <div style={{display:"flex",flexDirection:"column",gap:4,marginBottom:8}}>
             {Object.keys(presets).map(name=>
               <div key={name} style={{display:"flex",gap:4,alignItems:"center"}}>
-                <button type="button" onClick={()=>applyPreset(presets[name],true)}
+                <button type="button" onClick={()=>applySavedPreset(presets[name])}
                   style={{flex:1,padding:"4px 8px",border:`1px solid ${C.accent}40`,borderRadius:3,background:C.accent+"10",color:C.accent,fontSize:12,fontFamily:FONT,cursor:"pointer",textAlign:"left"}}>{name}</button>
                 <button type="button" onClick={()=>saveJson("preset",presets[name],true)} aria-label={`${name} JSON 저장`}>JSON</button>
                 <button type="button" aria-label={`${name} 삭제`} onClick={()=>deletePreset(name)}

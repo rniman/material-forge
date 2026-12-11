@@ -21,7 +21,7 @@ export const EXAMPLES=[
     '벽돌·줄눈 높이와 표면 변화를 확인합니다.',['scale','patternMortar','patternRowOffset','blendOpacity'],
     'Mortar Width를 높이면 줄눈이 넓어집니다. Multiply 합성이 밝은 벽돌에 표면 변화를 더합니다.',
     ['2×2 타일 보기로 줄눈 연결을 확인합니다.','Height·Normal·AO를 차례로 비교합니다.','같은 설정의 맵을 ZIP으로 저장합니다.'],
-    '기존 Brick Wall 프리셋과 달리 Multiply를 사용합니다. 완성 재질이 아니며 Seamless 경계 혼합으로 홀수 Scale·Row Offset에 따라 겹친 줄이 나타날 수 있습니다.'),
+    '벽돌 높이 예제입니다. Seamless 경계 혼합으로 홀수 Scale·Row Offset에 따라 겹친 줄이 나타날 수 있습니다.'),
   example('stone','돌 표면 (Stone)',{noiseType:'worley',seed:812,scale:8,worleyOutput:'f1',octaves:3,useBlend:true,blend2Type:'perlin',blend2Scale:16,blendMode:'multiply',blendOpacity:0.45,contrast:1.3,seamless:true},
     '셀 구조와 작은 노이즈를 섞어 돌 같은 높이를 만듭니다.',['scale','blend2Scale','blendOpacity'],
     'Layer 2 Scale을 높이면 표면 결이 작아지고 Blend Opacity를 높이면 합성 영향이 커집니다.',

@@ -16,6 +16,7 @@ import { CUSTOM_FILE_OPTIONS } from '../output/custom-project-file.js';
 import { isSurfaceMaterial, SURFACE_DEFINITIONS, validateSurfaceProjectSettings, equalSurfaceSettings } from '../settings/surface-material.js';
 import { SURFACE_FILE_OPTIONS } from '../output/surface-project-file.js';
 import { MATERIAL_OPTIONS } from '../settings/material-types.js';
+import { MATERIAL_PRESETS, materialPresetPatch } from '../data/material-presets.js';
 import { SurfaceControls } from './surface-controls.jsx';
 import { MaterialPackingControls } from './material-packing-controls.jsx';
 import { MATERIAL_OUTPUT_MAPS } from '../settings/material-packing.js';
@@ -170,6 +171,15 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         </div>
         </div>
         <section id={`${sectionId}-material`} className="material-edit-pane" aria-label="재질 조절 내용" hidden={section !== 'material'}>
+        {MATERIAL_PRESETS[material] && <fieldset className="preset-group">
+          <legend>{title} 프리셋</legend>
+          <div>{MATERIAL_PRESETS[material].map(preset => <button type="button" key={preset.name} onClick={() => {
+            history.end();
+            setReferenceKey(null);
+            history.change(current => materialPresetPatch(preset, workspaceDefaults, current));
+          }}>{preset.name}</button>)}</div>
+          <p className="control-help">형태·색상·표면 값을 적용합니다. Seed와 출력 설정은 유지합니다.</p>
+        </fieldset>}
         <h2 className="material-core-heading">핵심 설정</h2>
         <p className="control-help">Seed·형태·대표 색상·기본 거칠기부터 조절하세요. 고급 재질 설정에서 세부 값을 펼칠 수 있습니다.</p>
         {surface ? <SurfaceControls material={material} geometry={geometry} maps={maps} geometryField={geometryField} mapField={mapField} /> : custom ? <CustomControls geometry={geometry} maps={maps} geometryField={geometryField} mapField={mapField} /> : <>

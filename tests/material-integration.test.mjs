@@ -13,6 +13,43 @@ import { createHistory, historyReducer } from '../src/settings/history.js';
 import { generateBrickMaterial } from '../src/core/materials/brick-maps.js';
 import { generateCustomMaterial } from '../src/core/materials/custom.js';
 import { createJobRunner } from '../src/worker/jobs.js';
+import { MATERIAL_PRESETS, materialPresetPatch } from '../src/data/material-presets.js';
+import { createSurfaceProject, parseSurfaceProject } from '../src/settings/surface-material.js';
+import { encodePng } from '../src/output/png-bytes.js';
+
+test('Dedicated presets preserve project choices and reproduce the preview after JSON restore', () => {
+  const runner = createJobRunner();
+  for (const [material, recipes] of Object.entries(MATERIAL_PRESETS)) {
+    const brick = material === 'brick';
+    const project = brick ? createBrickProject : settings => createSurfaceProject(material, settings);
+    const parse = brick ? parseBrickProject : text => parseSurfaceProject(material, text);
+    const defaults = project().settings;
+    const initial = project({ geometry: { seed: 743 }, mapSettings: { normalY: 'down', aoRadius: 11 },
+      output: { name: 'wall', resolution: 256, maps: ['normal', 'packed'] } }).settings;
+    const validate = settings => project(settings).settings;
+    let history = createHistory(initial, validate);
+    let previousMaps;
+    for (const recipe of recipes) {
+      const before = history.present;
+      history = historyReducer(history, { type: 'patch', value: current => materialPresetPatch(recipe, defaults, current) }, validate);
+      const { geometry, mapSettings, output } = history.present;
+      assert.equal(geometry.seed, 743);
+      assert.equal(mapSettings.normalY, 'down');
+      assert.deepEqual(output, initial.output);
+      assert.deepEqual(historyReducer(history, { type: 'undo' }, validate).present, before);
+      const restored = parse(JSON.stringify(project(history.present)));
+      assert.deepEqual(restored.settings, history.present);
+      const prefix = brick ? 'material' : material + '-material';
+      const { maps } = runner.run({ kind: prefix + '-preview', size: 256, settings: { geometry, mapSettings } });
+      if (previousMaps) {
+        for (const key of ['height', 'baseColor', 'roughness']) assert.notDeepEqual(maps[key], previousMaps[key], recipe.name);
+      }
+      const png = runner.run({ kind: prefix + '-png', map: 'normal', document: restored });
+      assert.deepEqual(png.bytes, encodePng(maps.normal, 256), recipe.name);
+      previousMaps = maps;
+    }
+  }
+});
 
 test('Material creation selects dedicated and custom generators with independent hosts and one top-level entry', async () => {
   await fs.mkdir(path.join(root, '.cache'), { recursive: true });
