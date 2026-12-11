@@ -1,0 +1,70 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 1,
+  "kind": "project",
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "settings": {
+    "geometry": {
+      "noiseType": "stripes",
+      "scale": 5,
+      "seed": -73,
+      "octaves": 4,
+      "lacunarity": 2,
+      "persistence": 0.5,
+      "useFbm": true,
+      "seamless": true,
+      "worleyOutput": "f1",
+      "distanceMetric": "euclidean",
+      "warpStrength": 2,
+      "warpIterations": 2,
+      "brightness": 0,
+      "contrast": 1,
+      "gamma": 1,
+      "useBlend": true,
+      "blendMode": "multiply",
+      "blendOpacity": 0.65,
+      "blend2Type": "worley",
+      "blend2Scale": 12,
+      "blend2Seed": 777,
+      "patternMortar": 0.05,
+      "patternRowOffset": 0.5,
+      "patternAngle": 35,
+      "patternLineWidth": 0.1,
+      "patternSoftness": 0,
+      "patternEdgeWidth": 0.45,
+      "patternDotSize": 0.3,
+      "filterEnabled": true,
+      "filterBlurAmt": 1,
+      "filterSharpenAmt": 0,
+      "filterUseThreshold": false,
+      "filterThreshold": 0.5,
+      "filterPosterizeSteps": 0,
+      "invert": false
+    },
+    "mapSettings": {
+      "lowColor": "#333a48",
+      "highColor": "#b9a589",
+      "roughness": 0.72,
+      "roughnessVariation": 0.35,
+      "roughnessScale": 8,
+      "roughnessHeightInfluence": -0.15,
+      "normalStrength": 4,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 1.5
+    },
+    "output": {
+      "name": "custom-sample",
+      "resolution": 256,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ]
+    }
+  }
+}

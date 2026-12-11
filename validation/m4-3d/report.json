@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 601732,
+  "sha256": "f9ec8d8441c21eb804c701ff1cdb3a4b287437c231ad74c6b6cceb1187037a9b",
+  "build": "npm run build: success; single HTML; no added runtime dependencies",
+  "tests": {
+    "command": "npm test",
+    "passed": 73,
+    "failed": 0,
+    "new3dTests": 7,
+    "log": "unit-tests.tap"
+  },
+  "coverage": [
+    "mesh winding/frames/UV/camera/light limits",
+    "wrapped bilinear border data at 1/2/96/256px",
+    "both generated Normal Y conventions in sphere frames",
+    "recording WebGL calls: upload reuse, resources, errors, retry with fresh renderer",
+    "static React 2D/3D controls and accessible input names",
+    "existing deterministic map hashes, project restore, Node Worker PNG/ZIP, reproducible HTML"
+  ],
+  "gpuRenderingVerified": false,
+  "browserInteractionVerified": false,
+  "limitation": "Prior local file URL security block was respected. No browser/GPU shader execution, screenshots, input events, context restore events or offline execution verified.",
+  "generatorVersionsUnchanged": [
+    "mf-brick-v1",
+    "mf-brick-maps-v1"
+  ],
+  "viewSettingsExcludedFromProjectAndExport": true
+}

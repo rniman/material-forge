@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 606364,
+  "sha256": "6515c5a117a86c6ba13062601d9c4afc3eb100cdfb3c25e5b77b75ab6f063925",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 75,
+    "failed": 0,
+    "newRotationTests": 2
+  },
+  "verified": [
+    "pure rotation keeps tangent frames",
+    "961 plane angle combinations fit the camera",
+    "pointer event adapter: capture, mouse/touch, secondary pointer ignored, cancel/blur/context-loss cleanup",
+    "keyboard rotation and reset with modifiers",
+    "recording GL contract: rotated model, fixed light, no repeat uploads",
+    "static UI focus and instructions",
+    "existing generator/output/Worker/build regressions"
+  ],
+  "browserGpuInteractionVerified": false,
+  "limitation": "Existing local file URL security block respected; actual browser drag, touch, keyboard and GPU rendering remain unverified."
+}

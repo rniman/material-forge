@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-10-17T05:18:53.510Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "win32 10.0.26200"
+  },
+  "method": "Node job runner, full five-map ZIP and single PNG at 256px. Restore project.json, generate core maps again and independently decode PNG with node:zlib. Not a browser download or engine test.",
+  "document": {
+    "format": "material-forge-material",
+    "formatVersion": 1,
+    "kind": "project",
+    "material": "brick",
+    "generatorVersion": "mf-brick-maps-v1",
+    "geometryVersion": "mf-brick-v1",
+    "settings": {
+      "geometry": {
+        "seed": 73,
+        "columns": 4,
+        "rows": 8,
+        "mortarWidth": 0.08,
+        "mortarDepth": 0.65,
+        "bevelWidth": 0.06,
+        "heightVariation": 0.3,
+        "surfaceRelief": 0.35,
+        "damage": 0.7
+      },
+      "mapSettings": {
+        "brickColor": "#a8543b",
+        "mortarColor": "#aaa394",
+        "damageColor": "#c37f57",
+        "colorVariation": 0.18,
+        "roughness": 0.72,
+        "mortarRoughness": 0.9,
+        "roughnessVariation": 0.12,
+        "damageRoughness": 0.08,
+        "normalStrength": 4,
+        "normalY": "down",
+        "aoRadius": 4,
+        "aoIntensity": 1.5
+      },
+      "output": {
+        "name": "brick-sample",
+        "resolution": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ]
+      }
+    }
+  },
+  "zip": {
+    "filename": "brick-sample_256x256_s73.zip",
+    "bytes": 292997,
+    "sha256": "16ad1a6a33a41fe0ba9fbe0618e4029a976c9b28232baf70d9f0fcd90bbe0c88",
+    "entries": [
+      "brick-sample_baseColor_256x256_s73.png",
+      "brick-sample_height_256x256_s73.png",
+      "brick-sample_normal_256x256_s73.png",
+      "brick-sample_roughness_256x256_s73.png",
+      "brick-sample_ao_256x256_s73.png",
+      "project.json",
+      "manifest.json"
+    ]
+  },
+  "statuses": [
+    {
+      "stage": "벽돌 · 맵 5종 계산",
+      "done": 0,
+      "total": 7
+    },
+    {
+      "stage": "baseColor PNG 인코딩",
+      "done": 1,
+      "total": 7
+    },
+    {
+      "stage": "height PNG 인코딩",
+      "done": 2,
+      "total": 7
+    },
+    {
+      "stage": "normal PNG 인코딩",
+      "done": 3,
+      "total": 7
+    },
+    {
+      "stage": "roughness PNG 인코딩",
+      "done": 4,
+      "total": 7
+    },
+    {
+      "stage": "ao PNG 인코딩",
+      "done": 5,
+      "total": 7
+    },
+    {
+      "stage": "ZIP 묶기",
+      "done": 6,
+      "total": 7
+    },
+    {
+      "stage": "ZIP 준비 완료",
+      "done": 7,
+      "total": 7
+    }
+  ],
+  "pngs": [
+    {
+      "map": "baseColor",
+      "filename": "brick-sample_baseColor_256x256_s73.png",
+      "size": 256,
+      "rgbaSha256": "e40a42aaad617e8cf465f619d1e28eeb3b66ef73342a59f771a898d090999ea9",
+      "singleMatchesZip": true,
+      "restoredPixelsMatch": true
+    },
+    {
+      "map": "height",
+      "filename": "brick-sample_height_256x256_s73.png",
+      "size": 256,
+      "rgbaSha256": "f32c6b17d6d1cda88ba838c3c1287827c2be292924076315a2b43f01e1c40ff0",
+      "singleMatchesZip": true,
+      "restoredPixelsMatch": true
+    },
+    {
+      "map": "normal",
+      "filename": "brick-sample_normal_256x256_s73.png",
+      "size": 256,
+      "rgbaSha256": "bdd998cbaf7f6ab0768d5943f6acc20ea6066e344f3cf5fcc77c719cc5243ad0",
+      "singleMatchesZip": true,
+      "restoredPixelsMatch": true
+    },
+    {
+      "map": "roughness",
+      "filename": "brick-sample_roughness_256x256_s73.png",
+      "size": 256,
+      "rgbaSha256": "18fbf2178b8cf8be342c483f94eb998cae844d3d5251942b0cbfdb03cbfaf47d",
+      "singleMatchesZip": true,
+      "restoredPixelsMatch": true
+    },
+    {
+      "map": "ao",
+      "filename": "brick-sample_ao_256x256_s73.png",
+      "size": 256,
+      "rgbaSha256": "15539fc6769a8c9a5b6922f132c0b0da0cca275ededc1096a304f7a9e91b3d8f",
+      "singleMatchesZip": true,
+      "restoredPixelsMatch": true
+    }
+  ],
+  "highResolution": {
+    "size": 2048,
+    "generationAndZipMs": 12074.7421,
+    "bytes": 6810893,
+    "zipSha256": "2bb9370bb2307ec2c5427fcc561acf3198c8cb0447be0139d5ccb2dd61cfbfda",
+    "maps": [
+      {
+        "map": "baseColor",
+        "rgbaSha256": "e5db04cdf6401e53ea4f43106325e0d198a199d77a1e4f605257993fb0c76564",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "height",
+        "rgbaSha256": "ad82a4107b39fb04e44aa552cc1a8c1a956898d0538faa23781fd80b1946650f",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "normal",
+        "rgbaSha256": "4fde242c0c072710e1fd20419fefb37885cd5fa3011c2118c49fd22c88855da6",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "roughness",
+        "rgbaSha256": "bcd038b92e64f0d549e0ca5394a4324a71d7047570ca8c82764aeacab4ffad8e",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "ao",
+        "rgbaSha256": "0c62db88db61e1b16490a5b68fd2d491f4cdf2c4888ecf2f2207bbc7bb67b632",
+        "matchesPreviousCoreReference": true
+      }
+    ],
+    "method": "One full 2048px five-map ZIP, independent PNG decoding, compare RGBA hashes to the existing version-matched core report. No large archive/image retained."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-18",
+  "scope": "Audit of project save checkpoint and A/B material comparison",
+  "findings": [
+    {
+      "issue": "Packed 2D inspection retained reference A while the output panel configured current B",
+      "fix": "The packing preview button selects current B before displaying Packed 2D; reference buffers/settings remain intact"
+    },
+    {
+      "issue": "A display and B Normal/AO inputs could be confused away from the comparison toolbar",
+      "fix": "Show current B target next to 2D/3D map controls, project save status and output settings while A is displayed"
+    }
+  ],
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "bytes": 725058,
+    "sha256": "7eb53a53c6e1d6151e77c1b986159b585449c41ab0c3d83c24888a98b48e6cc0"
+  },
+  "tests": {
+    "command": "npm test",
+    "exitCode": 0,
+    "tests": 115,
+    "pass": 115,
+    "fail": 0,
+    "durationMs": 48193.767
+  },
+  "coverage": [
+    "All five materials: complete project checkpoint, Undo/Redo, failed save/open, edit during read/save",
+    "Older file read completion cannot overwrite newer restored project/checkpoint/notice",
+    "Successful, failed and cancelled exports leave dirty status/checkpoint intact",
+    "Actual MaterialPackingControls component callback switches A to B and shows B packing; A data and project/save state preserved",
+    "2D/3D Normal/AO component rendering marks inputs as B while A is displayed",
+    "Existing snapshot byte copies, normal metadata, current-only JSON/ZIP, Worker, core, GL-adapter and UI regressions"
+  ],
+  "executionNote": "Initial parallel build/test run had a distribution-file timing failure; completed build followed by sequential full test rerun passed.",
+  "limitations": [
+    "Tests use Node generation/export, pure state, UI callbacks and static rendering; real browser clicks/effects not executed",
+    "Actual browser, narrow layout, keyboard/touch, GPU and downloads remain unverified after earlier URL policy denial",
+    "HTML convention latest content/adoption status inaccessible; existing M1/M2 guidance temporarily referenced"
+  ]
+}

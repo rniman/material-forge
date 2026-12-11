@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-10-17T05:03:32.189Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "win32 10.0.26200"
+  },
+  "distribution": {
+    "file": "noise_forge.html",
+    "bytes": 555964,
+    "sha256": "6a66dab3e3c8a30c21bdbf1b66fa6e9fc2ad09d4567469838f7c52097a6b5e48"
+  },
+  "verification": {
+    "build": "passed",
+    "tests": {
+      "command": "npm test",
+      "passed": 56,
+      "failed": 0
+    },
+    "focusedFollowup": {
+      "command": "node --test tests/brick-workspace.test.mjs",
+      "passed": 6,
+      "notes": "Added exact 256px transfer comparison in the actual Node Worker, then ran all six focused tests."
+    },
+    "worker": "Actual Node threads, bundled worker, 96/256px five-map equality, cache reuse after transfer, cancellation, superseding requests, error retry",
+    "ui": "React static render only; both modes, names, labels, unique IDs, buttons, hidden workspace"
+  },
+  "notVerified": [
+    "Real browser Canvas and mode switching",
+    "Narrow window layout and keyboard/gesture interaction",
+    "Offline file execution",
+    "Material project save/load, PNG/ZIP/Packed exports, 3D"
+  ]
+}

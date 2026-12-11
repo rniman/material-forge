@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 642156,
+  "sha256": "c2e8a3e922fdf4ca35f91cca3f695fcd412839ea739ae1819aa499cf65ff5136",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 91,
+    "failed": 0,
+    "newPresetTests": 3
+  },
+  "examplesCommand": "npm run verify:custom-presets",
+  "presetVersion": "mf-custom-examples-v1",
+  "preserves": [
+    "output name/resolution/maps",
+    "view state",
+    "existing generator versions and pixel hashes",
+    "project format v1"
+  ],
+  "browserGpuInteractionVerified": false,
+  "limitation": "Prior file URL security block respected. Actual browser UI, narrow layout, keyboard, GPU and downloads remain unverified."
+}

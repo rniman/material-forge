@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-18",
+  "scope": "Material workspace layout and readability",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "bytes": 709090,
+    "sha256": "5e7432ace28b96a9fc11c32f278e40e4703a51c0e669a6df1f58404135b27ca4"
+  },
+  "tests": {
+    "command": "npm test",
+    "exitCode": 0,
+    "passed": 110,
+    "failed": 0,
+    "durationMs": 40535.2764
+  },
+  "staticUi": [
+    "Five generators, both settings sections: mounted controls, hidden state and aria-controls linkage",
+    "Six maps: visible purpose and color-space labels",
+    "Existing unique IDs, input labels, button types and independent workspace coverage"
+  ],
+  "preservedCoverage": [
+    "Versioned generation bytes",
+    "Worker transfer/cancellation",
+    "Project restoration and errors",
+    "PNG/ZIP and packed channels",
+    "3D recording adapter"
+  ],
+  "limitations": [
+    "No real browser or GPU validation; prior local file URL policy denial remains",
+    "No screenshot, visual layout, narrow-window or keyboard interaction verification",
+    "Latest HTML convention and adoption status inaccessible; M1/M2 used temporarily"
+  ]
+}

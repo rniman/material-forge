@@ -1,0 +1,68 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 2,
+  "kind": "project",
+  "material": "stone",
+  "generatorVersion": "mf-stone-maps-v1",
+  "geometryVersion": "mf-stone-v1",
+  "settings": {
+    "geometry": {
+      "seed": 42,
+      "count": 6,
+      "irregularity": 0.85,
+      "jointWidth": 0.045,
+      "jointDepth": 0.7,
+      "bevelWidth": 0.12,
+      "heightVariation": 0.35,
+      "surfaceRelief": 0.4,
+      "damage": 0.25
+    },
+    "mapSettings": {
+      "colorVariation": 0.12,
+      "roughness": 0.7,
+      "roughnessVariation": 0.12,
+      "normalStrength": 4,
+      "normalY": "down",
+      "aoRadius": 4,
+      "aoIntensity": 1.5,
+      "surfaceColor": "#89877d",
+      "jointColor": "#464840",
+      "damageColor": "#a49d88",
+      "jointRoughness": 0.95,
+      "damageRoughness": 0.9
+    },
+    "output": {
+      "name": "",
+      "resolution": 256,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao",
+        "packed"
+      ],
+      "packing": {
+        "version": 1,
+        "channels": {
+          "r": {
+            "source": "height",
+            "invert": true
+          },
+          "g": {
+            "source": "normalG",
+            "invert": true
+          },
+          "b": {
+            "source": "const1",
+            "invert": true
+          },
+          "a": {
+            "source": "roughness",
+            "invert": true
+          }
+        }
+      }
+    }
+  }
+}

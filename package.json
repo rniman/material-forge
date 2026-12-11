@@ -13,7 +13,14 @@
     "verify:m0": "node tools/m0-baseline.mjs --modules",
     "examples": "node tools/examples.mjs",
     "verify:m3": "node tools/m3-inspect.mjs",
-    "verify:stability": "node tools/stability-inspect.mjs"
+    "verify:stability": "node tools/stability-inspect.mjs",
+    "verify:brick": "node tools/brick-inspect.mjs",
+    "verify:brick-maps": "node tools/brick-material-inspect.mjs",
+    "verify:brick-output": "node tools/brick-output-inspect.mjs",
+    "verify:custom": "node tools/custom-material-inspect.mjs",
+    "verify:custom-presets": "node tools/custom-presets-inspect.mjs",
+    "verify:surfaces": "node tools/surface-material-inspect.mjs",
+    "verify:packing": "node tools/material-packing-inspect.mjs"
   },
   "dependencies": {
     "fflate": "0.8.2",

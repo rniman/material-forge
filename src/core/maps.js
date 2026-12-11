@@ -1,6 +1,7 @@
 import { clamp01 } from './math.js';
 import { sampleHeight } from './filters.js';
-function computeNormalMap(h, size, strength, seamless, step = 1) {
+// ySign=1 preserves the texture generator's image-down Y; -1 emits image-up Y.
+function computeNormalMap(h, size, strength, seamless, step = 1, ySign = 1) {
   const data=new Uint8ClampedArray(size*size*4), w=seamless;
   for(let y=0;y<size;y++) for(let x=0;x<size;x++){
     const at=(dx,dy)=>sampleHeight(h,size,x+dx*step,y+dy*step,w);
@@ -8,7 +9,7 @@ function computeNormalMap(h, size, strength, seamless, step = 1) {
     const ml=at(-1,0),mr=at(1,0);
     const bl=at(-1,1),bc=at(0,1),br=at(1,1);
     const dX=(tr+2*mr+br)-(tl+2*ml+bl),dY=(bl+2*bc+br)-(tl+2*tc+tr);
-    const nx=-dX*strength,ny=-dY*strength,nz=1.0;
+    const nx=-dX*strength,ny=-dY*strength*ySign,nz=1.0;
     const len=Math.sqrt(nx*nx+ny*ny+nz*nz);
     const idx=(y*size+x)*4;
     data[idx]=Math.floor((nx/len*0.5+0.5)*255);

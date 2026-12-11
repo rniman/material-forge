@@ -1,0 +1,835 @@
+{
+  "date": "2026-10-18T06:08:59.856Z",
+  "reports": [
+    {
+      "material": "brick",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 2,
+        "kind": "project",
+        "material": "brick",
+        "generatorVersion": "mf-brick-maps-v1",
+        "geometryVersion": "mf-brick-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "columns": 4,
+            "rows": 8,
+            "mortarWidth": 0.08,
+            "mortarDepth": 0.65,
+            "bevelWidth": 0.06,
+            "heightVariation": 0.3,
+            "surfaceRelief": 0.35,
+            "damage": 0.25
+          },
+          "mapSettings": {
+            "brickColor": "#a8543b",
+            "mortarColor": "#aaa394",
+            "damageColor": "#c37f57",
+            "colorVariation": 0.18,
+            "roughness": 0.72,
+            "mortarRoughness": 0.9,
+            "roughnessVariation": 0.12,
+            "damageRoughness": 0.08,
+            "normalStrength": 4,
+            "normalY": "down",
+            "aoRadius": 4,
+            "aoIntensity": 1.5
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao",
+              "packed"
+            ],
+            "packing": {
+              "version": 1,
+              "channels": {
+                "r": {
+                  "source": "height",
+                  "invert": true
+                },
+                "g": {
+                  "source": "normalG",
+                  "invert": true
+                },
+                "b": {
+                  "source": "const1",
+                  "invert": true
+                },
+                "a": {
+                  "source": "roughness",
+                  "invert": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "orm",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "ao",
+                "invert": false
+              },
+              "g": {
+                "source": "roughness",
+                "invert": false
+              },
+              "b": {
+                "source": "metallic",
+                "invert": false
+              },
+              "a": {
+                "source": "const1",
+                "invert": false
+              }
+            }
+          },
+          "filename": "orm-packed.png",
+          "rgbaSha256": "1c3739a41d20ea7a4d82e1cfc6cfa8397797fd8a0b86295c7e29d3fb12f961b5"
+        },
+        {
+          "id": "hdrp",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "metallic",
+                "invert": false
+              },
+              "g": {
+                "source": "ao",
+                "invert": false
+              },
+              "b": {
+                "source": "const0",
+                "invert": false
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "hdrp-packed.png",
+          "rgbaSha256": "527dc0deb435a393c17d5f7cf4e89481582e0a39ee2172e35159e782358b9515"
+        },
+        {
+          "id": "custom",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "height",
+                "invert": true
+              },
+              "g": {
+                "source": "normalG",
+                "invert": true
+              },
+              "b": {
+                "source": "const1",
+                "invert": true
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "custom-packed.png",
+          "rgbaSha256": "246f93829ba7cf4d33910aab8f9ea1bfa6c072eb3518f671f23bc10e053f2b38"
+        }
+      ],
+      "normalY": "image-down",
+      "zipEntries": [
+        "material-forge-brick_baseColor_256x256_s42.png",
+        "material-forge-brick_height_256x256_s42.png",
+        "material-forge-brick_normal_256x256_s42.png",
+        "material-forge-brick_roughness_256x256_s42.png",
+        "material-forge-brick_ao_256x256_s42.png",
+        "material-forge-brick_packed_256x256_s42.png",
+        "project.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "material": "stone",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 2,
+        "kind": "project",
+        "material": "stone",
+        "generatorVersion": "mf-stone-maps-v1",
+        "geometryVersion": "mf-stone-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "count": 6,
+            "irregularity": 0.85,
+            "jointWidth": 0.045,
+            "jointDepth": 0.7,
+            "bevelWidth": 0.12,
+            "heightVariation": 0.35,
+            "surfaceRelief": 0.4,
+            "damage": 0.25
+          },
+          "mapSettings": {
+            "colorVariation": 0.12,
+            "roughness": 0.7,
+            "roughnessVariation": 0.12,
+            "normalStrength": 4,
+            "normalY": "down",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#89877d",
+            "jointColor": "#464840",
+            "damageColor": "#a49d88",
+            "jointRoughness": 0.95,
+            "damageRoughness": 0.9
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao",
+              "packed"
+            ],
+            "packing": {
+              "version": 1,
+              "channels": {
+                "r": {
+                  "source": "height",
+                  "invert": true
+                },
+                "g": {
+                  "source": "normalG",
+                  "invert": true
+                },
+                "b": {
+                  "source": "const1",
+                  "invert": true
+                },
+                "a": {
+                  "source": "roughness",
+                  "invert": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "orm",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "ao",
+                "invert": false
+              },
+              "g": {
+                "source": "roughness",
+                "invert": false
+              },
+              "b": {
+                "source": "metallic",
+                "invert": false
+              },
+              "a": {
+                "source": "const1",
+                "invert": false
+              }
+            }
+          },
+          "filename": "orm-packed.png",
+          "rgbaSha256": "374aee4a60d05b92c276dd267a4bec65d3c1ac27c5a51306ecec508caa180c6d"
+        },
+        {
+          "id": "hdrp",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "metallic",
+                "invert": false
+              },
+              "g": {
+                "source": "ao",
+                "invert": false
+              },
+              "b": {
+                "source": "const0",
+                "invert": false
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "hdrp-packed.png",
+          "rgbaSha256": "2b21a8b1541c33066974a859ad41c32a30a404a364d52eb8e077e08ad0c98447"
+        },
+        {
+          "id": "custom",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "height",
+                "invert": true
+              },
+              "g": {
+                "source": "normalG",
+                "invert": true
+              },
+              "b": {
+                "source": "const1",
+                "invert": true
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "custom-packed.png",
+          "rgbaSha256": "b8e528948f7d75bcc044ce86954fcf12419ea4dcf4d09d5ffe4e4b8afd8caeb9"
+        }
+      ],
+      "normalY": "image-down",
+      "zipEntries": [
+        "material-forge-stone_baseColor_256x256_s42.png",
+        "material-forge-stone_height_256x256_s42.png",
+        "material-forge-stone_normal_256x256_s42.png",
+        "material-forge-stone_roughness_256x256_s42.png",
+        "material-forge-stone_ao_256x256_s42.png",
+        "material-forge-stone_packed_256x256_s42.png",
+        "project.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "material": "concrete",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 2,
+        "kind": "project",
+        "material": "concrete",
+        "generatorVersion": "mf-concrete-maps-v1",
+        "geometryVersion": "mf-concrete-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "aggregateScale": 18,
+            "aggregateSize": 0.55,
+            "aggregateAmount": 0.6,
+            "poreScale": 16,
+            "poreSize": 0.35,
+            "poreDepth": 0.5,
+            "surfaceRelief": 0.2
+          },
+          "mapSettings": {
+            "colorVariation": 0.12,
+            "roughness": 0.85,
+            "roughnessVariation": 0.12,
+            "normalStrength": 4,
+            "normalY": "down",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#989891",
+            "aggregateColor": "#666b66",
+            "aggregateRoughness": 0.7
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao",
+              "packed"
+            ],
+            "packing": {
+              "version": 1,
+              "channels": {
+                "r": {
+                  "source": "height",
+                  "invert": true
+                },
+                "g": {
+                  "source": "normalG",
+                  "invert": true
+                },
+                "b": {
+                  "source": "const1",
+                  "invert": true
+                },
+                "a": {
+                  "source": "roughness",
+                  "invert": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "orm",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "ao",
+                "invert": false
+              },
+              "g": {
+                "source": "roughness",
+                "invert": false
+              },
+              "b": {
+                "source": "metallic",
+                "invert": false
+              },
+              "a": {
+                "source": "const1",
+                "invert": false
+              }
+            }
+          },
+          "filename": "orm-packed.png",
+          "rgbaSha256": "e351d4d51fa9ba19704807beecb976fa6700ce01be4c244128fe04d04c0eb9a4"
+        },
+        {
+          "id": "hdrp",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "metallic",
+                "invert": false
+              },
+              "g": {
+                "source": "ao",
+                "invert": false
+              },
+              "b": {
+                "source": "const0",
+                "invert": false
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "hdrp-packed.png",
+          "rgbaSha256": "6514e541c0d0edbfb2ea4662759c469c93b9a2c519c3f09d7e7d0b7ae5975ee9"
+        },
+        {
+          "id": "custom",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "height",
+                "invert": true
+              },
+              "g": {
+                "source": "normalG",
+                "invert": true
+              },
+              "b": {
+                "source": "const1",
+                "invert": true
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "custom-packed.png",
+          "rgbaSha256": "6b71dd0dfe3199cee490a96b3f85ebe07a8cc40771f0849d332162f547f58257"
+        }
+      ],
+      "normalY": "image-down",
+      "zipEntries": [
+        "material-forge-concrete_baseColor_256x256_s42.png",
+        "material-forge-concrete_height_256x256_s42.png",
+        "material-forge-concrete_normal_256x256_s42.png",
+        "material-forge-concrete_roughness_256x256_s42.png",
+        "material-forge-concrete_ao_256x256_s42.png",
+        "material-forge-concrete_packed_256x256_s42.png",
+        "project.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "material": "tile",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 2,
+        "kind": "project",
+        "material": "tile",
+        "generatorVersion": "mf-tile-maps-v1",
+        "geometryVersion": "mf-tile-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "columns": 4,
+            "rows": 4,
+            "jointWidth": 0.055,
+            "jointDepth": 0.6,
+            "bevelWidth": 0.035,
+            "heightVariation": 0.08,
+            "surfaceRelief": 0.08
+          },
+          "mapSettings": {
+            "colorVariation": 0.06,
+            "roughness": 0.22,
+            "roughnessVariation": 0.04,
+            "normalStrength": 4,
+            "normalY": "down",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#dbd6c7",
+            "jointColor": "#66665f",
+            "jointRoughness": 0.95
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao",
+              "packed"
+            ],
+            "packing": {
+              "version": 1,
+              "channels": {
+                "r": {
+                  "source": "height",
+                  "invert": true
+                },
+                "g": {
+                  "source": "normalG",
+                  "invert": true
+                },
+                "b": {
+                  "source": "const1",
+                  "invert": true
+                },
+                "a": {
+                  "source": "roughness",
+                  "invert": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "orm",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "ao",
+                "invert": false
+              },
+              "g": {
+                "source": "roughness",
+                "invert": false
+              },
+              "b": {
+                "source": "metallic",
+                "invert": false
+              },
+              "a": {
+                "source": "const1",
+                "invert": false
+              }
+            }
+          },
+          "filename": "orm-packed.png",
+          "rgbaSha256": "5b0abf71ca4f69e0acc21ea60b99018116380eb52e7ad1c457b90b2d21252f0c"
+        },
+        {
+          "id": "hdrp",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "metallic",
+                "invert": false
+              },
+              "g": {
+                "source": "ao",
+                "invert": false
+              },
+              "b": {
+                "source": "const0",
+                "invert": false
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "hdrp-packed.png",
+          "rgbaSha256": "8926f9b8458478aac8d9679a2bd96d447d4bb462461a57af3cbac1fced8e60dd"
+        },
+        {
+          "id": "custom",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "height",
+                "invert": true
+              },
+              "g": {
+                "source": "normalG",
+                "invert": true
+              },
+              "b": {
+                "source": "const1",
+                "invert": true
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "custom-packed.png",
+          "rgbaSha256": "bdb1b2bf92251c2df0473c51b30787ebf892fe7065eeefe7b5ece4a465ef27b0"
+        }
+      ],
+      "normalY": "image-down",
+      "zipEntries": [
+        "material-forge-tile_baseColor_256x256_s42.png",
+        "material-forge-tile_height_256x256_s42.png",
+        "material-forge-tile_normal_256x256_s42.png",
+        "material-forge-tile_roughness_256x256_s42.png",
+        "material-forge-tile_ao_256x256_s42.png",
+        "material-forge-tile_packed_256x256_s42.png",
+        "project.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "material": "custom",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 2,
+        "kind": "project",
+        "material": "custom",
+        "generatorVersion": "mf-custom-maps-v1",
+        "geometryVersion": "nf-v4-stable",
+        "settings": {
+          "geometry": {
+            "noiseType": "perlin",
+            "scale": 6,
+            "seed": 42,
+            "octaves": 4,
+            "lacunarity": 2,
+            "persistence": 0.5,
+            "useFbm": true,
+            "seamless": true,
+            "worleyOutput": "f1",
+            "distanceMetric": "euclidean",
+            "warpStrength": 2,
+            "warpIterations": 2,
+            "brightness": 0,
+            "contrast": 1,
+            "gamma": 1,
+            "useBlend": false,
+            "blendMode": "multiply",
+            "blendOpacity": 0.5,
+            "blend2Type": "worley",
+            "blend2Scale": 8,
+            "blend2Seed": 777,
+            "patternMortar": 0.05,
+            "patternRowOffset": 0.5,
+            "patternAngle": 0,
+            "patternLineWidth": 0.1,
+            "patternSoftness": 0,
+            "patternEdgeWidth": 0.45,
+            "patternDotSize": 0.3,
+            "filterEnabled": false,
+            "filterBlurAmt": 0,
+            "filterSharpenAmt": 0,
+            "filterUseThreshold": false,
+            "filterThreshold": 0.5,
+            "filterPosterizeSteps": 0,
+            "invert": false
+          },
+          "mapSettings": {
+            "lowColor": "#303840",
+            "highColor": "#b6b3a3",
+            "roughness": 0.65,
+            "roughnessVariation": 0.15,
+            "roughnessScale": 8,
+            "roughnessHeightInfluence": 0,
+            "normalStrength": 4,
+            "normalY": "down",
+            "aoRadius": 4,
+            "aoIntensity": 1.5
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao",
+              "packed"
+            ],
+            "packing": {
+              "version": 1,
+              "channels": {
+                "r": {
+                  "source": "height",
+                  "invert": true
+                },
+                "g": {
+                  "source": "normalG",
+                  "invert": true
+                },
+                "b": {
+                  "source": "const1",
+                  "invert": true
+                },
+                "a": {
+                  "source": "roughness",
+                  "invert": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "orm",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "ao",
+                "invert": false
+              },
+              "g": {
+                "source": "roughness",
+                "invert": false
+              },
+              "b": {
+                "source": "metallic",
+                "invert": false
+              },
+              "a": {
+                "source": "const1",
+                "invert": false
+              }
+            }
+          },
+          "filename": "orm-packed.png",
+          "rgbaSha256": "96f175e5c902862b645451d5578a441875e5ecbef66ddd5f22ff4a766f449e01"
+        },
+        {
+          "id": "hdrp",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "metallic",
+                "invert": false
+              },
+              "g": {
+                "source": "ao",
+                "invert": false
+              },
+              "b": {
+                "source": "const0",
+                "invert": false
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "hdrp-packed.png",
+          "rgbaSha256": "70c9514ea47ac669a635517dfc65a14205307c89ce1a6dd2145e8a17d62ba547"
+        },
+        {
+          "id": "custom",
+          "packing": {
+            "version": 1,
+            "channels": {
+              "r": {
+                "source": "height",
+                "invert": true
+              },
+              "g": {
+                "source": "normalG",
+                "invert": true
+              },
+              "b": {
+                "source": "const1",
+                "invert": true
+              },
+              "a": {
+                "source": "roughness",
+                "invert": true
+              }
+            }
+          },
+          "filename": "custom-packed.png",
+          "rgbaSha256": "02a87e6aa35b79720ade940ce2aaeaf31d7ff1af702943289df02aabeea9a5cc"
+        }
+      ],
+      "normalY": "image-down",
+      "zipEntries": [
+        "material-forge-custom_baseColor_256x256_s42.png",
+        "material-forge-custom_height_256x256_s42.png",
+        "material-forge-custom_normal_256x256_s42.png",
+        "material-forge-custom_roughness_256x256_s42.png",
+        "material-forge-custom_ao_256x256_s42.png",
+        "material-forge-custom_packed_256x256_s42.png",
+        "project.json",
+        "manifest.json"
+      ]
+    }
+  ],
+  "inspection": "Rows ORM/HDRP/Custom; columns RGB/R/G/A. Alpha ignored in RGB and forced opaque in inspection only. Last row blank.",
+  "browserGpuVerified": false
+}

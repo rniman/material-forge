@@ -1,0 +1,113 @@
+{
+  "method": "Python zipfile/struct/zlib/hashlib; no browser/GPU",
+  "results": [
+    {
+      "material": "stone",
+      "zipCrcVerified": true,
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "027eefd8d9ce8d628f4fc855d006e711151cfec0aa129b8494dcfc46b0a2d25d",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "84e44a0f14f247e1bc3ef7d6c66220bec3ccbb3c30288e8a641ac056e46902fa",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "4634e1bbaf66005c2cfabcf95ede00a894bdb1892603ac4a2a80cad8de3ea8ed",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "07939a1b03180256445b6a30a9fa7358c74503519265f84ca19848680375333b",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "4c8f4dbbd30f2113bb37e1fe384d5a5bc4d2e2f9b9d58f56bf28ae0c91a55d57",
+          "pngCrcVerified": true,
+          "alpha255": true
+        }
+      ]
+    },
+    {
+      "material": "concrete",
+      "zipCrcVerified": true,
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "7c654dcf6fe80d4867f26f51b25f70cd46c7882f0bf83046493ce8c30f086cd1",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "59b5b1fe1a66ff11661ab095298c585a02f228fd6e4a455433c0704258d5deb2",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "7e7ba352aa843788ca6ddfb1ec751d323f33e5f380cf0c5879dbed5795b7e8c4",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "6f3862177a224a3fe226eda1277e1d98ee8e5a8c79afe350d434fd86b9561d14",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "eb38c3382762fbccbe655d4a347fabf66d6e8cf5824ca68f9d6cca9803f5f812",
+          "pngCrcVerified": true,
+          "alpha255": true
+        }
+      ]
+    },
+    {
+      "material": "tile",
+      "zipCrcVerified": true,
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "6c393bfd3cf72b12b88bca5fc29f275da89916643e55f2f9cbbb3856920ec076",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "bc803e8b6bcc9350339293f02ffefd3c1a3a36a83570efec61c1a1ccc94b8e34",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "c28a7cf4bf1d909507cdae5bb7d7c86b8dd0bb79e1313f8f21e6171460b19efe",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "af0319af6626a67a747aceee692b6bacd2c16027ebfaab904479d6629f9b14b9",
+          "pngCrcVerified": true,
+          "alpha255": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "b3f35b55e4657e7ed7a67abb80a018cae701b93bb25257369713f6938b742cad",
+          "pngCrcVerified": true,
+          "alpha255": true
+        }
+      ]
+    }
+  ]
+}

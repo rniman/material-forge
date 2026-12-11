@@ -1,0 +1,59 @@
+{
+  "format": "material-forge-material-manifest",
+  "formatVersion": 1,
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "size": 256,
+  "maps": [
+    "baseColor",
+    "height",
+    "normal",
+    "roughness",
+    "ao"
+  ],
+  "files": {
+    "baseColor": {
+      "filename": "custom-sample_baseColor_256x256_s-73.png",
+      "colorSpace": "srgb",
+      "meaning": "artist-authored two-color height mask, no lighting/AO baked in",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "height": {
+      "filename": "custom-sample_height_256x256_s-73.png",
+      "colorSpace": "linear",
+      "meaning": "normalized procedural height, not meters",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "normal": {
+      "filename": "custom-sample_normal_256x256_s-73.png",
+      "colorSpace": "linear",
+      "meaning": "tangent-space normal",
+      "positiveX": "image-right",
+      "positiveY": "image-up",
+      "positiveZ": "out-of-surface",
+      "referenceSize": 256,
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "roughness": {
+      "filename": "custom-sample_roughness_256x256_s-73.png",
+      "colorSpace": "linear",
+      "meaning": "authored roughness + independent seeded microvariation + explicit height influence",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "ao": {
+      "filename": "custom-sample_ao_256x256_s-73.png",
+      "colorSpace": "linear",
+      "meaning": "height-based occlusion estimate; 1=unoccluded",
+      "referenceSize": 256,
+      "channels": "RGBA8",
+      "alpha": 255
+    }
+  },
+  "metallic": 0,
+  "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+}

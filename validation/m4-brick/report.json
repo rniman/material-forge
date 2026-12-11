@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-10-17T02:51:01.516Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "win32 10.0.26200",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor             "
+  },
+  "generatorVersion": "mf-brick-v1",
+  "settings": {
+    "seed": 42,
+    "columns": 4,
+    "rows": 8,
+    "mortarWidth": 0.08,
+    "mortarDepth": 0.65,
+    "bevelWidth": 0.06,
+    "heightVariation": 0.3,
+    "surfaceRelief": 0.35,
+    "damage": 0.25
+  },
+  "seeds": {
+    "height": 1560899228,
+    "surface": 2696705553,
+    "micro": 1317539367,
+    "damage": 3887390675,
+    "color": 1939562955,
+    "roughness": 2417994763
+  },
+  "method": "Node CPU core only; 36 seam settings, 33 off-grid probes per axis, shifted UV and both seam neighborhoods. Default seven fields at 256/512/1024/2048, compared at the same 256-grid UVs. No browser, Worker, derived maps or shader validation. Timings are single runs, not a benchmark. 256px timing includes cold sampler creation.",
+  "seams": [
+    {
+      "columns": 1,
+      "rows": 2,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.1102230246251565e-15,
+      "maxBoundarySlopeDifference": 1.1102230246251565e-8
+    },
+    {
+      "columns": 1,
+      "rows": 2,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.440892098500626e-16,
+      "maxBoundarySlopeDifference": 4.440892098500626e-9
+    },
+    {
+      "columns": 1,
+      "rows": 2,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.1657341758564144e-15,
+      "maxBoundarySlopeDifference": 1.1657341758564144e-8
+    },
+    {
+      "columns": 1,
+      "rows": 6,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 3.6637359812630166e-15,
+      "maxBoundarySlopeDifference": 6.772360450213455e-8
+    },
+    {
+      "columns": 1,
+      "rows": 6,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.884981308350689e-15,
+      "maxBoundarySlopeDifference": 5.2735593669694936e-8
+    },
+    {
+      "columns": 1,
+      "rows": 6,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 2.886579864025407e-15,
+      "maxBoundarySlopeDifference": 7.979727989493313e-8
+    },
+    {
+      "columns": 1,
+      "rows": 64,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.239142453206114e-12,
+      "maxBoundarySlopeDifference": 0.00006873834834664194
+    },
+    {
+      "columns": 1,
+      "rows": 64,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.743733184042753e-12,
+      "maxBoundarySlopeDifference": 0.00008321482392048551
+    },
+    {
+      "columns": 1,
+      "rows": 64,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.7972736894053014e-12,
+      "maxBoundarySlopeDifference": 0.00007998102180550859
+    },
+    {
+      "columns": 3,
+      "rows": 2,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 8.881784197001252e-16,
+      "maxBoundarySlopeDifference": 9.992007221626409e-9
+    },
+    {
+      "columns": 3,
+      "rows": 2,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 7.771561172376096e-16,
+      "maxBoundarySlopeDifference": 1.1102230246251565e-8
+    },
+    {
+      "columns": 3,
+      "rows": 2,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 8.881784197001252e-16,
+      "maxBoundarySlopeDifference": 8.326672684688674e-9
+    },
+    {
+      "columns": 3,
+      "rows": 6,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.773959005888173e-15,
+      "maxBoundarySlopeDifference": 5.773159728050814e-8
+    },
+    {
+      "columns": 3,
+      "rows": 6,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.440892098500626e-15,
+      "maxBoundarySlopeDifference": 4.718447854656915e-8
+    },
+    {
+      "columns": 3,
+      "rows": 6,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.218847493575595e-15,
+      "maxBoundarySlopeDifference": 6.88338275267597e-8
+    },
+    {
+      "columns": 3,
+      "rows": 64,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.630518191106603e-12,
+      "maxBoundarySlopeDifference": 0.00009394929278983
+    },
+    {
+      "columns": 3,
+      "rows": 64,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.899691763426972e-12,
+      "maxBoundarySlopeDifference": 0.00005647704526268171
+    },
+    {
+      "columns": 3,
+      "rows": 64,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.352573856891695e-12,
+      "maxBoundarySlopeDifference": 0.00006031425359154241
+    },
+    {
+      "columns": 8,
+      "rows": 2,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.0158540675320182e-14,
+      "maxBoundarySlopeDifference": 1.7319479184152442e-7
+    },
+    {
+      "columns": 8,
+      "rows": 2,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 9.103828801926284e-15,
+      "maxBoundarySlopeDifference": 1.6764367671839864e-7
+    },
+    {
+      "columns": 8,
+      "rows": 2,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.0380585280245214e-14,
+      "maxBoundarySlopeDifference": 1.354472090042691e-7
+    },
+    {
+      "columns": 8,
+      "rows": 6,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.2434497875801753e-14,
+      "maxBoundarySlopeDifference": 1.376676550535194e-7
+    },
+    {
+      "columns": 8,
+      "rows": 6,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 8.382183835919932e-15,
+      "maxBoundarySlopeDifference": 1.4127587988355117e-7
+    },
+    {
+      "columns": 8,
+      "rows": 6,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 1.0769163338864018e-14,
+      "maxBoundarySlopeDifference": 1.5654144647214707e-7
+    },
+    {
+      "columns": 8,
+      "rows": 64,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.9826809345177026e-12,
+      "maxBoundarySlopeDifference": 0.00011175504965876826
+    },
+    {
+      "columns": 8,
+      "rows": 64,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.0954795938196185e-12,
+      "maxBoundarySlopeDifference": 0.00006422723464183377
+    },
+    {
+      "columns": 8,
+      "rows": 64,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.534739333512562e-12,
+      "maxBoundarySlopeDifference": 0.00008557821118415632
+    },
+    {
+      "columns": 32,
+      "rows": 2,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.220268661787486e-13,
+      "maxBoundarySlopeDifference": 0.00001251998504869789
+    },
+    {
+      "columns": 32,
+      "rows": 2,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 7.304712390521217e-13,
+      "maxBoundarySlopeDifference": 0.000011298184610097906
+    },
+    {
+      "columns": 32,
+      "rows": 2,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 7.537304114180188e-13,
+      "maxBoundarySlopeDifference": 0.000012342349364757865
+    },
+    {
+      "columns": 32,
+      "rows": 6,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 7.525646772421624e-13,
+      "maxBoundarySlopeDifference": 0.000013596901382584292
+    },
+    {
+      "columns": 32,
+      "rows": 6,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.826450433232822e-13,
+      "maxBoundarySlopeDifference": 0.000008306688670245421
+    },
+    {
+      "columns": 32,
+      "rows": 6,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 6.679379271901098e-13,
+      "maxBoundarySlopeDifference": 0.00000865085780787922
+    },
+    {
+      "columns": 32,
+      "rows": 64,
+      "seed": 0,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.796940622497914e-12,
+      "maxBoundarySlopeDifference": 0.00009754308472054163
+    },
+    {
+      "columns": 32,
+      "rows": 64,
+      "seed": 42,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 5.205169628652584e-12,
+      "maxBoundarySlopeDifference": 0.00007670419854832744
+    },
+    {
+      "columns": 32,
+      "rows": 64,
+      "seed": 4294967295,
+      "maxPeriodError": 0,
+      "maxBoundaryDifference": 4.677702669653172e-12,
+      "maxBoundarySlopeDifference": 0.00008517853089529126
+    }
+  ],
+  "resolutions": [
+    {
+      "size": 256,
+      "generationMs": 59.3555,
+      "fieldBytes": 1835008,
+      "maxSameUVError": 0,
+      "hashes": {
+        "brickMask": "6d42dd956b04992e5e57af4cd49a973e00a69f6ba8758c0fa126ce335c538cb7",
+        "mortarMask": "648043e154ec17dd04bbb809cda7280aab166102a3c16eb0c3c159b468fa2ed4",
+        "damageMask": "909c46306d13b73dbce5d6726eefe491b7f12cbc942411426ff36af9f18fe0e7",
+        "surfaceNoise": "fbb93039a9b3b59f868678c714a231e37897e40d9598b117b9ed27bdc21557d1",
+        "brickVariation": "cf027f22053ae7c45426b295bcc4ddcb4bc47ea9b7baf961e9b47a473e42037f",
+        "height": "11d01b9d0ecad623875183c619cb95276b0bea01952a4d9169c7df454d620471",
+        "brickId": "501487f0e555def8db2db5a436927f5cc7f5a227c25527bc24840f9df09a6b65"
+      }
+    },
+    {
+      "size": 512,
+      "generationMs": 389.2512,
+      "fieldBytes": 7340032,
+      "maxSameUVError": 0,
+      "hashes": {
+        "brickMask": "8c1a51d4296c8b47a955d3d544e6fffcffdce2d9b26a905ad7805cf31e723390",
+        "mortarMask": "db5d0f5b5dfe54395940c935ab2603857632087a886235184fb5a02c471db517",
+        "damageMask": "641025c7848fa6f91788a7df05d2d072b4b2006c2806c7b8202ff4eb2b78b916",
+        "surfaceNoise": "c336b73992e3c6bce4c46898628cde3c04833859ea264f4b71ee1f13e77cecab",
+        "brickVariation": "2ef22ab3cce5ade5959ed377fae8a0ab5954cacaf4002f6b7cebe511d515574c",
+        "height": "b325ca4192b708ebee5709b6579bd3bee86800f3f73512a95fe4a21b36a1ed2e",
+        "brickId": "9a441635f5b394dcbaced83da48eebf3201d5b94cb486f82b48c045fc76e3748"
+      }
+    },
+    {
+      "size": 1024,
+      "generationMs": 975.5949,
+      "fieldBytes": 29360128,
+      "maxSameUVError": 0,
+      "hashes": {
+        "brickMask": "444a77062d35aa73f7965f16aa552b1b4a6c59880dcfe33cd60ca90d95d51ba3",
+        "mortarMask": "275f7ea18fb0f8a76cfd52e445e8f0e6fc9768ce2991a3da3a0e17e2e219edc3",
+        "damageMask": "c90c37848fb80e017fe5ee8050af0baf3f0d7fae995aeba5985da5f2cb64177f",
+        "surfaceNoise": "5de9065a9b64384a04d0c9591119a18bb4de8372ed7932a67de0168a5c0ac27b",
+        "brickVariation": "ab462179280b35d751edeb773f131d8d22bd8408d6d335ddc1e4311c4a95fada",
+        "height": "9ca9744f0b33fa63101c0b48ebc04d96e73da8e7e75c2d91cd56a20f4d8a18d0",
+        "brickId": "2400ef567e563a44449b1d186e77e5137e6a33ea68143020e7fd5afc70e432d3"
+      }
+    },
+    {
+      "size": 2048,
+      "generationMs": 4483.8466,
+      "fieldBytes": 117440512,
+      "maxSameUVError": 0,
+      "hashes": {
+        "brickMask": "c02ca98674c607737cb23426e4a1cb92f5d69268208b28372682b172702b186c",
+        "mortarMask": "f539b52fe3cff1e6bc776e73b8f03eb6de8e2d41ad0a551d2c1b560a6ed05a41",
+        "damageMask": "b869769ff7f68ec9701e48ad2b16a929199b80a8fc1845067d569ae7d0311a39",
+        "surfaceNoise": "d5f7df03faafcdf02071f4c96ceac8fc96e234dcf35cafe119e92d1f07338f0e",
+        "brickVariation": "0bb27b10ef18587ebb3c5aba544ab4cedc32be1d529fc3bb7fc18ff8b6726d5b",
+        "height": "a11189470493f2bd8a6f255df48651a8d0a703d1b7000f408e2806e0a42f892d",
+        "brickId": "4ca2d3dfe658f773dfca1b8af00978754e2cb298b9ec286bfedc8eb6f13777e2"
+      }
+    }
+  ],
+  "comparisonSeeds": [
+    0,
+    42,
+    73,
+    4294967295
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-18",
+  "artifact": "noise_forge.html",
+  "bytes": 696796,
+  "sha256": "b6dba0c9fb1b2ad8295bb981e05650e3333a9a7b94260d0a81e1b10e2779ef5b",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 110,
+    "failed": 0,
+    "newPackingTests": 9
+  },
+  "samples": "npm run verify:packing; python tools/material-packing-verify.py: success",
+  "materialTypes": [
+    "brick",
+    "stone",
+    "concrete",
+    "tile",
+    "custom"
+  ],
+  "presets": [
+    "ORM: AO/Roughness/Metallic0/1",
+    "HDRP: Metallic0/AO/DetailMask0/1-Roughness"
+  ],
+  "projectFormatVersion": 2,
+  "readVersions": [
+    1,
+    2
+  ],
+  "packingVersion": 1,
+  "preserved": [
+    "generator versions and raw map byte baselines",
+    "texture JSON and nf_presets",
+    "legacy texture packing",
+    "original material maps for 3D"
+  ],
+  "browserGpuVerified": false,
+  "limitation": "Existing local file URL block respected. Actual layout, keyboard, GPU, downloads, offline operation and engine import remain unverified."
+}

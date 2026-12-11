@@ -1,0 +1,138 @@
+{
+  "material": "tile",
+  "document": {
+    "format": "material-forge-material",
+    "formatVersion": 1,
+    "kind": "project",
+    "material": "tile",
+    "generatorVersion": "mf-tile-maps-v1",
+    "geometryVersion": "mf-tile-v1",
+    "settings": {
+      "geometry": {
+        "seed": 42,
+        "columns": 4,
+        "rows": 4,
+        "jointWidth": 0.055,
+        "jointDepth": 0.6,
+        "bevelWidth": 0.035,
+        "heightVariation": 0.08,
+        "surfaceRelief": 0.08
+      },
+      "mapSettings": {
+        "colorVariation": 0.06,
+        "roughness": 0.22,
+        "roughnessVariation": 0.04,
+        "normalStrength": 4,
+        "normalY": "up",
+        "aoRadius": 4,
+        "aoIntensity": 1.5,
+        "surfaceColor": "#dbd6c7",
+        "jointColor": "#66665f",
+        "jointRoughness": 0.95
+      },
+      "output": {
+        "name": "",
+        "resolution": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ]
+      }
+    }
+  },
+  "maps": [
+    {
+      "map": "baseColor",
+      "rgbaSha256": "6c393bfd3cf72b12b88bca5fc29f275da89916643e55f2f9cbbb3856920ec076",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "height",
+      "rgbaSha256": "bc803e8b6bcc9350339293f02ffefd3c1a3a36a83570efec61c1a1ccc94b8e34",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "normal",
+      "rgbaSha256": "c28a7cf4bf1d909507cdae5bb7d7c86b8dd0bb79e1313f8f21e6171460b19efe",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "roughness",
+      "rgbaSha256": "af0319af6626a67a747aceee692b6bacd2c16027ebfaab904479d6629f9b14b9",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "ao",
+      "rgbaSha256": "b3f35b55e4657e7ed7a67abb80a018cae701b93bb25257369713f6938b742cad",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    }
+  ],
+  "manifest": {
+    "format": "material-forge-material-manifest",
+    "formatVersion": 1,
+    "material": "tile",
+    "generatorVersion": "mf-tile-maps-v1",
+    "geometryVersion": "mf-tile-v1",
+    "size": 256,
+    "maps": [
+      "baseColor",
+      "height",
+      "normal",
+      "roughness",
+      "ao"
+    ],
+    "files": {
+      "baseColor": {
+        "filename": "material-forge-tile_baseColor_256x256_s42.png",
+        "colorSpace": "srgb",
+        "meaning": "authored surface/region colors; no lighting or AO baked in",
+        "channels": "RGBA8",
+        "alpha": 255
+      },
+      "height": {
+        "filename": "material-forge-tile_height_256x256_s42.png",
+        "colorSpace": "linear",
+        "meaning": "normalized shared surface height, not meters",
+        "channels": "RGBA8",
+        "alpha": 255
+      },
+      "normal": {
+        "filename": "material-forge-tile_normal_256x256_s42.png",
+        "colorSpace": "linear",
+        "meaning": "tangent-space normal",
+        "positiveX": "image-right",
+        "positiveY": "image-up",
+        "positiveZ": "out-of-surface",
+        "referenceSize": 256,
+        "channels": "RGBA8",
+        "alpha": 255
+      },
+      "roughness": {
+        "filename": "material-forge-tile_roughness_256x256_s42.png",
+        "colorSpace": "linear",
+        "meaning": "authored regional roughness plus seeded microvariation; not height",
+        "channels": "RGBA8",
+        "alpha": 255
+      },
+      "ao": {
+        "filename": "material-forge-tile_ao_256x256_s42.png",
+        "colorSpace": "linear",
+        "meaning": "height-based occlusion estimate; 1=unoccluded",
+        "referenceSize": 256,
+        "channels": "RGBA8",
+        "alpha": 255
+      }
+    },
+    "metallic": 0,
+    "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+  },
+  "method": "Node core/JSON restore, independently decoded ZIP PNGs and single-PNG byte equality. Not browser/GPU."
+}

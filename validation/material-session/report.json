@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-18",
+  "scope": "Project save checkpoint status and temporary A/B material comparison for five generators",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "bytes": 723801,
+    "sha256": "27c8b937fbc87f718794334d42088d64b8a3fb4b0c1e24c0ab2d406bfad3f40a"
+  },
+  "tests": {
+    "command": "npm test",
+    "exitCode": 0,
+    "tests": 114,
+    "pass": 114,
+    "fail": 0,
+    "durationMs": 53939.7929
+  },
+  "coverage": [
+    "Saved/opened checkpoint includes geometry/mapSettings/output, stable under key ordering, Undo/Redo and failures",
+    "Five generators: rejected reads/edits during reads and edits during a save request preserve accurate checkpoint",
+    "Only matching complete 256px five-map results may be captured; buffers, metadata and packing copied",
+    "A/B display uses selected maps, Normal convention and packing; edits choose B without restoring settings",
+    "Saving/exporting while A is displayed uses B; actual 256px Packed ZIP bytes verified",
+    "2D/3D static UI: initial/selected states, disabled capture, current-only action descriptions and unique IDs",
+    "Existing core bytes, Worker, JSON/PNG/ZIP, packing, map controls and GL adapter regressions"
+  ],
+  "limits": [
+    "Save status acknowledges JSON download request, not actual disk write completion",
+    "One temporary 256px comparison reference per generator; references/checkpoints are not serialized",
+    "Actual browser, narrow layout, keyboard/touch, downloads and GPU unverified after earlier URL policy denial",
+    "HTML convention latest/adoption status inaccessible; existing M1/M2 guidance used temporarily"
+  ]
+}

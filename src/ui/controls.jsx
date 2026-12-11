@@ -104,4 +104,4 @@ function ResetBtn({onClick,label}){
   return <button type="button" onClick={onClick} style={{width:"100%",padding:"4px",background:"transparent",border:`1px solid ${C.inputBorder}`,borderRadius:3,color:C.textDim,fontSize:13,fontFamily:FONT,cursor:"pointer",marginBottom:2,marginTop:2}}>{label||"초기화"}</button>;
 }
 
-export { Slider, Select, GroupedSelect, Toggle, SectionHeader, SeedInput, OutputButton, Tag, RampPreview, ResetBtn };
+export { NumericInput, Slider, Select, GroupedSelect, Toggle, SectionHeader, SeedInput, OutputButton, Tag, RampPreview, ResetBtn };

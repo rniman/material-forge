@@ -1,0 +1,70 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 1,
+  "kind": "project",
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "settings": {
+    "geometry": {
+      "noiseType": "grid",
+      "scale": 4,
+      "seed": 404,
+      "octaves": 4,
+      "lacunarity": 2,
+      "persistence": 0.5,
+      "useFbm": false,
+      "seamless": true,
+      "worleyOutput": "f1",
+      "distanceMetric": "euclidean",
+      "warpStrength": 2,
+      "warpIterations": 2,
+      "brightness": 0,
+      "contrast": 1,
+      "gamma": 1,
+      "useBlend": true,
+      "blendMode": "multiply",
+      "blendOpacity": 0.04,
+      "blend2Type": "value",
+      "blend2Scale": 12,
+      "blend2Seed": 405,
+      "patternMortar": 0.05,
+      "patternRowOffset": 0.5,
+      "patternAngle": 0,
+      "patternLineWidth": 0.055,
+      "patternSoftness": 0,
+      "patternEdgeWidth": 0.45,
+      "patternDotSize": 0.3,
+      "filterEnabled": true,
+      "filterBlurAmt": 1,
+      "filterSharpenAmt": 0,
+      "filterUseThreshold": false,
+      "filterThreshold": 0.5,
+      "filterPosterizeSteps": 0,
+      "invert": false
+    },
+    "mapSettings": {
+      "lowColor": "#575b5e",
+      "highColor": "#e3e0d6",
+      "roughness": 0.35,
+      "roughnessVariation": 0.02,
+      "roughnessScale": 12,
+      "roughnessHeightInfluence": -0.5,
+      "normalStrength": 2.5,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 1.8
+    },
+    "output": {
+      "name": "tile",
+      "resolution": 256,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ]
+    }
+  }
+}

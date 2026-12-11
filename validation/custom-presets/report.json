@@ -1,0 +1,263 @@
+{
+  "presetVersion": "mf-custom-examples-v1",
+  "node": "v22.15.0",
+  "size": 256,
+  "method": "Generate full recipes, restore JSON, compare all five maps and encoded ZIP PNGs. Gallery is Base Color/Normal/Roughness/AO. Not browser/GPU testing.",
+  "presets": [
+    {
+      "id": "stone",
+      "label": "Stone (돌)",
+      "description": "Worley와 Warp를 섞은 거친 돌 표면.",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "custom",
+        "generatorVersion": "mf-custom-maps-v1",
+        "geometryVersion": "nf-v4-stable",
+        "settings": {
+          "geometry": {
+            "noiseType": "worley",
+            "scale": 7,
+            "seed": 612,
+            "octaves": 3,
+            "lacunarity": 2,
+            "persistence": 0.45,
+            "useFbm": true,
+            "seamless": true,
+            "worleyOutput": "f2-f1",
+            "distanceMetric": "euclidean",
+            "warpStrength": 1.1,
+            "warpIterations": 2,
+            "brightness": 0.05,
+            "contrast": 1.5,
+            "gamma": 1.2,
+            "useBlend": true,
+            "blendMode": "lerp",
+            "blendOpacity": 0.22,
+            "blend2Type": "domainWarp",
+            "blend2Scale": 5,
+            "blend2Seed": 918,
+            "patternMortar": 0.05,
+            "patternRowOffset": 0.5,
+            "patternAngle": 0,
+            "patternLineWidth": 0.1,
+            "patternSoftness": 0,
+            "patternEdgeWidth": 0.45,
+            "patternDotSize": 0.3,
+            "filterEnabled": true,
+            "filterBlurAmt": 1,
+            "filterSharpenAmt": 0.3,
+            "filterUseThreshold": false,
+            "filterThreshold": 0.5,
+            "filterPosterizeSteps": 0,
+            "invert": false
+          },
+          "mapSettings": {
+            "lowColor": "#343c40",
+            "highColor": "#aaa998",
+            "roughness": 0.82,
+            "roughnessVariation": 0.14,
+            "roughnessScale": 18,
+            "roughnessHeightInfluence": -0.12,
+            "normalStrength": 3,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 2
+          },
+          "output": {
+            "name": "stone",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "rgbaSha256": {
+        "baseColor": "e0182eb053bc98e70ebe1e5fa037155b592acca3dbcf29ec71c25f2c951568f6",
+        "height": "66654fd6776d4ed7bcfebd141f469e484bde6eadb673bdc9490cbbbe435a1ca7",
+        "normal": "ef6420ff81a3175d1a6c73105ce960e39b3f89a4e40515aac96094382dafec07",
+        "roughness": "964648e3fdc70b19fbe58b46e14a6e433e4b24b55dfd595e7329928393d9576d",
+        "ao": "0e58005abcf95d9e1dd592825dea0fd86538d7bb9918338e5e4f55d539954fc9"
+      },
+      "zipBytes": 413829,
+      "restoredMapsMatch": true,
+      "zipPngsMatch": true
+    },
+    {
+      "id": "concrete",
+      "label": "Concrete (콘크리트)",
+      "description": "미세 노이즈를 섞은 회색 무광 표면.",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "custom",
+        "generatorVersion": "mf-custom-maps-v1",
+        "geometryVersion": "nf-v4-stable",
+        "settings": {
+          "geometry": {
+            "noiseType": "domainWarp",
+            "scale": 5.5,
+            "seed": 202,
+            "octaves": 4,
+            "lacunarity": 2,
+            "persistence": 0.5,
+            "useFbm": true,
+            "seamless": true,
+            "worleyOutput": "f1",
+            "distanceMetric": "euclidean",
+            "warpStrength": 0.65,
+            "warpIterations": 2,
+            "brightness": 0.02,
+            "contrast": 1.4,
+            "gamma": 1,
+            "useBlend": true,
+            "blendMode": "softLight",
+            "blendOpacity": 0.4,
+            "blend2Type": "value",
+            "blend2Scale": 36,
+            "blend2Seed": 960,
+            "patternMortar": 0.05,
+            "patternRowOffset": 0.5,
+            "patternAngle": 0,
+            "patternLineWidth": 0.1,
+            "patternSoftness": 0,
+            "patternEdgeWidth": 0.45,
+            "patternDotSize": 0.3,
+            "filterEnabled": true,
+            "filterBlurAmt": 0,
+            "filterSharpenAmt": 0.35,
+            "filterUseThreshold": false,
+            "filterThreshold": 0.5,
+            "filterPosterizeSteps": 0,
+            "invert": false
+          },
+          "mapSettings": {
+            "lowColor": "#76746f",
+            "highColor": "#b6b2a6",
+            "roughness": 0.9,
+            "roughnessVariation": 0.08,
+            "roughnessScale": 28,
+            "roughnessHeightInfluence": 0,
+            "normalStrength": 1.1,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 0.8
+          },
+          "output": {
+            "name": "concrete",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "rgbaSha256": {
+        "baseColor": "bd7236c90454d47cbd8524bc8578b180cd5f7d2b9d39646471163531d676d4f8",
+        "height": "76f05dfcf892bd71065d3db30697507497455e9357c0e71569b76dacdcc2e851",
+        "normal": "e09b5a6bb6187cbc4e9493bba497e1e16838a8f9be27973252663f6605a00d01",
+        "roughness": "856e940eb6a0d4e82bc4a5ecd9dbd30a8f8a8133b2ebc22a1b8462f37ea715cf",
+        "ao": "d771e200042a6aeb0f8670bf26828368285fb1866bdb589155b3d581e0356503"
+      },
+      "zipBytes": 348233,
+      "restoredMapsMatch": true,
+      "zipPngsMatch": true
+    },
+    {
+      "id": "tile",
+      "label": "Tile (타일)",
+      "description": "Grid 줄눈과 매끄러운 밝은 타일.",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "custom",
+        "generatorVersion": "mf-custom-maps-v1",
+        "geometryVersion": "nf-v4-stable",
+        "settings": {
+          "geometry": {
+            "noiseType": "grid",
+            "scale": 4,
+            "seed": 404,
+            "octaves": 4,
+            "lacunarity": 2,
+            "persistence": 0.5,
+            "useFbm": false,
+            "seamless": true,
+            "worleyOutput": "f1",
+            "distanceMetric": "euclidean",
+            "warpStrength": 2,
+            "warpIterations": 2,
+            "brightness": 0,
+            "contrast": 1,
+            "gamma": 1,
+            "useBlend": true,
+            "blendMode": "multiply",
+            "blendOpacity": 0.04,
+            "blend2Type": "value",
+            "blend2Scale": 12,
+            "blend2Seed": 405,
+            "patternMortar": 0.05,
+            "patternRowOffset": 0.5,
+            "patternAngle": 0,
+            "patternLineWidth": 0.055,
+            "patternSoftness": 0,
+            "patternEdgeWidth": 0.45,
+            "patternDotSize": 0.3,
+            "filterEnabled": true,
+            "filterBlurAmt": 1,
+            "filterSharpenAmt": 0,
+            "filterUseThreshold": false,
+            "filterThreshold": 0.5,
+            "filterPosterizeSteps": 0,
+            "invert": false
+          },
+          "mapSettings": {
+            "lowColor": "#575b5e",
+            "highColor": "#e3e0d6",
+            "roughness": 0.35,
+            "roughnessVariation": 0.02,
+            "roughnessScale": 12,
+            "roughnessHeightInfluence": -0.5,
+            "normalStrength": 2.5,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 1.8
+          },
+          "output": {
+            "name": "tile",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "rgbaSha256": {
+        "baseColor": "3c65d4e86e2cc3b19e5f32038083369dcf442f8d7e9d50623d288dc053849ae2",
+        "height": "f6ff3df4d3e6d5120361797a86d27661bcfbea5ff3aa24a00b383e6b0fa476bd",
+        "normal": "ec9aa68005e072198cae1e0807248f0e1f7c5a3bd77dd9ffe14454803650d823",
+        "roughness": "2aaf625ff17f0b2b09fe85070e747f8457b413b6706792a71e116ee2d6f47382",
+        "ao": "cc0c98635875be4dded011e6ea8b5dde6bdf86552ab7b751935634c1a56b0278"
+      },
+      "zipBytes": 64976,
+      "restoredMapsMatch": true,
+      "zipPngsMatch": true
+    }
+  ]
+}

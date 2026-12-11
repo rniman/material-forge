@@ -1,0 +1,92 @@
+{
+  "format": "material-forge-material-manifest",
+  "formatVersion": 2,
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "size": 256,
+  "maps": [
+    "baseColor",
+    "height",
+    "normal",
+    "roughness",
+    "ao",
+    "packed"
+  ],
+  "files": {
+    "baseColor": {
+      "filename": "material-forge-custom_baseColor_256x256_s42.png",
+      "colorSpace": "srgb",
+      "meaning": "artist-authored two-color height mask, no lighting/AO baked in",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "height": {
+      "filename": "material-forge-custom_height_256x256_s42.png",
+      "colorSpace": "linear",
+      "meaning": "normalized procedural height, not meters",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "normal": {
+      "filename": "material-forge-custom_normal_256x256_s42.png",
+      "colorSpace": "linear",
+      "meaning": "tangent-space normal",
+      "positiveX": "image-right",
+      "positiveY": "image-down",
+      "positiveZ": "out-of-surface",
+      "referenceSize": 256,
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "roughness": {
+      "filename": "material-forge-custom_roughness_256x256_s42.png",
+      "colorSpace": "linear",
+      "meaning": "authored roughness + independent seeded microvariation + explicit height influence",
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "ao": {
+      "filename": "material-forge-custom_ao_256x256_s42.png",
+      "colorSpace": "linear",
+      "meaning": "height-based occlusion estimate; 1=unoccluded",
+      "referenceSize": 256,
+      "channels": "RGBA8",
+      "alpha": 255
+    },
+    "packed": {
+      "filename": "material-forge-custom_packed_256x256_s42.png",
+      "colorSpace": "linear",
+      "meaning": "four independent scalar data channels; alpha is data, not transparency",
+      "packingVersion": 1,
+      "channelLayout": {
+        "r": {
+          "source": "height",
+          "invert": true
+        },
+        "g": {
+          "source": "normalG",
+          "invert": true,
+          "sourceNormalAxes": {
+            "positiveX": "image-right",
+            "positiveY": "image-down",
+            "positiveZ": "out-of-surface"
+          }
+        },
+        "b": {
+          "source": "const1",
+          "invert": true,
+          "constantValue": 0
+        },
+        "a": {
+          "source": "roughness",
+          "invert": true
+        }
+      },
+      "channels": "RGBA8",
+      "alpha": "data"
+    }
+  },
+  "metallic": 0,
+  "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+}

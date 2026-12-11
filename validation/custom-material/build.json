@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 637442,
+  "sha256": "ce6199417d52d3493ec26d5a9b5e60bd7e91a08d7fa029f186f6e816634313bd",
+  "buildCommand": "npm run build",
+  "buildSucceeded": true,
+  "tests": {
+    "command": "npm test",
+    "passed": 88,
+    "failed": 0,
+    "newCustomTests": 11,
+    "log": "unit-tests.tap"
+  },
+  "sampleCommand": "npm run verify:custom",
+  "independentCheck": "python tools/custom-material-verify.py",
+  "versions": {
+    "customMaps": "mf-custom-maps-v1",
+    "customGeometry": "nf-v4-stable",
+    "brickMapsUnchanged": "mf-brick-maps-v1",
+    "brickGeometryUnchanged": "mf-brick-v1"
+  },
+  "browserGpuInteractionVerified": false,
+  "limitation": "Existing local file URL security block respected; actual browser UI, GPU, file picker/download and offline execution remain unverified."
+}

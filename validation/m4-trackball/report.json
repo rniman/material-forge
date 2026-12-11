@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 608470,
+  "sha256": "87179b840340ca7b5c95611fbbafad62a1d1fa93cb8408c41f041dac27f51f8d",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 77,
+    "failed": 0,
+    "previewTests": 11
+  },
+  "rotation": "normalized quaternion trackball; no Euler conversion or angle limits; double-sided plane",
+  "verified": [
+    "full turn, pole crossing, inverted orientations, 625 plane orientation combinations fit camera",
+    "20000 mixed quaternion compositions: unit norm, orthonormal frame, inverse rotation",
+    "continuous sphere/hyperbola projection, screen-axis roll, opposite-vector stability",
+    "pointer and keyboard adapter cleanup/capture/reset",
+    "recording GL contract: double-sided plane, sphere culling, no repeat uploads, fixed light",
+    "existing Worker/output/build regressions"
+  ],
+  "browserGpuInteractionVerified": false,
+  "limitation": "Existing local file URL security block respected. Actual browser feel, pointer events and GPU rendering remain unverified."
+}

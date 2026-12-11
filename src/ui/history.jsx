@@ -3,8 +3,8 @@ import { createHistory, historyReducer } from '../settings/history.js';
 
 export const HistoryGesture = createContext({ begin() {}, end() {} });
 
-export function useSettingsHistory(defaults) {
-  const [state, dispatch] = useReducer(historyReducer, defaults, createHistory);
+export function useSettingsHistory(defaults, validate, equalPresent) {
+  const [state, dispatch] = useReducer((state, action) => historyReducer(state, action, validate, equalPresent), defaults, settings => createHistory(settings, validate));
   const gesture = useRef(null);
   const eventGroup = useRef(null);
   const [interacting,setInteracting]=useState(false);

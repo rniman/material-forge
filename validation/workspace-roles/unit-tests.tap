@@ -1,0 +1,572 @@
+
+> material-forge@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: Brick map contract validates colors, ranges, zero strengths and normal convention
+ok 1 - Brick map contract validates colors, ranges, zero strengths and normal convention
+  ---
+  duration_ms: 4.6117
+  type: 'test'
+  ...
+# Subtest: Brick material returns five opaque RGBA8 maps and keeps v1 fields unchanged
+ok 2 - Brick material returns five opaque RGBA8 maps and keeps v1 fields unchanged
+  ---
+  duration_ms: 143.6364
+  type: 'test'
+  ...
+# Subtest: Brick map v1 default five-map bytes retain their versioned reference
+ok 3 - Brick map v1 default five-map bytes retain their versioned reference
+  ---
+  duration_ms: 335.433
+  type: 'test'
+  ...
+# Subtest: Base Color and Roughness follow the shared brick/mortar coverage, including linear color blending
+ok 4 - Base Color and Roughness follow the shared brick/mortar coverage, including linear color blending
+  ---
+  duration_ms: 28.8737
+  type: 'test'
+  ...
+# Subtest: Color/Roughness are independent of height amplitude, AO and Normal settings; zero controls are neutral
+ok 5 - Color/Roughness are independent of height amplitude, AO and Normal settings; zero controls are neutral
+  ---
+  duration_ms: 106.7203
+  type: 'test'
+  ...
+# Subtest: Damage produces co-located exposed clay and roughness changes on remaining brick faces
+ok 6 - Damage produces co-located exposed clay and roughness changes on remaining brick faces
+  ---
+  duration_ms: 195.8164
+  type: 'test'
+  ...
+# Subtest: Normal convention uses image-up/down Y explicitly and preserves legacy default orientation
+ok 7 - Normal convention uses image-up/down Y explicitly and preserves legacy default orientation
+  ---
+  duration_ms: 132.1244
+  type: 'test'
+  ...
+# Subtest: Brick map settings roundtrip and extreme inputs produce deterministic finite byte maps
+ok 8 - Brick map settings roundtrip and extreme inputs produce deterministic finite byte maps
+  ---
+  duration_ms: 57.5514
+  type: 'test'
+  ...
+# Subtest: Five material maps preserve identical UV bytes at 256/512 and wrap derived neighborhoods
+ok 9 - Five material maps preserve identical UV bytes at 256/512 and wrap derived neighborhoods
+  ---
+  duration_ms: 1220.7958
+  type: 'test'
+  ...
+# Subtest: Brick project is a strict versioned full document, distinct from texture JSON; omitted settings use defaults
+ok 10 - Brick project is a strict versioned full document, distinct from texture JSON; omitted settings use defaults
+  ---
+  duration_ms: 15.4891
+  type: 'test'
+  ...
+# Subtest: Project restore reproduces all five maps, includes output metadata and remains one undoable replacement
+ok 11 - Project restore reproduces all five maps, includes output metadata and remains one undoable replacement
+  ---
+  duration_ms: 187.4782
+  type: 'test'
+  ...
+# Subtest: Project file reads reject size/read/parse failures; JSON download validates and cleans up on browser errors
+ok 12 - Project file reads reject size/read/parse failures; JSON download validates and cleans up on browser errors
+  ---
+  duration_ms: 2.9455
+  type: 'test'
+  ...
+# Subtest: Material PNG exports each selected map from project settings as exact opaque RGBA at output resolution
+ok 13 - Material PNG exports each selected map from project settings as exact opaque RGBA at output resolution
+  ---
+  duration_ms: 2412.5861
+  type: 'test'
+  ...
+# Subtest: ZIP contains selected exact PNGs, restorable project, explicit color/normal metadata and an immutable start snapshot
+ok 14 - ZIP contains selected exact PNGs, restorable project, explicit color/normal metadata and an immutable start snapshot
+  ---
+  duration_ms: 1329.5195
+  type: 'test'
+  ...
+# Subtest: Export validation rejects empty ZIP, invalid map and incompatible project before any generation progress
+ok 15 - Export validation rejects empty ZIP, invalid map and incompatible project before any generation progress
+  ---
+  duration_ms: 0.9429
+  type: 'test'
+  ...
+# Subtest: File session prevents read races, edits during read and late restoration after disposal
+ok 16 - File session prevents read races, edits during read and late restoration after disposal
+  ---
+  duration_ms: 1.5901
+  type: 'test'
+  ...
+# Subtest: File session keeps export/retry snapshots, surfaces download failure, cancels and ignores late results
+ok 17 - File session keeps export/retry snapshots, surfaces download failure, cancels and ignores late results
+  ---
+  duration_ms: 1.125
+  type: 'test'
+  ...
+# Subtest: Bundled export Worker produces PNG/ZIP, cancels high-resolution work and recovers without affecting preview
+ok 18 - Bundled export Worker produces PNG/ZIP, cancels high-resolution work and recovers without affecting preview
+  ---
+  duration_ms: 1334.6037
+  type: 'test'
+  ...
+# Subtest: Material PNG output supports 256/512/1024/2048 dimensions, full RGBA and stable UV height values
+ok 19 - Material PNG output supports 256/512/1024/2048 dimensions, full RGBA and stable UV height values
+  ---
+  duration_ms: 8410.2166
+  type: 'test'
+  ...
+# Subtest: Material preview transfers five exact core maps, retains no fields and obeys the shared cache limit
+ok 20 - Material preview transfers five exact core maps, retains no fields and obeys the shared cache limit
+  ---
+  duration_ms: 623.2722
+  type: 'test'
+  ...
+# Subtest: Material cache invalidates geometry, map attributes, normal convention and preview size
+ok 21 - Material cache invalidates geometry, map attributes, normal convention and preview size
+  ---
+  duration_ms: 442.3563
+  type: 'test'
+  ...
+# Subtest: Worker material boundary rejects bad contracts/resolutions without changing old texture jobs
+ok 22 - Worker material boundary rejects bad contracts/resolutions without changing old texture jobs
+  ---
+  duration_ms: 8.0237
+  type: 'test'
+  ...
+# Subtest: Material history groups nested controls, validates edits, preserves redo on no-op and restores both groups
+ok 23 - Material history groups nested controls, validates edits, preserves redo on no-op and restores both groups
+  ---
+  duration_ms: 1.5789
+  type: 'test'
+  ...
+# Subtest: Bundled material Worker reuses transferred cache, cancels active work and returns only the latest request
+ok 24 - Bundled material Worker reuses transferred cache, cancels active work and returns only the latest request
+  ---
+  duration_ms: 2259.3175
+  type: 'test'
+  ...
+# Subtest: Material and mode UI statically render named inputs, five maps, hidden inactive workspace and independent IDs
+ok 25 - Material and mode UI statically render named inputs, five maps, hidden inactive workspace and independent IDs
+  ---
+  duration_ms: 262.3961
+  type: 'test'
+  ...
+# Subtest: Brick contract validates defaults, explicit zeros, unknown fields and invalid values without mutating input
+ok 26 - Brick contract validates defaults, explicit zeros, unknown fields and invalid values without mutating input
+  ---
+  duration_ms: 4.4143
+  type: 'test'
+  ...
+# Subtest: Brick seed domains, JSON settings and sampling order preserve deterministic fields
+ok 27 - Brick seed domains, JSON settings and sampling order preserve deterministic fields
+  ---
+  duration_ms: 66.0701
+  type: 'test'
+  ...
+# Subtest: Brick v1 default 256px fields retain their reference bytes
+ok 28 - Brick v1 default 256px fields retain their reference bytes
+  ---
+  duration_ms: 144.2217
+  type: 'test'
+  ...
+# Subtest: Brick geometry has equal-width mortar, half-brick bond, stable IDs and controllable bevel/depth
+ok 29 - Brick geometry has equal-width mortar, half-brick bond, stable IDs and controllable bevel/depth
+  ---
+  duration_ms: 12.6876
+  type: 'test'
+  ...
+# Subtest: Brick fields stay finite, normalized and aligned across representative seeds and parameter extremes
+ok 30 - Brick fields stay finite, normalized and aligned across representative seeds and parameter extremes
+  ---
+  duration_ms: 268.5122
+  type: 'test'
+  ...
+# Subtest: Brick repetition matches integer UV shifts and boundary neighborhoods without copy blending
+ok 31 - Brick repetition matches integer UV shifts and boundary neighborhoods without copy blending
+  ---
+  duration_ms: 12.7206
+  type: 'test'
+  ...
+# Subtest: Brick resolution changes retain the same UV fields in draft and output grids
+ok 32 - Brick resolution changes retain the same UV fields in draft and output grids
+  ---
+  duration_ms: 542.7768
+  type: 'test'
+  ...
+# Subtest: Single HTML embeds runtime, parses as classic JS and builds reproducibly
+ok 33 - Single HTML embeds runtime, parses as classic JS and builds reproducibly
+  ---
+  duration_ms: 2061.7139
+  type: 'test'
+  ...
+# Subtest: Static React render covers normal, advanced controls and legacy preset labels
+ok 34 - Static React render covers normal, advanced controls and legacy preset labels
+  ---
+  duration_ms: 321.8771
+  type: 'test'
+  ...
+# Subtest: Custom settings and projects validate every group, version, size and material boundary
+ok 35 - Custom settings and projects validate every group, version, size and material boundary
+  ---
+  duration_ms: 16.1611
+  type: 'test'
+  ...
+# Subtest: All 21 sources and eight blend modes reuse the stable texture Height pipeline deterministically
+ok 36 - All 21 sources and eight blend modes reuse the stable texture Height pipeline deterministically
+  ---
+  duration_ms: 823.8476
+  type: 'test'
+  ...
+# Subtest: Custom color is linear blended while roughness stays independent unless the author enables height influence
+ok 37 - Custom color is linear blended while roughness stays independent unless the author enables height influence
+  ---
+  duration_ms: 72.7118
+  type: 'test'
+  ...
+# Subtest: Custom Normal and AO derive from the same unquantized final Height, including filters, inversion and border choice
+ok 38 - Custom Normal and AO derive from the same unquantized final Height, including filters, inversion and border choice
+  ---
+  duration_ms: 2811.7237
+  type: 'test'
+  ...
+# Subtest: Custom project full restore reproduces five maps and participates in grouped history with undo and no-op preservation
+ok 39 - Custom project full restore reproduces five maps and participates in grouped history with undo and no-op preservation
+  ---
+  duration_ms: 118.8548
+  type: 'test'
+  ...
+# Subtest: Custom preview cache is separated from brick, invalidates source/map changes and preserves transferred copies
+ok 40 - Custom preview cache is separated from brick, invalidates source/map changes and preserves transferred copies
+  ---
+  duration_ms: 268.6274
+  type: 'test'
+  ...
+# Subtest: Custom PNG/ZIP preserve exact raw maps, selected maps, frozen project and material metadata
+ok 41 - Custom PNG/ZIP preserve exact raw maps, selected maps, frozen project and material metadata
+  ---
+  duration_ms: 3803.1787
+  type: 'test'
+  ...
+# Subtest: Custom file session adapter restores, preserves edits on read races, retries the same snapshot and cleans JSON downloads
+ok 42 - Custom file session adapter restores, preserves edits on read races, retries the same snapshot and cleans JSON downloads
+  ---
+  duration_ms: 2.3822
+  type: 'test'
+  ...
+# Subtest: Bundled custom Worker transfers maps, exports ZIP and recovers after cancelling a high-resolution job
+ok 43 - Bundled custom Worker transfers maps, exports ZIP and recovers after cancelling a high-resolution job
+  ---
+  duration_ms: 1572.8605
+  type: 'test'
+  ...
+# Subtest: Custom output supports all four resolutions with five opaque maps and consistent shared UV samples
+ok 44 - Custom output supports all four resolutions with five opaque maps and consistent shared UV samples
+  ---
+  duration_ms: 5372.333
+  type: 'test'
+  ...
+# Subtest: Custom workspace renders shared 2D/3D, independent source controls, project/output and accessible names
+ok 45 - Custom workspace renders shared 2D/3D, independent source controls, project/output and accessible names
+  ---
+  duration_ms: 95.2984
+  type: 'test'
+  ...
+# Subtest: Custom examples define three distinct complete immutable recipes using existing sources
+ok 46 - Custom examples define three distinct complete immutable recipes using existing sources
+  ---
+  duration_ms: 841.7295
+  type: 'test'
+  ...
+# Subtest: Example application resets stale recipe fields, preserves all output choices and is one undoable action
+ok 47 - Example application resets stale recipe fields, preserves all output choices and is one undoable action
+  ---
+  duration_ms: 24.8049
+  type: 'test'
+  ...
+# Subtest: Every example survives project restore and ZIP export without a preset registry or preset id in the file
+ok 48 - Every example survives project restore and ZIP export without a preset registry or preset id in the file
+  ---
+  duration_ms: 3620.6821
+  type: 'test'
+  ...
+# Subtest: Five M0 recipes restored through JSON/history preserve 25 reference map hashes at 256px
+ok 49 - Five M0 recipes restored through JSON/history preserve 25 reference map hashes at 256px
+  ---
+  duration_ms: 7020.0225
+  type: 'test'
+  ...
+# Subtest: History groups a drag and multi-field event; undo, redo, branching, no-op and limit
+ok 50 - History groups a drag and multi-field event; undo, redo, branching, no-op and limit
+  ---
+  duration_ms: 6.9338
+  type: 'test'
+  ...
+# Subtest: JSON file roundtrip restores pixels; partial preset keeps omitted values; failures are atomic
+ok 51 - JSON file roundtrip restores pixels; partial preset keeps omitted values; failures are atomic
+  ---
+  duration_ms: 15.2527
+  type: 'test'
+  ...
+# Subtest: Legacy storage preserves entries and key, surfaces corrupt storage and quota failures
+ok 52 - Legacy storage preserves entries and key, surfaces corrupt storage and quota failures
+  ---
+  duration_ms: 0.6195
+  type: 'test'
+  ...
+# Subtest: Numeric entry rejects empty, nonfinite, out of range and fractional integer values
+ok 53 - Numeric entry rejects empty, nonfinite, out of range and fractional integer values
+  ---
+  duration_ms: 0.4271
+  type: 'test'
+  ...
+# Subtest: JSON download builds versioned UTF-8 blob and releases URL even when click fails (mock DOM)
+ok 54 - JSON download builds versioned UTF-8 blob and releases URL even when click fails (mock DOM)
+  ---
+  duration_ms: 1.3527
+  type: 'test'
+  ...
+# Subtest: Cached render matches uncached sources, maps, blend/filter/RGBA/inversion and Packed
+ok 55 - Cached render matches uncached sources, maps, blend/filter/RGBA/inversion and Packed
+  ---
+  duration_ms: 1082.6662
+  type: 'test'
+  ...
+# Subtest: Cache reuses height across maps, invalidates source/filter/size/strength and obeys byte limit
+ok 56 - Cache reuses height across maps, invalidates source/filter/size/strength and obeys byte limit
+  ---
+  duration_ms: 9.2011
+  type: 'test'
+  ...
+# Subtest: ZIP contains selected PNGs, snapshot project, explicit channels; PNG preserves full RGBA/inversion
+ok 57 - ZIP contains selected PNGs, snapshot project, explicit channels; PNG preserves full RGBA/inversion
+  ---
+  duration_ms: 1328.6031
+  type: 'test'
+  ...
+# Subtest: PNG encoder preserves 256/512/1024/2048 dimensions and alpha with independent zlib decoder
+ok 58 - PNG encoder preserves 256/512/1024/2048 dimensions and alpha with independent zlib decoder
+  ---
+  duration_ms: 2478.8098
+  type: 'test'
+  ...
+# Subtest: Channel inspection keeps source pixels and makes alpha inspection opaque
+ok 59 - Channel inspection keeps source pixels and makes alpha inspection opaque
+  ---
+  duration_ms: 1.1833
+  type: 'test'
+  ...
+# Subtest: Examples, embedded thumbnails and saved projects derive from the same settings
+ok 60 - Examples, embedded thumbnails and saved projects derive from the same settings
+  ---
+  duration_ms: 676.4257
+  type: 'test'
+  ...
+# Subtest: Bundled Worker runs in actual Node threads: transfer copy, cancel heavy work, retry and errors
+ok 61 - Bundled Worker runs in actual Node threads: transfer copy, cancel heavy work, retry and errors
+  ---
+  duration_ms: 354.9368
+  type: 'test'
+  ...
+# Subtest: Worker client ignores late results, times out, propagates startup failures and retries
+ok 62 - Worker client ignores late results, times out, propagates startup failures and retries
+  ---
+  duration_ms: 59.4924
+  type: 'test'
+  ...
+# Subtest: Map selections leave color ramp/packed and reset only their own group
+ok 63 - Map selections leave color ramp/packed and reset only their own group
+  ---
+  duration_ms: 1.4369
+  type: 'test'
+  ...
+# Subtest: Height selection after Color Ramp generates the original grayscale output
+ok 64 - Height selection after Color Ramp generates the original grayscale output
+  ---
+  duration_ms: 7.9202
+  type: 'test'
+  ...
+# Subtest: Unified material screen selects either generator with complete controls, unique IDs and one top-level material entry
+ok 65 - Unified material screen selects either generator with complete controls, unique IDs and one top-level material entry
+  ---
+  duration_ms: 927.5893
+  type: 'test'
+  ...
+# Subtest: Generator-specific histories, full brick parameters and existing v1 files preserve exact core maps
+ok 66 - Generator-specific histories, full brick parameters and existing v1 files preserve exact core maps
+  ---
+  duration_ms: 380.8166
+  type: 'test'
+  ...
+# Subtest: Quaternion rotation passes through poles and full turns, preserving tangent frames and plane framing
+ok 67 - Quaternion rotation passes through poles and full turns, preserving tangent frames and plane framing
+  ---
+  duration_ms: 61.0729
+  type: 'test'
+  ...
+# Subtest: Quaternion composition stays orthonormal after long mixed drags and rejects malformed orientations
+ok 68 - Quaternion composition stays orthonormal after long mixed drags and rejects malformed orientations
+  ---
+  duration_ms: 134.4282
+  type: 'test'
+  ...
+# Subtest: Trackball projection is continuous at its rim and supports roll, outside capture and opposite vectors
+ok 69 - Trackball projection is continuous at its rim and supports roll, outside capture and opposite vectors
+  ---
+  duration_ms: 0.6806
+  type: 'test'
+  ...
+# Subtest: Rotation pointer capture supports mouse/touch, keyboard, cancellation and complete listener cleanup
+ok 70 - Rotation pointer capture supports mouse/touch, keyboard, cancellation and complete listener cleanup
+  ---
+  duration_ms: 1.5714
+  type: 'test'
+  ...
+# Subtest: Preview view limits, normalized light directions and camera projection remain finite at extremes
+ok 71 - Preview view limits, normalized light directions and camera projection remain finite at extremes
+  ---
+  duration_ms: 48.5752
+  type: 'test'
+  ...
+# Subtest: Plane and sphere have outward triangles, image-right tangents, image-up bitangents and closed sphere seam
+ok 72 - Plane and sphere have outward triangles, image-right tangents, image-up bitangents and closed sphere seam
+  ---
+  duration_ms: 94.0154
+  type: 'test'
+  ...
+# Subtest: Wrapped RGBA padding preserves every texel and bilinear boundary neighborhoods for 96/256px maps
+ok 73 - Wrapped RGBA padding preserves every texel and bilinear boundary neighborhoods for 96/256px maps
+  ---
+  duration_ms: 229.996
+  type: 'test'
+  ...
+# Subtest: Both exported Normal Y conventions reconstruct the same surface directions under the preview light
+ok 74 - Both exported Normal Y conventions reconstruct the same surface directions under the preview light
+  ---
+  duration_ms: 265.4409
+  type: 'test'
+  ...
+# Subtest: Renderer uploads all four maps once, updates view without uploads, honors snapshot normal convention and frees resources
+ok 75 - Renderer uploads all four maps once, updates view without uploads, honors snapshot normal convention and frees resources
+  ---
+  duration_ms: 479.5228
+  type: 'test'
+  ...
+# Subtest: Renderer failures expose diagnostics, clean partial allocations and recover by creating a fresh context renderer
+ok 76 - Renderer failures expose diagnostics, clean partial allocations and recover by creating a fresh context renderer
+  ---
+  duration_ms: 75.9384
+  type: 'test'
+  ...
+# Subtest: Both view modes render accessible controls, separate 2D controls and explain raw map exports
+ok 77 - Both view modes render accessible controls, separate 2D controls and explain raw map exports
+  ---
+  duration_ms: 699.8618
+  type: 'test'
+  ...
+# Subtest: Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+ok 78 - Extracted PNG helpers preserve filenames, dimensions, pixel routing and callbacks (mock DOM)
+  ---
+  duration_ms: 37.1109
+  type: 'test'
+  ...
+# Subtest: PNG encoding, canvas and asynchronous download failures reject instead of hanging (mock DOM)
+ok 79 - PNG encoding, canvas and asynchronous download failures reject instead of hanging (mock DOM)
+  ---
+  duration_ms: 2.9703
+  type: 'test'
+  ...
+# Subtest: Returning a drag to its starting value preserves capped undo and redo across continued dragging
+ok 80 - Returning a drag to its starting value preserves capped undo and redo across continued dragging
+  ---
+  duration_ms: 8.366
+  type: 'test'
+  ...
+# Subtest: JSON download releases object URLs when element creation, attachment, click or removal fails
+ok 81 - JSON download releases object URLs when element creation, attachment, click or removal fails
+  ---
+  duration_ms: 9.5769
+  type: 'test'
+  ...
+# Subtest: Worker progress consumer failure rejects promptly and allows the next request
+ok 82 - Worker progress consumer failure rejects promptly and allows the next request
+  ---
+  duration_ms: 1.1743
+  type: 'test'
+  ...
+# Subtest: Every saved field has a rule; defaults and all built-in presets are valid
+ok 83 - Every saved field has a rule; defaults and all built-in presets are valid
+  ---
+  duration_ms: 2.6601
+  type: 'test'
+  ...
+# Subtest: Project restore resets omitted fields, preserves complete settings and pixels
+ok 84 - Project restore resets omitted fields, preserves complete settings and pixels
+  ---
+  duration_ms: 50.0973
+  type: 'test'
+  ...
+# Subtest: Legacy preset conversion is explicit, partial and keeps storage identity
+ok 85 - Legacy preset conversion is explicit, partial and keeps storage identity
+  ---
+  duration_ms: 0.7324
+  type: 'test'
+  ...
+# Subtest: Malformed values and documents are rejected before applying any state
+ok 86 - Malformed values and documents are rejected before applying any state
+  ---
+  duration_ms: 2.8625
+  type: 'test'
+  ...
+# Subtest: All existing source branches load without DOM/React and produce finite heights
+ok 87 - All existing source branches load without DOM/React and produce finite heights
+  ---
+  duration_ms: 230.6189
+  type: 'test'
+  ...
+# Subtest: Source controls match generator inputs across every source and layer
+ok 88 - Source controls match generator inputs across every source and layer
+  ---
+  duration_ms: 555.6867
+  type: 'test'
+  ...
+# Subtest: Generator versions roundtrip, reject conflicting mode, and preserve old sparse presets
+ok 89 - Generator versions roundtrip, reject conflicting mode, and preserve old sparse presets
+  ---
+  duration_ms: 40.4756
+  type: 'test'
+  ...
+# Subtest: Stable Packed constants cover all RGBA channels and inversion; legacy bytes remain intact
+ok 90 - Stable Packed constants cover all RGBA channels and inversion; legacy bytes remain intact
+  ---
+  duration_ms: 7.782
+  type: 'test'
+  ...
+# Subtest: Stable Packed normal components preserve exact single-map bytes, including zero strength and inversion
+ok 91 - Stable Packed normal components preserve exact single-map bytes, including zero strength and inversion
+  ---
+  duration_ms: 101.7031
+  type: 'test'
+  ...
+# Subtest: Stable source periodicity covers 21 sources, fractional scales, rotation and noninteger octaves
+ok 92 - Stable source periodicity covers 21 sources, fractional scales, rotation and noninteger octaves
+  ---
+  duration_ms: 27.2313
+  type: 'test'
+  ...
+# Subtest: Stable UV kernels preserve sampled 256/512 map bytes with blend, blur and sharpen
+ok 93 - Stable UV kernels preserve sampled 256/512 map bytes with blend, blur and sharpen
+  ---
+  duration_ms: 4312.6892
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15542.3662

@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 644224,
+  "sha256": "306a7ca93356cb15fdcceaddbbb89575e03f1a71d310096d2e859fd10e429f5e",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 93,
+    "failed": 0,
+    "newIntegrationTests": 2
+  },
+  "ui": "Custom Material entry with Procedural/Brick generator selection; Advanced Texture retained",
+  "preserved": [
+    "brick/custom core versions and map hashes",
+    "all dedicated brick controls",
+    "generator-specific state/history/output/view instances",
+    "existing v1 files and distinct Seed ranges"
+  ],
+  "filePolicy": "Save/open the selected generator only; no format migration or automatic cross-generator conversion",
+  "browserGpuInteractionVerified": false,
+  "limitation": "Existing local file URL security block respected. Actual browser selection transitions, layout, keyboard, GPU and downloads remain unverified."
+}

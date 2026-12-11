@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: Packing schema validates complete versioned channels, rejects malformed values and detaches input
+ok 1 - Packing schema validates complete versioned channels, rejects malformed values and detaches input
+  ---
+  duration_ms: 2.2206
+  type: 'test'
+  ...
+# Subtest: Packing copies exact source bytes and every constant/component/inversion including alpha without mutating inputs
+ok 2 - Packing copies exact source bytes and every constant/component/inversion including alpha without mutating inputs
+  ---
+  duration_ms: 1.1352
+  type: 'test'
+  ...
+# Subtest: Packed RGB and RGBA inspection ignores alpha transparency while retaining raw data and inspecting A as grayscale
+ok 3 - Packed RGB and RGBA inspection ignores alpha transparency while retaining raw data and inspecting A as grayscale
+  ---
+  duration_ms: 0.3525
+  type: 'test'
+  ...
+# Subtest: All material v2 documents restore packing with Undo/Redo and read old v1 files without changing generator maps
+ok 4 - All material v2 documents restore packing with Undo/Redo and read old v1 files without changing generator maps
+  ---
+  duration_ms: 618.9069
+  type: 'test'
+  ...
+# Subtest: All five types export exact ORM/HDRP/custom packed PNGs and ZIP manifests with variable alpha and normal conventions
+ok 5 - All five types export exact ORM/HDRP/custom packed PNGs and ZIP manifests with variable alpha and normal conventions
+  ---
+  duration_ms: 11261.8386
+  type: 'test'
+  ...
+# Subtest: Packed-only PNG and ZIP preserve RGBA and stable UV values at 256/512/1024/2048 without preview alpha substitution
+ok 6 - Packed-only PNG and ZIP preserve RGBA and stable UV values at 256/512/1024/2048 without preview alpha substitution
+  ---
+  duration_ms: 8617.9573
+  type: 'test'
+  ...
+# Subtest: Packed file sessions snapshot channels, accept packed PNG, reject malformed restore and retry original settings
+ok 7 - Packed file sessions snapshot channels, accept packed PNG, reject malformed restore and retry original settings
+  ---
+  duration_ms: 764.3206
+  type: 'test'
+  ...
+# Subtest: Bundled material Workers transfer packed PNGs/ZIPs for every generator and remain usable after cancellation
+ok 8 - Bundled material Workers transfer packed PNGs/ZIPs for every generator and remain usable after cancellation
+  ---
+  duration_ms: 2546.2818
+  type: 'test'
+  ...
+# Subtest: Five material UIs expose presets, labeled channel sources/inversion, packed preview inspection and PNG/ZIP controls
+ok 9 - Five material UIs expose presets, labeled channel sources/inversion, packed preview inspection and PNG/ZIP controls
+  ---
+  duration_ms: 196.0758
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24302.4556

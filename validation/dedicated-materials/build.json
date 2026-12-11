@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 679364,
+  "sha256": "15ce50d2ec218bb60e293cad7f05ad20ffd8cb02350bbc5ee6ff523a65c47bd8",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 101,
+    "failed": 0,
+    "newDedicatedTests": 8
+  },
+  "samples": "npm run verify:surfaces; python tools/surface-material-verify.py: success",
+  "materialTypes": [
+    "brick",
+    "stone",
+    "concrete",
+    "tile",
+    "custom"
+  ],
+  "defaultMaterial": "brick",
+  "preserved": [
+    "brick/custom generator and file versions and byte baselines",
+    "nf_presets",
+    "texture tool",
+    "per-generator histories, file sessions, exports and view states"
+  ],
+  "browserGpuVerified": false,
+  "limitation": "Existing local file URL block respected. Actual browser layout, keyboard/touch, GPU, downloads and offline operation remain unverified."
+}

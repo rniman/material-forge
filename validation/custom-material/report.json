@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-10-17T08:23:41.221Z",
+  "node": "v22.15.0",
+  "document": {
+    "format": "material-forge-material",
+    "formatVersion": 1,
+    "kind": "project",
+    "material": "custom",
+    "generatorVersion": "mf-custom-maps-v1",
+    "geometryVersion": "nf-v4-stable",
+    "settings": {
+      "geometry": {
+        "noiseType": "stripes",
+        "scale": 5,
+        "seed": -73,
+        "octaves": 4,
+        "lacunarity": 2,
+        "persistence": 0.5,
+        "useFbm": true,
+        "seamless": true,
+        "worleyOutput": "f1",
+        "distanceMetric": "euclidean",
+        "warpStrength": 2,
+        "warpIterations": 2,
+        "brightness": 0,
+        "contrast": 1,
+        "gamma": 1,
+        "useBlend": true,
+        "blendMode": "multiply",
+        "blendOpacity": 0.65,
+        "blend2Type": "worley",
+        "blend2Scale": 12,
+        "blend2Seed": 777,
+        "patternMortar": 0.05,
+        "patternRowOffset": 0.5,
+        "patternAngle": 35,
+        "patternLineWidth": 0.1,
+        "patternSoftness": 0,
+        "patternEdgeWidth": 0.45,
+        "patternDotSize": 0.3,
+        "filterEnabled": true,
+        "filterBlurAmt": 1,
+        "filterSharpenAmt": 0,
+        "filterUseThreshold": false,
+        "filterThreshold": 0.5,
+        "filterPosterizeSteps": 0,
+        "invert": false
+      },
+      "mapSettings": {
+        "lowColor": "#333a48",
+        "highColor": "#b9a589",
+        "roughness": 0.72,
+        "roughnessVariation": 0.35,
+        "roughnessScale": 8,
+        "roughnessHeightInfluence": -0.15,
+        "normalStrength": 4,
+        "normalY": "up",
+        "aoRadius": 4,
+        "aoIntensity": 1.5
+      },
+      "output": {
+        "name": "custom-sample",
+        "resolution": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ]
+      }
+    }
+  },
+  "maps": [
+    {
+      "map": "baseColor",
+      "size": 256,
+      "rgbaSha256": "c9834c8b2ff1f59bb8a79b18c16c5513a26efcf926a725241a7fcc690e2e72b7",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "height",
+      "size": 256,
+      "rgbaSha256": "dadcda0882fe0490f1da0e567db7096cdae667ea5908c2e3255668323d6dc6e8",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "normal",
+      "size": 256,
+      "rgbaSha256": "874cf1c4f0e0caf57f3c9cfeb6104d49562269c4fc71f1d44bc051cd4aa43b57",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "roughness",
+      "size": 256,
+      "rgbaSha256": "43825f9a112ad75ea50f7e7a5d629025b72df069c8d9cf2676e214ff41eb5b8e",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    },
+    {
+      "map": "ao",
+      "size": 256,
+      "rgbaSha256": "89844466bc872e4945af9a40bbbe70b40c54c816308e38ffdbd9323807f94d7d",
+      "restoredPixelsMatch": true,
+      "singleMatchesZip": true
+    }
+  ],
+  "progress": [
+    {
+      "stage": "커스텀 · 맵 5종 계산",
+      "done": 0,
+      "total": 7
+    },
+    {
+      "stage": "baseColor PNG 인코딩",
+      "done": 1,
+      "total": 7
+    },
+    {
+      "stage": "height PNG 인코딩",
+      "done": 2,
+      "total": 7
+    },
+    {
+      "stage": "normal PNG 인코딩",
+      "done": 3,
+      "total": 7
+    },
+    {
+      "stage": "roughness PNG 인코딩",
+      "done": 4,
+      "total": 7
+    },
+    {
+      "stage": "ao PNG 인코딩",
+      "done": 5,
+      "total": 7
+    },
+    {
+      "stage": "ZIP 묶기",
+      "done": 6,
+      "total": 7
+    },
+    {
+      "stage": "ZIP 준비 완료",
+      "done": 7,
+      "total": 7
+    }
+  ],
+  "zip": {
+    "bytes": 413422,
+    "sha256": "8ce05718de1a364995f98dcfe0d30fc7ed905b47b48c61b5d177e1a839a3834b",
+    "entries": [
+      "custom-sample_baseColor_256x256_s-73.png",
+      "custom-sample_height_256x256_s-73.png",
+      "custom-sample_normal_256x256_s-73.png",
+      "custom-sample_roughness_256x256_s-73.png",
+      "custom-sample_ao_256x256_s-73.png",
+      "project.json",
+      "manifest.json"
+    ]
+  },
+  "method": "Generate ZIP, restore JSON and compare five independently decoded PNGs against the core. Compare single PNG bytes. Not a browser/GPU/download test."
+}

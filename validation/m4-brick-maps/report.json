@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-10-17T02:56:28.350Z",
+  "environment": {
+    "node": "v22.15.0",
+    "os": "win32 10.0.26200",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor             "
+  },
+  "generatorVersion": "mf-brick-maps-v1",
+  "geometryVersion": "mf-brick-v1",
+  "settings": {
+    "seed": 42,
+    "columns": 4,
+    "rows": 8,
+    "mortarWidth": 0.08,
+    "mortarDepth": 0.65,
+    "bevelWidth": 0.06,
+    "heightVariation": 0.3,
+    "surfaceRelief": 0.35,
+    "damage": 0.25
+  },
+  "mapSettings": {
+    "brickColor": "#a8543b",
+    "mortarColor": "#aaa394",
+    "damageColor": "#c37f57",
+    "colorVariation": 0.18,
+    "roughness": 0.72,
+    "mortarRoughness": 0.9,
+    "roughnessVariation": 0.12,
+    "damageRoughness": 0.08,
+    "normalStrength": 4,
+    "normalY": "up",
+    "aoRadius": 4,
+    "aoIntensity": 1.5
+  },
+  "seeds": {
+    "height": 1560899228,
+    "surface": 2696705553,
+    "micro": 1317539367,
+    "damage": 3887390675,
+    "color": 1939562955,
+    "roughness": 2417994763
+  },
+  "mapInfo": {
+    "baseColor": {
+      "colorSpace": "srgb",
+      "meaning": "unlit base color; no AO baked in"
+    },
+    "height": {
+      "colorSpace": "linear",
+      "meaning": "normalized height, not meters"
+    },
+    "normal": {
+      "colorSpace": "linear",
+      "meaning": "tangent-space normal",
+      "positiveX": "image-right",
+      "positiveY": "image-up",
+      "positiveZ": "out-of-surface",
+      "referenceSize": 256
+    },
+    "roughness": {
+      "colorSpace": "linear",
+      "meaning": "0=smooth, 1=rough; not height or smoothness"
+    },
+    "ao": {
+      "colorSpace": "linear",
+      "meaning": "height-based occlusion estimate; 1=unoccluded",
+      "referenceSize": 256
+    }
+  },
+  "metallic": 0,
+  "method": "Node CPU five-map generation at 256/512/1024/2048; compare all maps at identical 256-grid UVs. Separate 96/256 draft comparison at shared 32-grid UVs. Single-run timing includes geometry, Normal and AO. Retained bytes exclude temporary AO and encoding buffers. Five 256px RGBA PNGs independently decoded with node:zlib. No browser, Worker, ZIP, shader or 3D validation.",
+  "resolutions": [
+    {
+      "size": 256,
+      "generationMs": 128.5951,
+      "retainedBytes": 3145728,
+      "maps": {
+        "baseColor": {
+          "rgbaSha256": "b15cc3da3a9891b144fab8143f27f2e863b074c8c59dfb49d74c3780734d5b8b",
+          "bytes": 262144,
+          "maxSameUVByteError": 0
+        },
+        "height": {
+          "rgbaSha256": "950ffeb26c64a49d9456f0617e12183266451ee0ed2d311984513d49a9a369c6",
+          "bytes": 262144,
+          "maxSameUVByteError": 0
+        },
+        "normal": {
+          "rgbaSha256": "f356b87263d280695dcc4b770b822e267a064f97e7738ecf7fb478d5285b49d7",
+          "bytes": 262144,
+          "maxSameUVByteError": 0
+        },
+        "roughness": {
+          "rgbaSha256": "09a8ef41e8336fcb79596fb01e9d210ef7c46bff2e8e6a72f92fca84085c02bf",
+          "bytes": 262144,
+          "maxSameUVByteError": 0
+        },
+        "ao": {
+          "rgbaSha256": "15a235f0f28eeb60b177e5013b7de0e07d4995248498f742e3fce56db3f703e8",
+          "bytes": 262144,
+          "maxSameUVByteError": 0
+        }
+      }
+    },
+    {
+      "size": 512,
+      "generationMs": 382.2409,
+      "retainedBytes": 12582912,
+      "maps": {
+        "baseColor": {
+          "rgbaSha256": "9c661e60ca4911d7d62b100e4d0f3d98a8b57cfb5282e4cc36e254047ad417f8",
+          "bytes": 1048576,
+          "maxSameUVByteError": 0
+        },
+        "height": {
+          "rgbaSha256": "41d1c3f28a20af9277469a350b062539d7139f2124f5b447aebcf06d620576b5",
+          "bytes": 1048576,
+          "maxSameUVByteError": 0
+        },
+        "normal": {
+          "rgbaSha256": "291bcf9fc5608eddbf9e751bec1bee81eab25199109e3aefbb39ee340cc6c183",
+          "bytes": 1048576,
+          "maxSameUVByteError": 0
+        },
+        "roughness": {
+          "rgbaSha256": "baf080bd0cd0d45dd3fbf567e24975ea1e6511f0fdf7e3cc4442a0c0f07f067d",
+          "bytes": 1048576,
+          "maxSameUVByteError": 0
+        },
+        "ao": {
+          "rgbaSha256": "41cc646247420da6731236004050fe0b60fad0d484211989657bae574d31bd74",
+          "bytes": 1048576,
+          "maxSameUVByteError": 0
+        }
+      }
+    },
+    {
+      "size": 1024,
+      "generationMs": 1508.9753,
+      "retainedBytes": 50331648,
+      "maps": {
+        "baseColor": {
+          "rgbaSha256": "cdf827f3b6bbb7e74e49d8cda257411aecd85bdb365fc13ec57ae86e3f6bdc0c",
+          "bytes": 4194304,
+          "maxSameUVByteError": 0
+        },
+        "height": {
+          "rgbaSha256": "03e59ffad78da7e967c8dd0dc9ec5f3fe1161ebc4939c259b750a62b7706ba87",
+          "bytes": 4194304,
+          "maxSameUVByteError": 0
+        },
+        "normal": {
+          "rgbaSha256": "32eb376734a593b4bab2dcff196c153e7e85eab2749b9b10b397efb702e5630f",
+          "bytes": 4194304,
+          "maxSameUVByteError": 0
+        },
+        "roughness": {
+          "rgbaSha256": "ff7023d782aa0fd45e4c04bfb1c784e45df000801f866692a25ece7e8c1edeca",
+          "bytes": 4194304,
+          "maxSameUVByteError": 0
+        },
+        "ao": {
+          "rgbaSha256": "3acb0a93d69d993f052c51a3b45cffc37bb0bd605c79cb77ca2b97a0d4a63df7",
+          "bytes": 4194304,
+          "maxSameUVByteError": 0
+        }
+      }
+    },
+    {
+      "size": 2048,
+      "generationMs": 8633.3532,
+      "retainedBytes": 201326592,
+      "maps": {
+        "baseColor": {
+          "rgbaSha256": "e5db04cdf6401e53ea4f43106325e0d198a199d77a1e4f605257993fb0c76564",
+          "bytes": 16777216,
+          "maxSameUVByteError": 0
+        },
+        "height": {
+          "rgbaSha256": "ad82a4107b39fb04e44aa552cc1a8c1a956898d0538faa23781fd80b1946650f",
+          "bytes": 16777216,
+          "maxSameUVByteError": 0
+        },
+        "normal": {
+          "rgbaSha256": "4fde242c0c072710e1fd20419fefb37885cd5fa3011c2118c49fd22c88855da6",
+          "bytes": 16777216,
+          "maxSameUVByteError": 0
+        },
+        "roughness": {
+          "rgbaSha256": "bcd038b92e64f0d549e0ca5394a4324a71d7047570ca8c82764aeacab4ffad8e",
+          "bytes": 16777216,
+          "maxSameUVByteError": 0
+        },
+        "ao": {
+          "rgbaSha256": "0c62db88db61e1b16490a5b68fd2d491f4cdf2c4888ecf2f2207bbc7bb67b632",
+          "bytes": 16777216,
+          "maxSameUVByteError": 0
+        }
+      }
+    }
+  ],
+  "draftComparison": {
+    "baseColor": {
+      "maxByteError": 0,
+      "meanByteError": 0
+    },
+    "height": {
+      "maxByteError": 0,
+      "meanByteError": 0
+    },
+    "normal": {
+      "maxByteError": 119,
+      "meanByteError": 7.557291666666667
+    },
+    "roughness": {
+      "maxByteError": 0,
+      "meanByteError": 0
+    },
+    "ao": {
+      "maxByteError": 26,
+      "meanByteError": 5.126953125
+    }
+  },
+  "pngs": [
+    {
+      "filename": "baseColor.png",
+      "size": 256,
+      "bytes": 47736,
+      "decodedPixelsMatch": true
+    },
+    {
+      "filename": "height.png",
+      "size": 256,
+      "bytes": 27808,
+      "decodedPixelsMatch": true
+    },
+    {
+      "filename": "normal.png",
+      "size": 256,
+      "bytes": 122894,
+      "decodedPixelsMatch": true
+    },
+    {
+      "filename": "roughness.png",
+      "size": 256,
+      "bytes": 37041,
+      "decodedPixelsMatch": true
+    },
+    {
+      "filename": "ao.png",
+      "size": 256,
+      "bytes": 30055,
+      "decodedPixelsMatch": true
+    }
+  ]
+}

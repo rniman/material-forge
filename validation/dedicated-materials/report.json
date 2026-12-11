@@ -1,0 +1,424 @@
+{
+  "date": "2026-10-17T10:55:56.114Z",
+  "reports": [
+    {
+      "material": "stone",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "stone",
+        "generatorVersion": "mf-stone-maps-v1",
+        "geometryVersion": "mf-stone-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "count": 6,
+            "irregularity": 0.85,
+            "jointWidth": 0.045,
+            "jointDepth": 0.7,
+            "bevelWidth": 0.12,
+            "heightVariation": 0.35,
+            "surfaceRelief": 0.4,
+            "damage": 0.25
+          },
+          "mapSettings": {
+            "colorVariation": 0.12,
+            "roughness": 0.7,
+            "roughnessVariation": 0.12,
+            "normalStrength": 4,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#89877d",
+            "jointColor": "#464840",
+            "damageColor": "#a49d88",
+            "jointRoughness": 0.95,
+            "damageRoughness": 0.9
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "027eefd8d9ce8d628f4fc855d006e711151cfec0aa129b8494dcfc46b0a2d25d",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "84e44a0f14f247e1bc3ef7d6c66220bec3ccbb3c30288e8a641ac056e46902fa",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "4634e1bbaf66005c2cfabcf95ede00a894bdb1892603ac4a2a80cad8de3ea8ed",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "07939a1b03180256445b6a30a9fa7358c74503519265f84ca19848680375333b",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "4c8f4dbbd30f2113bb37e1fe384d5a5bc4d2e2f9b9d58f56bf28ae0c91a55d57",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        }
+      ],
+      "manifest": {
+        "format": "material-forge-material-manifest",
+        "formatVersion": 1,
+        "material": "stone",
+        "generatorVersion": "mf-stone-maps-v1",
+        "geometryVersion": "mf-stone-v1",
+        "size": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ],
+        "files": {
+          "baseColor": {
+            "filename": "material-forge-stone_baseColor_256x256_s42.png",
+            "colorSpace": "srgb",
+            "meaning": "authored surface/region colors; no lighting or AO baked in",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "height": {
+            "filename": "material-forge-stone_height_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "normalized shared surface height, not meters",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "normal": {
+            "filename": "material-forge-stone_normal_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "tangent-space normal",
+            "positiveX": "image-right",
+            "positiveY": "image-up",
+            "positiveZ": "out-of-surface",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "roughness": {
+            "filename": "material-forge-stone_roughness_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "authored regional roughness plus seeded microvariation; not height",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "ao": {
+            "filename": "material-forge-stone_ao_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "height-based occlusion estimate; 1=unoccluded",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          }
+        },
+        "metallic": 0,
+        "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+      },
+      "method": "Node core/JSON restore, independently decoded ZIP PNGs and single-PNG byte equality. Not browser/GPU."
+    },
+    {
+      "material": "concrete",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "concrete",
+        "generatorVersion": "mf-concrete-maps-v1",
+        "geometryVersion": "mf-concrete-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "aggregateScale": 18,
+            "aggregateSize": 0.55,
+            "aggregateAmount": 0.6,
+            "poreScale": 16,
+            "poreSize": 0.35,
+            "poreDepth": 0.5,
+            "surfaceRelief": 0.2
+          },
+          "mapSettings": {
+            "colorVariation": 0.12,
+            "roughness": 0.85,
+            "roughnessVariation": 0.12,
+            "normalStrength": 4,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#989891",
+            "aggregateColor": "#666b66",
+            "aggregateRoughness": 0.7
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "7c654dcf6fe80d4867f26f51b25f70cd46c7882f0bf83046493ce8c30f086cd1",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "59b5b1fe1a66ff11661ab095298c585a02f228fd6e4a455433c0704258d5deb2",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "7e7ba352aa843788ca6ddfb1ec751d323f33e5f380cf0c5879dbed5795b7e8c4",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "6f3862177a224a3fe226eda1277e1d98ee8e5a8c79afe350d434fd86b9561d14",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "eb38c3382762fbccbe655d4a347fabf66d6e8cf5824ca68f9d6cca9803f5f812",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        }
+      ],
+      "manifest": {
+        "format": "material-forge-material-manifest",
+        "formatVersion": 1,
+        "material": "concrete",
+        "generatorVersion": "mf-concrete-maps-v1",
+        "geometryVersion": "mf-concrete-v1",
+        "size": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ],
+        "files": {
+          "baseColor": {
+            "filename": "material-forge-concrete_baseColor_256x256_s42.png",
+            "colorSpace": "srgb",
+            "meaning": "authored surface/region colors; no lighting or AO baked in",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "height": {
+            "filename": "material-forge-concrete_height_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "normalized shared surface height, not meters",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "normal": {
+            "filename": "material-forge-concrete_normal_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "tangent-space normal",
+            "positiveX": "image-right",
+            "positiveY": "image-up",
+            "positiveZ": "out-of-surface",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "roughness": {
+            "filename": "material-forge-concrete_roughness_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "authored regional roughness plus seeded microvariation; not height",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "ao": {
+            "filename": "material-forge-concrete_ao_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "height-based occlusion estimate; 1=unoccluded",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          }
+        },
+        "metallic": 0,
+        "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+      },
+      "method": "Node core/JSON restore, independently decoded ZIP PNGs and single-PNG byte equality. Not browser/GPU."
+    },
+    {
+      "material": "tile",
+      "document": {
+        "format": "material-forge-material",
+        "formatVersion": 1,
+        "kind": "project",
+        "material": "tile",
+        "generatorVersion": "mf-tile-maps-v1",
+        "geometryVersion": "mf-tile-v1",
+        "settings": {
+          "geometry": {
+            "seed": 42,
+            "columns": 4,
+            "rows": 4,
+            "jointWidth": 0.055,
+            "jointDepth": 0.6,
+            "bevelWidth": 0.035,
+            "heightVariation": 0.08,
+            "surfaceRelief": 0.08
+          },
+          "mapSettings": {
+            "colorVariation": 0.06,
+            "roughness": 0.22,
+            "roughnessVariation": 0.04,
+            "normalStrength": 4,
+            "normalY": "up",
+            "aoRadius": 4,
+            "aoIntensity": 1.5,
+            "surfaceColor": "#dbd6c7",
+            "jointColor": "#66665f",
+            "jointRoughness": 0.95
+          },
+          "output": {
+            "name": "",
+            "resolution": 256,
+            "maps": [
+              "baseColor",
+              "height",
+              "normal",
+              "roughness",
+              "ao"
+            ]
+          }
+        }
+      },
+      "maps": [
+        {
+          "map": "baseColor",
+          "rgbaSha256": "6c393bfd3cf72b12b88bca5fc29f275da89916643e55f2f9cbbb3856920ec076",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "height",
+          "rgbaSha256": "bc803e8b6bcc9350339293f02ffefd3c1a3a36a83570efec61c1a1ccc94b8e34",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "normal",
+          "rgbaSha256": "c28a7cf4bf1d909507cdae5bb7d7c86b8dd0bb79e1313f8f21e6171460b19efe",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "roughness",
+          "rgbaSha256": "af0319af6626a67a747aceee692b6bacd2c16027ebfaab904479d6629f9b14b9",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        },
+        {
+          "map": "ao",
+          "rgbaSha256": "b3f35b55e4657e7ed7a67abb80a018cae701b93bb25257369713f6938b742cad",
+          "restoredPixelsMatch": true,
+          "singleMatchesZip": true
+        }
+      ],
+      "manifest": {
+        "format": "material-forge-material-manifest",
+        "formatVersion": 1,
+        "material": "tile",
+        "generatorVersion": "mf-tile-maps-v1",
+        "geometryVersion": "mf-tile-v1",
+        "size": 256,
+        "maps": [
+          "baseColor",
+          "height",
+          "normal",
+          "roughness",
+          "ao"
+        ],
+        "files": {
+          "baseColor": {
+            "filename": "material-forge-tile_baseColor_256x256_s42.png",
+            "colorSpace": "srgb",
+            "meaning": "authored surface/region colors; no lighting or AO baked in",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "height": {
+            "filename": "material-forge-tile_height_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "normalized shared surface height, not meters",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "normal": {
+            "filename": "material-forge-tile_normal_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "tangent-space normal",
+            "positiveX": "image-right",
+            "positiveY": "image-up",
+            "positiveZ": "out-of-surface",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "roughness": {
+            "filename": "material-forge-tile_roughness_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "authored regional roughness plus seeded microvariation; not height",
+            "channels": "RGBA8",
+            "alpha": 255
+          },
+          "ao": {
+            "filename": "material-forge-tile_ao_256x256_s42.png",
+            "colorSpace": "linear",
+            "meaning": "height-based occlusion estimate; 1=unoccluded",
+            "referenceSize": 256,
+            "channels": "RGBA8",
+            "alpha": 255
+          }
+        },
+        "metallic": 0,
+        "notes": "Base Color는 sRGB, 나머지는 선형 데이터입니다. AO는 높이 기반 추정치입니다. Normal을 포함했다면 files.normal에서 방향을 확인하세요. PNG에 색 공간 프로필을 넣지 않으므로 가져오기 설정을 맞추세요."
+      },
+      "method": "Node core/JSON restore, independently decoded ZIP PNGs and single-PNG byte equality. Not browser/GPU."
+    }
+  ],
+  "gallery": "Rows Stone/Concrete/Tile; columns Base Color/Height/Normal/Roughness; AO saved separately. Last row blank.",
+  "browserGpuVerified": false
+}

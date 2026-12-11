@@ -2,7 +2,13 @@
 
 기준: 2026-09-20. M1에서 순수 설정 모듈과 검사를 구현했다. M2에서 파일 열기·저장 UI를 연결했다. 기존 localStorage의 자동 변환은 수행하지 않는다. 실제 브라우저 파일 동작은 검증 대기다.
 
+이 문서는 **텍스처·마스크 도구**의 기존 포맷이다. 2026-10-17 추가한 [벽돌 재질 프로젝트 v1](M4_PROJECT_OUTPUT.md)은 `format: material-forge-material`로 구분하며 이 포맷이나 `nf_presets`를 자동 변환하지 않는다.
+
+재질 제작의 Custom은 [기존 custom v1](CUSTOM_MATERIAL.md), Stone·Concrete·Tile은 [전용 재질 v1](DEDICATED_MATERIALS.md)의 material·형태/맵 버전을 사용한다. 예전 Procedural·예제 JSON은 Custom에서 복원하며 전용 유형으로 자동 변환하지 않는다.
+
 ## 버전과 문서 종류
+
+2026-10-18 재질 문서는 [채널 패킹](MATERIAL_PACKING.md)의 output.packing을 포함하는 v2로 저장한다. 기존 재질 v1은 기본 ORM 패킹을 추가해 v2로 메모리에서 복원하고 생성기·형태 버전/결과는 유지한다. 이 문서의 텍스처 포맷 v1과 nf_presets는 변경하지 않는다.
 
 ```json
 {
@@ -26,7 +32,7 @@
 | `project` | v1 기본값으로 채움 | 현재 작업을 전체 교체. 이전 작업의 값이 섞이지 않음 |
 | `preset` | 그대로 생략 | 명시한 설정과 문서 생성기 모드를 현재 작업에 덮어씀 |
 
-프로젝트에는 소스·Seed·fBm·패턴·2개 레이어·Levels·필터·출력 유형·Color Ramp·RGBA·반전·채널 패킹·출력 해상도·이름을 저장한다. 패널 너비·접힘·표시 크기·타일 보기·생성 시간·진행 상태·사용자 프리셋 목록은 저장하지 않는다. 재질 모드가 추가될 때 문서와 생성기 버전의 변경 여부를 다시 판단한다.
+프로젝트에는 소스·Seed·fBm·패턴·2개 레이어·Levels·필터·출력 유형·Color Ramp·RGBA·반전·채널 패킹·출력 해상도·이름을 저장한다. 패널 너비·접힘·표시 크기·타일 보기·생성 시간·진행 상태·사용자 프리셋 목록은 저장하지 않는다. 벽돌 재질은 별도 형식과 형상/맵 생성기 버전을 사용하므로 이 문서의 구조·생성기 버전은 유지한다.
 
 ## 자료형과 범위
 
@@ -70,3 +76,9 @@ Color Ramp는 `useColorRamp=true`와 `outputType=height`의 조합으로 표현�
 - `convertLegacyPreset`은 사용자가 선택한 구형 프리셋 하나를 명시적으로 변환하기 위한 순수 함수다. 유효한 필드와 부분 적용 의미를 유지하며 localStorage를 읽거나 쓰지 않는다. 구형 입력이 새 계약 범위를 벗어나면 변환을 거부하고 원본을 유지한다. 자동 이름 변경·자동 삭제·자동 마이그레이션은 하지 않는다.
 
 M2 상단의 프리셋 JSON 저장은 이름·해상도를 제외한 현재 설정을 저장한다. Saved 항목의 JSON 버튼은 해당 항목을 v1 preset 문서로 검증·저장한다. 생성기 모드가 없는 구형 항목에는 legacy를 명시하고, 새 항목의 모드는 유지한다. 저장소 원본은 변경하지 않는다. 파일 열기와 Undo/Redo는 사용자 프리셋 저장소를 되돌리지 않는다. Node 테스트의 객체 복원 통과를 브라우저 저장 후 복원 완료로 해석하지 않는다.
+
+## 커스텀 재질 프로젝트
+
+커스텀 파일은 `material-forge-material` v1의 `material: "custom"`, `generatorVersion: "mf-custom-maps-v1"`, `geometryVersion: "nf-v4-stable"`로 구분한다. geometry·mapSettings·output 세 그룹을 전체 복원하며 기존 벽돌/텍스처 파일과 자동 변환하지 않는다. 기본값·범위·오류 처리와 버전 정책은 [커스텀 파일 계약](CUSTOM_MATERIAL.md#설정과-파일-계약)을 참조한다. 기존 텍스처 포맷·nf_presets 키는 유지한다.
+
+재질 제작에서는 Generator → Brick이 기존 material: brick 파일, Generator → Custom이 material: custom 파일을 사용한다. Stone·Concrete·Tile은 각 전용 material과 두 생성기 버전을 사용한다. 각 파일은 현재 생성기의 작업만 저장하며 유형을 자동 변환하거나 함께 저장하지 않는다. 기존 포맷/버전·Seed 범위는 유지한다. [통합 정책](CUSTOM_MATERIAL.md#통합-생성기-선택)을 참조한다.

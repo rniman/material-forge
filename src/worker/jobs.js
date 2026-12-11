@@ -4,12 +4,45 @@ import { toRenderParams } from '../settings/render-params.js';
 import { createRenderer } from '../core/cached-renderer.js';
 import { encodePng } from '../output/png-bytes.js';
 import { fileStem, mapFilename } from '../output/names.js';
+import { validateBrickWorkspace } from '../settings/brick-workspace.js';
+import { BRICK_GENERATOR_VERSION } from '../settings/brick.js';
+import { BRICK_MATERIAL_VERSION } from '../settings/brick-maps.js';
+import { generateBrickMaterial } from '../core/materials/brick-maps.js';
+import { stableKey } from '../core/cache.js';
+import { runBrickExport } from './brick-output.js';
+import { validateCustomWorkspace, CUSTOM_MATERIAL_VERSION, CUSTOM_GEOMETRY_VERSION } from '../settings/custom-material.js';
+import { generateCustomMaterial } from '../core/materials/custom.js';
+import { SURFACE_TYPES, validateSurfaceWorkspace, surfaceDefinition } from '../settings/surface-material.js';
+import { generateSurfaceMaterial } from '../core/materials/surface.js';
 
 export const OUTPUT_MAPS=['height','normal','ao','curvature','edge','colorRamp','packed'];
 
 export function createJobRunner(limit) {
   const renderer=createRenderer(limit);
   function run(job,progress=()=>{}) {
+    const surface = SURFACE_TYPES.find(material => [`${material}-material-preview`, `${material}-material-png`, `${material}-material-zip`].includes(job.kind));
+    if(surface && job.kind !== `${surface}-material-preview`) return runBrickExport(job,progress,false,surface);
+    if(['material-png','material-zip'].includes(job.kind))return runBrickExport(job,progress);
+    if(['custom-material-png','custom-material-zip'].includes(job.kind))return runBrickExport(job,progress,true);
+    if(surface || ['material-preview','custom-material-preview'].includes(job.kind)) {
+      const custom=job.kind==='custom-material-preview';
+      if(![96,256].includes(job.size))throw new Error('재질 미리보기 해상도가 잘못되었습니다.');
+      const settings=surface?validateSurfaceWorkspace(surface,job.settings):(custom?validateCustomWorkspace:validateBrickWorkspace)(job.settings);
+      const definition=surface?surfaceDefinition(surface):null;
+      const key=`${job.kind}:${definition?.geometryVersion || (custom?CUSTOM_GEOMETRY_VERSION:BRICK_GENERATOR_VERSION)}:${definition?.version || (custom?CUSTOM_MATERIAL_VERSION:BRICK_MATERIAL_VERSION)}:${job.size}:${stableKey(settings)}`;
+      progress({stage:`${surface || (custom?'커스텀':'벽돌')} · 맵 5종 계산`,done:0,total:1});
+      const start=performance.now();
+      const cached=renderer.cache.memo(key,()=>{
+        const result=surface?generateSurfaceMaterial(surface,settings.geometry,job.size,settings.mapSettings):(custom?generateCustomMaterial:generateBrickMaterial)(settings.geometry,job.size,settings.mapSettings);
+        // Retain only RGBA maps, not the seven intermediate fields.
+        return {maps:result.maps,mapInfo:result.mapInfo,generatorVersion:result.generatorVersion,geometryVersion:result.geometryVersion,
+          byteLength:Object.values(result.maps).reduce((sum,pixels)=>sum+pixels.byteLength,0)};
+      });
+      // Copies are transferred so the cached maps remain usable by subsequent requests.
+      return {kind:job.kind,size:job.size,ms:performance.now()-start,
+        maps:Object.fromEntries(Object.entries(cached.maps).map(([key,pixels])=>[key,pixels.slice()])),
+        mapInfo:cached.mapInfo,generatorVersion:cached.generatorVersion,geometryVersion:cached.geometryVersion,metallic:0};
+    }
     const settings=validateSettings(job.settings), params=toRenderParams(settings);
     if(job.kind==='preview') {
       if(![96,256].includes(job.size))throw new Error('미리보기 해상도가 잘못되었습니다.');

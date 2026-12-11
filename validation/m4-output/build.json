@@ -1,0 +1,47 @@
+{
+  "distribution": {
+    "file": "noise_forge.html",
+    "bytes": 579909,
+    "sha256": "6c776d81189696f42785f74f76a6f606d004e1fbc6928f770e42b02af6c75bcb"
+  },
+  "tests": {
+    "command": "npm test",
+    "passed": 66,
+    "failed": 0
+  },
+  "highResolutionZip": {
+    "size": 2048,
+    "generationAndZipMs": 12074.7421,
+    "bytes": 6810893,
+    "zipSha256": "2bb9370bb2307ec2c5427fcc561acf3198c8cb0447be0139d5ccb2dd61cfbfda",
+    "maps": [
+      {
+        "map": "baseColor",
+        "rgbaSha256": "e5db04cdf6401e53ea4f43106325e0d198a199d77a1e4f605257993fb0c76564",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "height",
+        "rgbaSha256": "ad82a4107b39fb04e44aa552cc1a8c1a956898d0538faa23781fd80b1946650f",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "normal",
+        "rgbaSha256": "4fde242c0c072710e1fd20419fefb37885cd5fa3011c2118c49fd22c88855da6",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "roughness",
+        "rgbaSha256": "bcd038b92e64f0d549e0ca5394a4324a71d7047570ca8c82764aeacab4ffad8e",
+        "matchesPreviousCoreReference": true
+      },
+      {
+        "map": "ao",
+        "rgbaSha256": "0c62db88db61e1b16490a5b68fd2d491f4cdf2c4888ecf2f2207bbc7bb67b632",
+        "matchesPreviousCoreReference": true
+      }
+    ],
+    "method": "One full 2048px five-map ZIP, independent PNG decoding, compare RGBA hashes to the existing version-matched core report. No large archive/image retained."
+  },
+  "pythonVerified": true
+}

@@ -1,0 +1,36 @@
+{
+  "method": "Python zipfile/struct/zlib/hashlib; no browser/GPU",
+  "zipCrcVerified": true,
+  "maps": [
+    {
+      "map": "baseColor",
+      "rgbaSha256": "c9834c8b2ff1f59bb8a79b18c16c5513a26efcf926a725241a7fcc690e2e72b7",
+      "pngCrcVerified": true,
+      "alpha255": true
+    },
+    {
+      "map": "height",
+      "rgbaSha256": "dadcda0882fe0490f1da0e567db7096cdae667ea5908c2e3255668323d6dc6e8",
+      "pngCrcVerified": true,
+      "alpha255": true
+    },
+    {
+      "map": "normal",
+      "rgbaSha256": "874cf1c4f0e0caf57f3c9cfeb6104d49562269c4fc71f1d44bc051cd4aa43b57",
+      "pngCrcVerified": true,
+      "alpha255": true
+    },
+    {
+      "map": "roughness",
+      "rgbaSha256": "43825f9a112ad75ea50f7e7a5d629025b72df069c8d9cf2676e214ff41eb5b8e",
+      "pngCrcVerified": true,
+      "alpha255": true
+    },
+    {
+      "map": "ao",
+      "rgbaSha256": "89844466bc872e4945af9a40bbbe70b40c54c816308e38ffdbd9323807f94d7d",
+      "pngCrcVerified": true,
+      "alpha255": true
+    }
+  ]
+}

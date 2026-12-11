@@ -1,0 +1,95 @@
+{
+  "method": "Python zipfile/struct/zlib/hashlib; source PNG channels independently compared; no browser/GPU",
+  "results": [
+    {
+      "material": "brick",
+      "case": "orm",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "brick",
+      "case": "hdrp",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "brick",
+      "case": "custom",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "stone",
+      "case": "orm",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "stone",
+      "case": "hdrp",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "stone",
+      "case": "custom",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "concrete",
+      "case": "orm",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "concrete",
+      "case": "hdrp",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "concrete",
+      "case": "custom",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "tile",
+      "case": "orm",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "tile",
+      "case": "hdrp",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "tile",
+      "case": "custom",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "custom",
+      "case": "orm",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "custom",
+      "case": "hdrp",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    },
+    {
+      "material": "custom",
+      "case": "custom",
+      "allFourChannelsVerified": true,
+      "crcVerified": true
+    }
+  ]
+}

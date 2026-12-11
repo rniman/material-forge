@@ -1,0 +1,92 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 2,
+  "kind": "project",
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "settings": {
+    "geometry": {
+      "noiseType": "perlin",
+      "scale": 6,
+      "seed": 42,
+      "octaves": 4,
+      "lacunarity": 2,
+      "persistence": 0.5,
+      "useFbm": true,
+      "seamless": true,
+      "worleyOutput": "f1",
+      "distanceMetric": "euclidean",
+      "warpStrength": 2,
+      "warpIterations": 2,
+      "brightness": 0,
+      "contrast": 1,
+      "gamma": 1,
+      "useBlend": false,
+      "blendMode": "multiply",
+      "blendOpacity": 0.5,
+      "blend2Type": "worley",
+      "blend2Scale": 8,
+      "blend2Seed": 777,
+      "patternMortar": 0.05,
+      "patternRowOffset": 0.5,
+      "patternAngle": 0,
+      "patternLineWidth": 0.1,
+      "patternSoftness": 0,
+      "patternEdgeWidth": 0.45,
+      "patternDotSize": 0.3,
+      "filterEnabled": false,
+      "filterBlurAmt": 0,
+      "filterSharpenAmt": 0,
+      "filterUseThreshold": false,
+      "filterThreshold": 0.5,
+      "filterPosterizeSteps": 0,
+      "invert": false
+    },
+    "mapSettings": {
+      "lowColor": "#303840",
+      "highColor": "#b6b3a3",
+      "roughness": 0.65,
+      "roughnessVariation": 0.15,
+      "roughnessScale": 8,
+      "roughnessHeightInfluence": 0,
+      "normalStrength": 4,
+      "normalY": "down",
+      "aoRadius": 4,
+      "aoIntensity": 1.5
+    },
+    "output": {
+      "name": "",
+      "resolution": 256,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao",
+        "packed"
+      ],
+      "packing": {
+        "version": 1,
+        "channels": {
+          "r": {
+            "source": "height",
+            "invert": true
+          },
+          "g": {
+            "source": "normalG",
+            "invert": true
+          },
+          "b": {
+            "source": "const1",
+            "invert": true
+          },
+          "a": {
+            "source": "roughness",
+            "invert": true
+          }
+        }
+      }
+    }
+  }
+}

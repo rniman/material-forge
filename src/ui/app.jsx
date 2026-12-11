@@ -10,7 +10,7 @@ import { mapFilename } from '../output/names.js';
 import { FONT, C, OUTPUT_COLORS, inputStyle, smallBtnStyle } from './theme.js';
 import { Slider, Select, Toggle, SectionHeader, OutputButton, Tag, RampPreview, ResetBtn } from './controls.jsx';
 
-import { HELP_TEXT } from '../data/help.js';
+import { HELP_TEXT, WORKSPACE_HELP } from '../data/help.js';
 import { Guide } from './guide.jsx';
 import { SourceControls } from './source-controls.jsx';
 import { currentMap, selectMap, resetParameters } from './map-actions.js';
@@ -21,7 +21,7 @@ import { readSettingsFile, downloadSettings } from '../output/settings-file.js';
 import { HistoryGesture, useSettingsHistory } from './history.jsx';
 const PREVIEW=256;
 
-function NoiseForgeFinal({initialSections={}}={}){
+function NoiseForgeFinal({initialSections={},active=true}={}){
   const D=DEFAULTS;
   const history=useSettingsHistory(D);
   const settings=history.state.present;
@@ -66,7 +66,8 @@ function NoiseForgeFinal({initialSections={}}={}){
   const textureName=settings.textureName, setTextureName=field("textureName");
   // UI state
   const[exporting,setExporting]=useState(false);
-  const preview=useWorkerPreview(settings,history.interacting);
+  const preview=useWorkerPreview(settings,history.interacting,active);
+  useEffect(()=>{if(!active)history.end();},[active,history.end]);
   const genTime=preview.result?.ms||0;
   const [viewChannel,setViewChannel]=useState("rgba");
   const [selectedMaps,setSelectedMaps]=useState(["height","normal","ao","curvature","edge"]);
@@ -78,6 +79,19 @@ function NoiseForgeFinal({initialSections={}}={}){
   const[batchHover,setBatchHover]=useState(false);
   const[tiledPreview,setTiledPreview]=useState(false);
   const[previewSize,setPreviewSize]=useState(400);
+  useEffect(()=>{
+    if(!active)return;
+    const onKey=(event)=>{
+      if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
+      const target=event.target;
+      if(target.isContentEditable||target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
+      if(!["-","+","="].includes(event.key))return;
+      event.preventDefault();
+      setPreviewSize(size=>Math.max(200,Math.min(700,size+(event.key==="-"?-50:50))));
+    };
+    window.addEventListener("keydown",onKey);
+    return()=>window.removeEventListener("keydown",onKey);
+  },[active]);
   const[displaySize,setDisplaySize]=useState(null);
   const[panelWidth,setPanelWidth]=useState(290);
   const dragging=useRef(false);
@@ -117,7 +131,7 @@ function NoiseForgeFinal({initialSections={}}={}){
     observer?.observe(element);
     window.addEventListener('resize',measure);
     return()=>{observer?.disconnect();window.removeEventListener('resize',measure);};
-  },[tiledPreview,seamless,previewSize,panelWidth]);
+  },[tiledPreview,seamless,previewSize,panelWidth,active]);
 
   const getCurrentSettings=()=>settings;
 
@@ -192,6 +206,7 @@ function NoiseForgeFinal({initialSections={}}={}){
     finally{if(token===importToken.current)setReading(false);}
   };
   useEffect(()=>{
+    if(!active)return;
     const onKey=(event)=>{
       if(!(event.ctrlKey||event.metaKey)||event.altKey||event.isComposing)return;
       const target=event.target;
@@ -204,7 +219,7 @@ function NoiseForgeFinal({initialSections={}}={}){
     };
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
-  },[history.undo,history.redo]);
+  },[history.undo,history.redo,active]);
 
   const tagColor=useChannelPack?OUTPUT_COLORS.packed:(OUTPUT_COLORS[actualOutput]||C.accent);
 
@@ -218,6 +233,9 @@ function NoiseForgeFinal({initialSections={}}={}){
           <span style={{fontSize:12,color:C.textDim}}>{settings.generatorMode==="stable"?"v4":"v3 호환"}</span>
         </div>
         <div style={{fontSize:12,color:C.textDim,marginBottom:8}}>{HELP_TEXT.tagline}</div>
+        <h2 className="workspace-role-title">{WORKSPACE_HELP.texture.name}</h2>
+        <p className="control-help">{WORKSPACE_HELP.texture.description}</p>
+        <p className="control-help">표면용 맵 5종과 3D 미리보기는 상단 ‘재질 제작’에서 시작하세요. 이 도구의 Color Ramp는 색상 변환이며 Roughness를 생성하지 않습니다.</p>
         <section className="project-actions" aria-label="프로젝트와 이력">
           <button type="button" onClick={()=>fileRef.current.click()} disabled={reading}>열기 (JSON)</button>
           <input ref={fileRef} type="file" aria-label="프로젝트 또는 프리셋 JSON" accept=".json,application/json" hidden onChange={openJson}/>
@@ -226,7 +244,7 @@ function NoiseForgeFinal({initialSections={}}={}){
           <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
           <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
           <button type="button" onClick={()=>{setCollapsed(p=>({...p,xport:false}));document.getElementById("export-section")?.scrollIntoView({block:"start"});}}>PNG 출력으로 이동</button>
-          <details><summary>초기화</summary><button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화</button></details>
+          <button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화</button>
         </section>
         <SectionHeader collapsed={collapsed.presets} onToggle={()=>tog("presets")}>프리셋 (Presets)</SectionHeader>
         {!collapsed.presets&&<>
@@ -407,6 +425,7 @@ function NoiseForgeFinal({initialSections={}}={}){
         onMouseLeave={e=>{if(!dragging.current)e.currentTarget.style.background=C.panelBorder;}}/>
 
       <div className="preview-panel" style={{flex:1,display:"flex",alignItems:"stretch",justifyContent:"flex-start",flexDirection:"column",gap:12,padding:16,minWidth:0,background:"#191e27",position:"relative",overflow:"auto"}}>
+        <h2 className="workspace-role-title">2D 텍스처·마스크 확인</h2>
         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
           <div className="preview-actions" role="group" aria-label="출력 맵 선택">
             <label>채널 보기 <select aria-label="미리보기 채널" value={viewChannel} onChange={event=>setViewChannel(event.target.value)}>
@@ -454,10 +473,10 @@ function NoiseForgeFinal({initialSections={}}={}){
             {noiseType}{useFbm&&["perlin","value","worley"].includes(noiseType)?" + fBm":""}{useBlend?` + ${blend2Type}`:""}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:2,background:C.panel,borderRadius:4,padding:"2px 4px"}}>
-            <button type="button" aria-label="미리보기 축소" disabled={previewSize<=200} onClick={()=>setPreviewSize(s=>Math.max(200,s-50))}
+            <button type="button" aria-label="미리보기 축소" title="미리보기 축소 (-)" disabled={previewSize<=200} onClick={()=>setPreviewSize(s=>Math.max(200,s-50))}
               style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize<=200?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize<=200?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>-</button>
             <span style={{fontSize:12,color:C.textDim,fontFamily:FONT,minWidth:85,textAlign:"center"}}>표시 {displaySize===null?"측정 중":`${displaySize}px`} · 설정 {previewSize}px</span>
-            <button type="button" aria-label="미리보기 확대" disabled={previewSize>=700} onClick={()=>setPreviewSize(s=>Math.min(700,s+50))}
+            <button type="button" aria-label="미리보기 확대" title="미리보기 확대 (+ / =)" disabled={previewSize>=700} onClick={()=>setPreviewSize(s=>Math.min(700,s+50))}
               style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize>=700?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize>=700?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>+</button>
           </div>
         </div>

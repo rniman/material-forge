@@ -1,0 +1,70 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 1,
+  "kind": "project",
+  "material": "custom",
+  "generatorVersion": "mf-custom-maps-v1",
+  "geometryVersion": "nf-v4-stable",
+  "settings": {
+    "geometry": {
+      "noiseType": "worley",
+      "scale": 7,
+      "seed": 612,
+      "octaves": 3,
+      "lacunarity": 2,
+      "persistence": 0.45,
+      "useFbm": true,
+      "seamless": true,
+      "worleyOutput": "f2-f1",
+      "distanceMetric": "euclidean",
+      "warpStrength": 1.1,
+      "warpIterations": 2,
+      "brightness": 0.05,
+      "contrast": 1.5,
+      "gamma": 1.2,
+      "useBlend": true,
+      "blendMode": "lerp",
+      "blendOpacity": 0.22,
+      "blend2Type": "domainWarp",
+      "blend2Scale": 5,
+      "blend2Seed": 918,
+      "patternMortar": 0.05,
+      "patternRowOffset": 0.5,
+      "patternAngle": 0,
+      "patternLineWidth": 0.1,
+      "patternSoftness": 0,
+      "patternEdgeWidth": 0.45,
+      "patternDotSize": 0.3,
+      "filterEnabled": true,
+      "filterBlurAmt": 1,
+      "filterSharpenAmt": 0.3,
+      "filterUseThreshold": false,
+      "filterThreshold": 0.5,
+      "filterPosterizeSteps": 0,
+      "invert": false
+    },
+    "mapSettings": {
+      "lowColor": "#343c40",
+      "highColor": "#aaa998",
+      "roughness": 0.82,
+      "roughnessVariation": 0.14,
+      "roughnessScale": 18,
+      "roughnessHeightInfluence": -0.12,
+      "normalStrength": 3,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 2
+    },
+    "output": {
+      "name": "stone",
+      "resolution": 256,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ]
+    }
+  }
+}

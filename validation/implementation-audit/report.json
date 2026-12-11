@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-18",
+  "scope": "Source/settings/worker/3D lifecycle/output/docs implementation audit; not browser E2E",
+  "artifact": "noise_forge.html",
+  "bytes": 696820,
+  "sha256": "fc76ba010b95a60af2ac24ac1e3ceafbe71b3e71690185d53230fd5f16461a98",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 110,
+    "failed": 0,
+    "newTestCount": 0,
+    "coverageAdded": "Sparse/undefined/null output map entries rejected across all five material factories"
+  },
+  "finding": {
+    "severity": "low; malformed programmatic settings",
+    "before": "Sparse maps could create a project that serialized holes as null and then failed restore",
+    "fix": "Validate Array.from(output.maps), including every sparse slot",
+    "preserved": "Empty [] still valid for save/PNG; ZIP rejects empty selections; no generator/map/version changes"
+  },
+  "pythonRechecks": [
+    "material-packing-verify.py",
+    "surface-material-verify.py",
+    "custom-material-verify.py",
+    "brick-output-verify.py"
+  ],
+  "pythonScope": "Existing sample artifacts independently rechecked; current exports regenerated and compared in Node tests",
+  "browserE2EVerified": false,
+  "browserPolicy": "Earlier in-app browser rejected file:// protocol and prohibited workarounds; no browser rerun or bypass during this audit",
+  "remaining": [
+    "actual browser UI/keyboard/narrow layout",
+    "GPU compilation/context recovery",
+    "browser file selection/download",
+    "offline operation",
+    "engine import"
+  ]
+}

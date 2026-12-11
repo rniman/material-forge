@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-17",
+  "artifact": "noise_forge.html",
+  "bytes": 647379,
+  "sha256": "85b48d78c6115288b64724b9c71f02fb1e40539243951c5127b535a3c65c1651",
+  "build": "npm run build: success",
+  "tests": {
+    "command": "npm test",
+    "passed": 93,
+    "failed": 0
+  },
+  "ui": [
+    "Custom Material: five surface maps and 2D/3D",
+    "Texture & Mask Tools: individual maps, Color Ramp, RGBA packing and 2D channels"
+  ],
+  "preserved": [
+    "texture mode identifier",
+    "nf_presets",
+    "JSON formats and generator versions",
+    "core generation and map hashes",
+    "settings/history/worker lifecycles"
+  ],
+  "browserInteractionVerified": false,
+  "limitation": "Existing local file URL security block respected; actual layout, narrow screens, keyboard and downloads unverified.",
+  "htmlConvention": "Reference URL inaccessible. Latest adoption status unverified; existing M1/M2 guidance used provisionally."
+}

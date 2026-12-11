@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-18",
+  "scope": "Core/advanced material controls, shared Normal/AO edits in 3D, Korean map labels",
+  "build": {
+    "command": "npm run build",
+    "bytes": 715190,
+    "sha256": "cf7ba537b23fbca78badfba321150f63d32c78d7bc9f6807dc4785b22246629b"
+  },
+  "fullTests": {
+    "command": "npm test",
+    "tests": 111,
+    "pass": 111,
+    "fail": 0,
+    "durationMs": 45177.2769
+  },
+  "finalSourceUiTests": {
+    "command": "node --test --test-name-pattern='Custom workspace renders|Source controls match' tests/custom-material.test.mjs tests/source-controls.test.mjs",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "durationMs": 378.7315
+  },
+  "verificationOrder": [
+    "Full 111-test suite passed",
+    "Hide empty Custom source details heading; targeted Custom/source UI tests passed",
+    "Final production HTML rebuilt"
+  ],
+  "coverage": [
+    "Five material core/advanced groups and preserved inputs",
+    "Six map buttons with English and Korean names",
+    "Shared material map control callbacks, grouped history, Undo/Redo, restored JSON",
+    "Five generators: only Normal/AO change; zero-strength Normal/AO bytes in 256px exported ZIP",
+    "Existing Worker, packing, project, algorithm-reference and GL-adapter checks"
+  ],
+  "limitations": [
+    "Actual browser/GPU, keyboard/touch, narrow layout and downloads unverified after earlier file URL policy denial",
+    "Latest HTML convention/adoption status inaccessible; M1/M2 used temporarily"
+  ]
+}
