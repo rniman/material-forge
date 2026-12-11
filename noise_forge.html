@@ -11094,7 +11094,11 @@ void main() {
                 max: 32,
                 integer: true,
                 defaultValue: 4,
-                onChange: (columns) => history.change((current) => ({ geometry: { ...current.geometry, columns, rows: columns * 2 } }))
+                onChange: (columns) => {
+                  if (columns !== geometry.columns) {
+                    history.change((current) => ({ geometry: { ...current.geometry, columns, rows: columns * 2 } }));
+                  }
+                }
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "control-help", children: [

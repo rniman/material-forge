@@ -3,7 +3,7 @@
 ## 목적과 범위
 
 - 게임·셰이더용 텍스처를 생성하고 검증하고 재현하는 도구로 발전시킨다.
-- 제품명은 Material Forge, 설명은 Procedural Texture & Material Tool이다. 현재는 텍스처 생성 기반이며 재질 생성 기능은 계획 단계다.
+- 제품명은 Material Forge, 설명은 Procedural Texture & Material Tool이다. 텍스처·마스크 도구와 Brick·Stone·Concrete·Tile·Custom 재질 생성을 제공한다. 실제 브라우저·GPU·오프라인 제작 흐름은 검증 대기다.
 - 초기 재질 범위는 벽돌·돌·콘크리트 3종의 불투명 비금속 표면이다. 상세 범위는 `docs/PRODUCT_SCOPE.md`를 기준으로 한다.
 - 벽돌 하나의 맵 일관성을 먼저 검증한 뒤 돌·콘크리트로 확장한다. Seed에서 파생한 공통 형태·마스크를 맵 간 공유한다.
 - 현재 실행 파일명 `noise_forge.html`, 내부 식별자, `nf_presets` 저장 키는 호환성을 위해 유지한다. 이름 변경만으로 데이터 마이그레이션을 수행하지 않는다.

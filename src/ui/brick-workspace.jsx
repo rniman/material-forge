@@ -178,7 +178,11 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         </div>
         <h2>벽돌 형태</h2>
         <Slider label="Brick Count (가로 벽돌 수)" value={geometry.columns} min={1} max={32} integer defaultValue={4}
-          onChange={columns => history.change(current => ({ geometry: { ...current.geometry, columns, rows: columns * 2 } }))} />
+          onChange={columns => {
+            if (columns !== geometry.columns) {
+              history.change(current => ({ geometry: { ...current.geometry, columns, rows: columns * 2 } }));
+            }
+          }} />
         <p className="control-help">많을수록 작고 촘촘해집니다. 가로 수를 바꾸면 세로는 두 배로 맞춥니다. 현재 {geometry.columns}열 × {geometry.rows}행.</p>
         {slider('geometry', 'mortarWidth', 'Mortar Width (줄눈 폭)', 0, 0.3)}
         {slider('geometry', 'mortarDepth', 'Mortar Depth (줄눈 깊이)', 0, 1)}

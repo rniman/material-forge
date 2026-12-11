@@ -58,6 +58,8 @@ npm test
 
 개발 원본은 `src/`이며 빌드 산출물은 기존 경로의 `noise_forge.html`입니다. 배포 파일은 직접 수정하지 않고 원본을 수정한 뒤 다시 빌드합니다. React·ReactDOM 18.3.1, fflate 0.8.2와 esbuild 0.28.2를 lockfile로 고정했습니다. Worker 코드와 예제 이미지도 단일 HTML에 포함합니다. 라이선스는 [고지 문서](THIRD_PARTY_NOTICES.md)와 HTML 안에 포함합니다.
 
+재현하려는 커밋을 새로 체크아웃한 뒤 위 명령을 순서대로 실행하세요. Git에는 `validation/`의 비교 자료와 예제 이미지도 포함되어 있어 별도 생성 단계가 필요 없습니다. `git diff --exit-code -- noise_forge.html THIRD_PARTY_NOTICES.md`로 재빌드 결과가 배포본과 일치하는지 확인할 수 있습니다.
+
 `npm test`는 설정·이력·파일/저장소 오류 처리·출력 모듈·정적 React 렌더·빌드 검사와 M0 대표 설정 5종의 256px 맵 25개 해시 비교를 실행합니다. Node Worker 실행·취소·캐시, ZIP 내부 PNG·설정 및 예제 일치 검사도 포함합니다. 실제 브라우저 테스트는 아닙니다. M0 비교와 Python/Pillow 이미지 검증 명령은 [M1 기반 정비](docs/M1_FOUNDATION.md)에 있습니다.
 
 ## 현재 기능
@@ -136,7 +138,7 @@ Source → Height 생성 → 선택적 레이어 합성 → Levels → Filters
 
 `npm test`에는 벽돌 코어 7개·맵 9개·Worker/UI 6개 검사도 포함합니다. UI는 정적 렌더 검사이고 실제 브라우저 검사가 아닙니다. `npm run verify:brick`은 벽돌 반복 36개 설정, 256~2048px 필드 비교와 검사 이미지를 `validation/m4-brick/`에 생성합니다. `npm run verify:brick-maps`는 재질 맵 5종의 256~2048px 비교·PNG와 96px 초안 차이를 `validation/m4-brick-maps/`에 기록합니다. 재질의 브라우저 출력 검사는 아닙니다.
 
-저장/출력 검사 10개와 3D 검사 11개·커스텀 검사 11개·과거 예제 호환 검사 3개·통합 검사 2개·전용 생성기 검사 8개·재질 패킹 검사 9개·공통 맵 조절 연결 검사 1개·변경 상태/비교 검사 4개를 포함한 현재 자동 검사는 115개입니다. 3D 검사는 형상·반복·Normal 규약·기록용 WebGL 대역·정적 UI 범위이며 실제 GPU 검사는 아닙니다. [3D 기록](docs/M4_3D_PREVIEW.md)을 참조하세요. `npm run verify:brick-output`은 샘플 재질 ZIP·PNG·프로젝트와 복원 비교 자료를 `validation/m4-output/`에 만듭니다. `python tools/brick-output-verify.py`는 Python 표준 라이브러리로 샘플 ZIP·PNG를 독립 확인합니다. 자세한 범위는 [저장·출력 기록](docs/M4_PROJECT_OUTPUT.md)을 참조하세요.
+자동 검사 116개에는 벽돌 가로 수 입력, Undo/Redo, 재질 저장·출력과 패킹 회귀 검사가 포함됩니다. 3D 검사는 형상·반복·Normal 규약·기록용 WebGL 대역·정적 UI 범위이며 실제 GPU 검사는 아닙니다. [3D 기록](docs/M4_3D_PREVIEW.md)을 참조하세요. `npm run verify:brick-output`은 샘플 재질 ZIP·PNG·프로젝트와 복원 비교 자료를 `validation/m4-output/`에 만듭니다. `python tools/brick-output-verify.py`는 Python 표준 라이브러리로 샘플 ZIP·PNG를 독립 확인합니다. 자세한 범위는 [저장·출력 기록](docs/M4_PROJECT_OUTPUT.md)을 참조하세요.
 
 `npm run verify:custom`은 커스텀 샘플 5맵 PNG·JSON·ZIP과 복원 비교 자료를 `validation/custom-material/`에 생성합니다. `python tools/custom-material-verify.py`는 Python 표준 라이브러리로 ZIP/PNG CRC·RGBA·해시를 독립 확인합니다. 실제 브라우저/GPU 검사는 아닙니다.
 

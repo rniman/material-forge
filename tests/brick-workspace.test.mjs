@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { Worker as NodeWorker } from 'node:worker_threads';
 import React from 'react';
+import TestRenderer, { act } from 'react-test-renderer';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'esbuild';
 import { buildArtifact, root } from '../tools/build.mjs';
@@ -121,11 +122,51 @@ test('Bundled material Worker reuses transferred cache, cancels active work and 
   } finally { client.dispose(); }
 });
 
-test('Material and mode UI statically render named inputs, five maps, hidden inactive workspace and independent IDs', async () => {
+async function loadWorkspaces() {
   await fs.mkdir(path.join(root, '.cache'), { recursive: true });
   const outfile = path.join(root, '.cache/brick-workspace-test.cjs');
   await build({ stdin: { contents: "export { ForgeWorkspace } from './src/ui/forge-workspace.jsx'; export { BrickWorkspace } from './src/ui/brick-workspace.jsx';", resolveDir: root, loader: 'jsx' }, bundle: true, packages: 'external', platform: 'node', format: 'cjs', jsx: 'automatic', outfile });
-  const { ForgeWorkspace, BrickWorkspace } = createRequire(import.meta.url)(outfile);
+  return createRequire(import.meta.url)(outfile);
+}
+
+test('Brick column input preserves custom rows and history on blur and only couples rows on a column change', async t => {
+  const { BrickWorkspace } = await loadWorkspaces();
+  let editor;
+  await act(() => { editor = TestRenderer.create(React.createElement(BrickWorkspace, { active: false })); });
+  t.after(() => act(() => editor.unmount()));
+  const columns = editor.root.findByProps({ 'aria-label': 'Brick Count (가로 벽돌 수) 직접 입력' });
+  const pairs = editor.root.findByProps({ 'aria-label': 'Row Pairs (세로 행 쌍) 직접 입력' });
+  const button = text => editor.root.findAllByType('button').find(node => node.children.includes(text));
+  const undo = button('실행 취소 (Undo)'), redo = button('다시 실행 (Redo)');
+  const enter = () => columns.props.onKeyDown({ key: 'Enter', preventDefault() {} });
+
+  await act(() => pairs.props.onChange({ target: { value: '6' } }));
+  await act(() => pairs.props.onBlur());
+  await act(() => columns.props.onBlur());
+  assert.equal(pairs.props.value, '6', 'leaving 4 columns unchanged must preserve 12 rows');
+  await act(() => undo.props.onClick());
+  assert.equal(pairs.props.value, '4', 'one undo must reach the initial 8 rows');
+  assert.equal(undo.props.disabled, true);
+  await act(enter);
+  assert.equal(redo.props.disabled, false);
+  await act(() => redo.props.onClick());
+  assert.equal(pairs.props.value, '6');
+
+  await act(() => columns.props.onChange({ target: { value: '5' } }));
+  await act(enter);
+  await act(() => columns.props.onBlur());
+  assert.equal(pairs.props.value, '5', 'changing to 5 columns sets 10 rows');
+  await act(() => undo.props.onClick());
+  assert.deepEqual([columns.props.value, pairs.props.value], ['4', '6']);
+  await act(enter);
+  await act(() => columns.props.onBlur());
+  assert.equal(redo.props.disabled, false, 'confirming 4 columns must keep the 5-column redo entry');
+  await act(() => redo.props.onClick());
+  assert.deepEqual([columns.props.value, pairs.props.value], ['5', '5']);
+});
+
+test('Material and mode UI statically render named inputs, five maps, hidden inactive workspace and independent IDs', async () => {
+  const { ForgeWorkspace, BrickWorkspace } = await loadWorkspaces();
   const material = renderToStaticMarkup(React.createElement(BrickWorkspace));
   assert.match(material, /aria-label="재질 맵 선택"/);
   for (const [label, meaning] of [['Base Color', '표면 색상'], ['Height', '높이'], ['Normal', '표면 방향'], ['Roughness', '반사 거칠기'], ['AO', '차폐'], ['Packed', '채널 데이터']]) {
