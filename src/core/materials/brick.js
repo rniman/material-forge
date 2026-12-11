@@ -18,7 +18,9 @@ function periodicNoise(u, v, columns, rows, seed) {
 }
 
 /** Pure, resolution-independent sampler. All fields refer to the same brick layout. */
-export function createBrickSampler(input = {}) {
+const brickFields = ['brickMask', 'mortarMask', 'damageMask', 'surfaceNoise', 'brickVariation', 'height', 'brickId'];
+
+export function createBrickSampler(input = {}, fieldNames = brickFields) {
   const settings = validateBrickSettings(input);
   const { seed, columns, rows, mortarWidth, mortarDepth, bevelWidth, heightVariation, surfaceRelief, damage } = settings;
   const seeds = Object.freeze(Object.fromEntries(
@@ -29,12 +31,13 @@ export function createBrickSampler(input = {}) {
   const bevel = bevelWidth * cellSize;
   const profile = distance => bevel === 0 ? Number(distance > 0) : smooth(distance / bevel);
   // Per-brick variation is shared by every sample of that brick, including tile copies.
-  const variations = new Float32Array(columns * rows);
-  const elevations = new Float32Array(columns * rows);
+  const variations = fieldNames.includes('brickVariation') ? new Float32Array(columns * rows) : null;
+  const elevations = fieldNames.includes('height') ? new Float32Array(columns * rows) : null;
+  const needsDamageMask = fieldNames.includes('damageMask');
   for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
     const index = row * columns + column;
-    variations[index] = cellRandom(column, row, seeds.color);
-    elevations[index] = cellRandom(column, row, seeds.height);
+    if (variations) variations[index] = cellRandom(column, row, seeds.color);
+    if (elevations) elevations[index] = cellRandom(column, row, seeds.height);
   }
 
   const sample = (u, v) => {
@@ -46,35 +49,33 @@ export function createBrickSampler(input = {}) {
     const index = row * columns + column;
     // UV distances keep horizontal and vertical mortar the same width on a square tile.
     const distance = Math.min(localX / columns, (1 - localX) / columns, localY / rows, (1 - localY) / rows) - halfGap;
-    const undamaged = profile(distance);
     const damageNoise = periodicNoise(u, v, columns * 4, rows * 4, seeds.damage);
     const chip = damage * cellSize * 0.12 * smooth((damageNoise - 0.35) / 0.5);
     const brickMask = profile(distance - chip);
     const mortarMask = 1 - brickMask;
     const pits = damage * smooth((damageNoise - 0.62) / 0.23);
     // Damage includes removed edge coverage and pits on the remaining brick face.
-    const damageMask = clamp01(undamaged - brickMask + brickMask * pits);
+    const damageMask = needsDamageMask ? clamp01(profile(distance) - brickMask + brickMask * pits) : undefined;
     const surfaceNoise = periodicNoise(u, v, columns * 8, rows * 8, seeds.surface) * 0.7
       + periodicNoise(u, v, columns * 20, rows * 20, seeds.micro) * 0.3;
     // Heights are normalized, not meters. Depth controls total relief above mortar.
-    const face = 1 - heightVariation * 0.15 * elevations[index] - surfaceRelief * 0.08 * surfaceNoise - pits * 0.25;
-    const height = clamp01(1 - mortarDepth + mortarDepth * brickMask * face);
-    return { brickId: index + 1, brickMask, mortarMask, damageMask, surfaceNoise, brickVariation: variations[index], height };
+    let height;
+    if (elevations) {
+      const face = 1 - heightVariation * 0.15 * elevations[index] - surfaceRelief * 0.08 * surfaceNoise - pits * 0.25;
+      height = clamp01(1 - mortarDepth + mortarDepth * brickMask * face);
+    }
+    return { brickId: index + 1, brickMask, mortarMask, damageMask, surfaceNoise, brickVariation: variations?.[index], height };
   };
 
   return Object.freeze({ material: 'brick', generatorVersion: BRICK_GENERATOR_VERSION, settings, seeds, sample });
 }
 
 /** Rasterize at x/size,y/size, matching the existing texture core's UV convention. */
-export function generateBrickFields(input = {}, size = 256) {
+export function generateBrickFields(input = {}, size = 256, keys = brickFields) {
   if (!Number.isInteger(size) || size < 1 || size > 2048) throw new RangeError('벽돌 크기는 1~2048 정수여야 합니다.');
-  const sampler = createBrickSampler(input);
-  const fields = Object.fromEntries(
-    ['brickMask', 'mortarMask', 'damageMask', 'surfaceNoise', 'brickVariation', 'height'].map(key => [key, new Float32Array(size * size)]),
-  );
-  fields.brickId = new Uint32Array(size * size);
-  const keys = Object.keys(fields);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+  const sampler = createBrickSampler(input, keys);
+  const fields = Object.fromEntries(keys.map(key => [key, key === 'brickId' ? new Uint32Array(size * size) : new Float32Array(size * size)]));
+  if (keys.length) for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const values = sampler.sample(x / size, y / size), index = y * size + x;
     for (const key of keys) fields[key][index] = values[key];
   }

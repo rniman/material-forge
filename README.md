@@ -138,7 +138,7 @@ Source → Height 생성 → 선택적 레이어 합성 → Levels → Filters
 
 `npm test`에는 벽돌 코어 7개·맵 9개·Worker/UI 6개 검사도 포함합니다. UI는 정적 렌더 검사이고 실제 브라우저 검사가 아닙니다. `npm run verify:brick`은 벽돌 반복 36개 설정, 256~2048px 필드 비교와 검사 이미지를 `validation/m4-brick/`에 생성합니다. `npm run verify:brick-maps`는 재질 맵 5종의 256~2048px 비교·PNG와 96px 초안 차이를 `validation/m4-brick-maps/`에 기록합니다. 재질의 브라우저 출력 검사는 아닙니다.
 
-자동 검사 116개에는 벽돌 가로 수 입력, Undo/Redo, 재질 저장·출력과 패킹 회귀 검사가 포함됩니다. 3D 검사는 형상·반복·Normal 규약·기록용 WebGL 대역·정적 UI 범위이며 실제 GPU 검사는 아닙니다. [3D 기록](docs/M4_3D_PREVIEW.md)을 참조하세요. `npm run verify:brick-output`은 샘플 재질 ZIP·PNG·프로젝트와 복원 비교 자료를 `validation/m4-output/`에 만듭니다. `python tools/brick-output-verify.py`는 Python 표준 라이브러리로 샘플 ZIP·PNG를 독립 확인합니다. 자세한 범위는 [저장·출력 기록](docs/M4_PROJECT_OUTPUT.md)을 참조하세요.
+자동 검사 117개에는 벽돌 가로 수 입력, Undo/Redo, 재질 저장·출력, 선택 맵 계산과 패킹 회귀 검사가 포함됩니다. [2048px 단일 PNG 전후 측정](docs/M4_PROJECT_OUTPUT.md#2048px-단일-재질-png-측정-2026-12-11)을 참조하세요. 3D 검사는 형상·반복·Normal 규약·기록용 WebGL 대역·정적 UI 범위이며 실제 GPU 검사는 아닙니다. [3D 기록](docs/M4_3D_PREVIEW.md)을 참조하세요. `npm run verify:brick-output`은 샘플 재질 ZIP·PNG·프로젝트와 복원 비교 자료를 `validation/m4-output/`에 만듭니다. `python tools/brick-output-verify.py`는 Python 표준 라이브러리로 샘플 ZIP·PNG를 독립 확인합니다. 자세한 범위는 [저장·출력 기록](docs/M4_PROJECT_OUTPUT.md)을 참조하세요.
 
 `npm run verify:custom`은 커스텀 샘플 5맵 PNG·JSON·ZIP과 복원 비교 자료를 `validation/custom-material/`에 생성합니다. `python tools/custom-material-verify.py`는 Python 표준 라이브러리로 ZIP/PNG CRC·RGBA·해시를 독립 확인합니다. 실제 브라우저/GPU 검사는 아닙니다.
 

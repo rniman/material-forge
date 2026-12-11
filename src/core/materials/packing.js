@@ -1,12 +1,24 @@
 import { validateMaterialPacking, PACKING_CHANNELS } from '../../settings/material-packing.js';
 
 const sourceMap = source => source.startsWith('normal') ? ['normal', { normalR: 0, normalG: 1, normalB: 2 }[source]] : [source, 0];
+const isConstant = source => ['metallic', 'const0', 'const1'].includes(source);
+
+export function materialOutputDependencies(selected, packing) {
+  const maps = new Set(selected);
+  if (maps.delete('packed')) {
+    for (const { source } of Object.values(packing.channels)) {
+      if (!isConstant(source)) maps.add(sourceMap(source)[0]);
+    }
+  }
+  return [...maps];
+}
+
 export function packMaterialMaps(maps, size, input) {
   if (!Number.isInteger(size) || size < 1 || size > 2048) throw new RangeError('패킹 해상도는 1~2048 정수여야 합니다.');
   const settings = validateMaterialPacking(input), length = size * size * 4;
   const descriptors = PACKING_CHANNELS.map(key => {
     const entry = settings.channels[key];
-    if (['metallic', 'const0', 'const1'].includes(entry.source)) return { ...entry, value: entry.source === 'const1' ? 255 : 0 };
+    if (isConstant(entry.source)) return { ...entry, value: entry.source === 'const1' ? 255 : 0 };
     const [map, component] = sourceMap(entry.source), pixels = maps?.[map];
     if (!(pixels instanceof Uint8Array || pixels instanceof Uint8ClampedArray) || pixels.length !== length) throw new TypeError(`패킹 소스 ${map}의 RGBA 크기가 잘못되었습니다.`);
     return { ...entry, pixels, component };

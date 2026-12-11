@@ -1,0 +1,179 @@
+{
+  "baseline": "4199822",
+  "node": "22.15.0",
+  "cpu": "AMD Ryzen 5 5600X",
+  "platform": "win32-x64",
+  "resolution": 2048,
+  "material": "brick",
+  "geometry": {
+    "seed": 42,
+    "columns": 4,
+    "rows": 12
+  },
+  "packing": "ORM",
+  "runsPerMapPerVersion": 3,
+  "results": {
+    "height": {
+      "rgbaSha256": "f42a9e427fc3c39a258dcc442370bd76eb06d33cc0013c5778ce18156c0e53ea",
+      "before": {
+        "milliseconds": [
+          6818.91,
+          7025.54,
+          6439.65
+        ],
+        "peakMiB": [
+          250.46,
+          250.42,
+          250.39
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          2530.25,
+          2647.27,
+          2899.84
+        ],
+        "peakMiB": [
+          92.45,
+          91.52,
+          92.8
+        ]
+      }
+    },
+    "normal": {
+      "rgbaSha256": "c7a4a05323655e40d98e483b8982efcf1ee02bbbeb49eea66777dcb9a699b963",
+      "before": {
+        "milliseconds": [
+          7522.88,
+          7053.54,
+          7424.8
+        ],
+        "peakMiB": [
+          250.15,
+          250.39,
+          250.57
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          3872.82,
+          3753.3,
+          3166.45
+        ],
+        "peakMiB": [
+          93.71,
+          95.58,
+          95.76
+        ]
+      }
+    },
+    "ao": {
+      "rgbaSha256": "5725782ea5d36383786d8641674a25724eeb345d6dbe85cc11bbf3e41f87b8fe",
+      "before": {
+        "milliseconds": [
+          6695.68,
+          6370.03,
+          6723.72
+        ],
+        "peakMiB": [
+          250.3,
+          250.37,
+          250.28
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          4571.14,
+          5097.28,
+          4269.43
+        ],
+        "peakMiB": [
+          107.8,
+          107.93,
+          108.07
+        ]
+      }
+    },
+    "baseColor": {
+      "rgbaSha256": "ee38dfe5aeeeadf4b6b5bf378ac1cfa9e78f0001f9752e1f6d6056be021149f3",
+      "before": {
+        "milliseconds": [
+          7216.1,
+          6475.31,
+          6588.98
+        ],
+        "peakMiB": [
+          250.2,
+          250.27,
+          250.38
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          3394.65,
+          3609.42,
+          3192.45
+        ],
+        "peakMiB": [
+          139.8,
+          139.65,
+          139.83
+        ]
+      }
+    },
+    "roughness": {
+      "rgbaSha256": "f8c879ba966c150f11098348ad9826605d8b9dcbf92a26e6dd426a6f0f73a3e9",
+      "before": {
+        "milliseconds": [
+          6974.35,
+          7153.86,
+          6344.92
+        ],
+        "peakMiB": [
+          250.59,
+          250.29,
+          250.32
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          2655.75,
+          2829.82,
+          2643.2
+        ],
+        "peakMiB": [
+          139.57,
+          140.19,
+          141.89
+        ]
+      }
+    },
+    "packed": {
+      "rgbaSha256": "d022e509375fc9fee11355c307cc9708775409da5e6fc0f03a2c864e24657f39",
+      "before": {
+        "milliseconds": [
+          7653.47,
+          7433.67,
+          7468.31
+        ],
+        "peakMiB": [
+          282.48,
+          266.46,
+          266.38
+        ]
+      },
+      "after": {
+        "milliseconds": [
+          5929.52,
+          5035.05,
+          5131.07
+        ],
+        "peakMiB": [
+          186.44,
+          186.21,
+          186.13
+        ]
+      }
+    }
+  }
+}

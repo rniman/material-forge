@@ -112,3 +112,22 @@ HTML 컨벤션 사이트는 웹 도구에서 접근하지 못해 최신 내용·
 ## 현재 재질 제작 구성
 
 상단 재질 제작에서 Brick·Stone·Concrete·Tile·Custom을 선택한다. 전용 3종은 [전용 생성기](DEDICATED_MATERIALS.md), 자유 조합은 [Custom](CUSTOM_MATERIAL.md)을 참조한다. 기존 Brick 생성기·파일 계약을 유지하며 앞 절의 완료 수치·초기 UI 이름은 당시 기록이다. 실제 브라우저/GPU 검증 대기 상태도 유지한다.
+
+## 2048px 단일 재질 PNG 측정 (2026-12-11)
+
+재질 5종의 출력 Worker는 선택한 맵에 필요한 형상 필드와 파생 맵을 계산한다. 예를 들어 Normal에는 공통 높이 샘플이 필요하지만 Height PNG용 RGBA 버퍼는 필요하지 않다. Packed와 선택 ZIP은 참조한 맵을 한 번씩 계산한다. 상수 채널만 패킹하면 형상 생성을 건너뛴다.
+
+Windows x64, Ryzen 5 5600X, Node 22.15.0에서 커밋 `4199822`와 변경 후 코드를 비교했다. Brick 4열·12행, Seed 42, 기본 맵 설정, 2048×2048로 고정했다. 각 버전의 측정 도구를 같은 esbuild로 번들하고, 맵마다 독립 Node 프로세스에서 3회 순차 실행했다. 표는 중앙값이다. 시간은 Worker가 사용하는 작업 함수의 생성·패킹·PNG 인코딩을 포함한다. 메모리는 PNG를 디코딩하기 직전까지 해당 프로세스가 기록한 최대 RSS다. 브라우저 UI와 다운로드 시간은 측정 범위 밖이다.
+
+| 단일 PNG | 시간 전 → 후 (초) | 최대 RSS 전 → 후 (MiB) |
+|---|---:|---:|
+| Base Color | 6.59 → 3.39 | 250.3 → 139.8 |
+| Height | 6.82 → 2.65 | 250.4 → 92.5 |
+| Normal | 7.42 → 3.75 | 250.4 → 95.6 |
+| Roughness | 6.97 → 2.66 | 250.3 → 140.2 |
+| AO | 6.70 → 4.57 | 250.3 → 107.9 |
+| Packed (ORM) | 7.47 → 5.13 | 266.5 → 186.2 |
+
+여섯 출력 모두 전후 2048px PNG에서 디코딩한 RGBA의 SHA-256이 같았다. 256px에서도 재질 5종 × 설정 2종 × 출력 6종의 RGBA 전체 배열 60쌍이 기준 커밋과 일치했다. 256px 비교에는 Normal 방향과 강도 0, AO 강도 0, 커스텀 거칠기의 높이 영향, Normal 성분을 사용하는 채널 패킹을 포함했다.
+
+현재 버전의 단일 측정은 `node tools/material-png-benchmark.mjs height`로 실행한다. 인자는 표의 맵 키(`baseColor`, `height`, `normal`, `roughness`, `ao`, `packed`)다. [측정 도구](../tools/material-png-benchmark.mjs)와 [36회 측정값 및 픽셀 해시](../validation/single-map-output/benchmark.json)를 참조한다.

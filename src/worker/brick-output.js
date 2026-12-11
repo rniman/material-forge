@@ -11,7 +11,7 @@ import { isSurfaceMaterial, validateSurfaceProject } from '../settings/surface-m
 import { generateSurfaceMaterial } from '../core/materials/surface.js';
 import { surfaceFileStem, surfaceMapFilename } from '../output/surface-project-file.js';
 import { MATERIAL_OUTPUT_MAPS } from '../settings/material-packing.js';
-import { packMaterialMaps, materialPackingInfo } from '../core/materials/packing.js';
+import { packMaterialMaps, materialPackingInfo, materialOutputDependencies } from '../core/materials/packing.js';
 
 export function runBrickExport(job, progress = () => {}, custom = false, material = custom ? 'custom' : 'brick') {
   const surface = isSurfaceMaterial(material);
@@ -24,9 +24,11 @@ export function runBrickExport(job, progress = () => {}, custom = false, materia
   const selected = job.kind === pngKind ? [job.map] : settings.output.maps;
   if (!selected.length || selected.some(map => !MATERIAL_OUTPUT_MAPS.includes(map))) throw new TypeError('출력할 재질 맵을 선택하세요.');
   const size = settings.output.resolution, total = selected.length + 2;
-  progress({ stage: `${surface ? material : custom ? '커스텀' : '벽돌'} · 맵 5종 계산`, done: 0, total });
-  // The seven intermediate fields are not retained in the export runner/cache.
-  const { maps, mapInfo } = surface ? generateSurfaceMaterial(material, settings.geometry, size, settings.mapSettings) : (custom ? generateCustomMaterial : generateBrickMaterial)(settings.geometry, size, settings.mapSettings);
+  const required = materialOutputDependencies(selected, settings.output.packing);
+  progress({ stage: required.length ? `${material} · ${required.join(', ')} 계산` : '상수 채널 패킹', done: 0, total });
+  const { maps, mapInfo } = !required.length ? { maps: {}, mapInfo: {} }
+    : surface ? generateSurfaceMaterial(material, settings.geometry, size, settings.mapSettings, required)
+    : (custom ? generateCustomMaterial : generateBrickMaterial)(settings.geometry, size, settings.mapSettings, required);
   const descriptionsInfo = { ...mapInfo };
   if (selected.includes('packed')) {
     maps.packed = packMaterialMaps(maps, size, settings.output.packing);

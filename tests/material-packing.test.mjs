@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { buildArtifact, root } from '../tools/build.mjs';
 import { decodeRgbaPng } from '../tools/inspect-png.mjs';
 import { MATERIAL_PACK_DEFAULTS, MATERIAL_PACK_PRESETS, PACKING_CHANNELS, validateMaterialPacking, packingPresetId, MATERIAL_PACK_SOURCES, MATERIAL_OUTPUT_MAPS } from '../src/settings/material-packing.js';
-import { packMaterialMaps, packedPreviewPixels } from '../src/core/materials/packing.js';
+import { materialOutputDependencies, packMaterialMaps, packedPreviewPixels } from '../src/core/materials/packing.js';
 import { createBrickProject, parseBrickProject, validateBrickProjectSettings, equalBrickProjectSettings } from '../src/settings/brick-project.js';
 import { createCustomProject, parseCustomProject, validateCustomProjectSettings, equalCustomProjectSettings } from '../src/settings/custom-project.js';
 import { createSurfaceProject, parseSurfaceProject, validateSurfaceProjectSettings, equalSurfaceSettings } from '../src/settings/surface-material.js';
@@ -34,6 +34,39 @@ const json = bytes => JSON.parse(new TextDecoder().decode(bytes));
 const customPacking = () => ({ version: 1, channels: { r: { source: 'height', invert: true }, g: { source: 'normalG', invert: false }, b: { source: 'const1', invert: true }, a: { source: 'roughness', invert: true } } });
 const validateFor = type => type === 'brick' ? validateBrickProjectSettings : type === 'custom' ? validateCustomProjectSettings : settings => validateSurfaceProjectSettings(type, settings);
 const equalFor = type => type === 'brick' ? equalBrickProjectSettings : type === 'custom' ? equalCustomProjectSettings : equalSurfaceSettings;
+
+test('Single-map generation skips unrelated maps and packed constants need no geometry', () => {
+  const normalPacking = structuredClone(customPacking());
+  normalPacking.channels.r.source = 'normalR';
+  normalPacking.channels.a.source = 'normalB';
+  assert.deepEqual(materialOutputDependencies(['packed', 'normal'], normalPacking), ['normal']);
+  assert.deepEqual(materialOutputDependencies(['packed'], MATERIAL_PACK_DEFAULTS), ['ao', 'roughness']);
+  const constants = structuredClone(MATERIAL_PACK_DEFAULTS);
+  constants.channels.r = { source: 'metallic', invert: true };
+  constants.channels.g = { source: 'const1', invert: true };
+  assert.deepEqual(materialOutputDependencies(['packed'], constants), []);
+  const runner = createJobRunner();
+  for (const type of types) {
+    const document = create(type, { output: { resolution: 256, packing: constants } });
+    const png = runner.run({ kind: kind(type, 'png'), document, map: 'packed' });
+    const pixels = decodeRgbaPng(png.bytes).pixels;
+    assert.ok(pixels.every((value, i) => value === [255, 0, 0, 255][i % 4]));
+  }
+  for (const type of types) {
+    const material = type === 'brick' ? generateBrickMaterial : type === 'custom' ? generateCustomMaterial : generateSurfaceMaterial.bind(null, type);
+    const full = material({}, 32);
+    for (const map of Object.keys(full.maps)) {
+      const one = material({}, 32, {}, [map]);
+      assert.deepEqual(Object.keys(one.maps), [map]);
+      assert.deepEqual(one.maps[map], full.maps[map]);
+      if (type === 'brick' && ['height', 'normal', 'ao'].includes(map)) assert.deepEqual(Object.keys(one.fields), ['height']);
+    }
+  }
+  const neutral = generateBrickMaterial({}, 32, { normalStrength: 0, aoIntensity: 0 }, ['normal', 'ao']);
+  assert.deepEqual(neutral.fields, {});
+  assert.deepEqual([...neutral.maps.normal.subarray(0, 4)], [127, 127, 255, 255]);
+  assert.ok(neutral.maps.ao.every(value => value === 255));
+});
 
 test('Packing schema validates complete versioned channels, rejects malformed values and detaches input', () => {
   assert.deepEqual(validateMaterialPacking(), MATERIAL_PACK_DEFAULTS);
