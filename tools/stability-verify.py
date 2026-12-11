@@ -12,13 +12,13 @@ from PIL import Image, ImageDraw
 root = Path(__file__).resolve().parent.parent
 folder = root / 'validation/stability'
 # Bind the report to a fresh test run instead of accepting an old saved log.
-html = (root / 'noise_forge.html').read_bytes()
+html = (root / 'material_forge.html').read_bytes()
 result = subprocess.run([shutil.which('npm.cmd') or shutil.which('npm'), 'test'], cwd=root,
                         capture_output=True, text=True, encoding='utf-8')
 (folder / 'unit-tests.tap').write_text(result.stdout + result.stderr, encoding='utf-8')
 if result.returncode:
     raise RuntimeError('npm test failed; see validation/stability/unit-tests.tap')
-assert (root / 'noise_forge.html').read_bytes() == html, 'HTML changed during verification'
+assert (root / 'material_forge.html').read_bytes() == html, 'HTML changed during verification'
 passed = re.search(r'^# pass (\d+)$', result.stdout, re.MULTILINE)
 assert passed and int(passed[1]) > 0
 assert re.search(r'^# fail 0$', result.stdout, re.MULTILINE)

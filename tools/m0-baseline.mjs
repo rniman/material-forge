@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const useModules = process.argv.includes('--modules');
-const html = fs.readFileSync(path.join(root, useModules ? 'noise_forge.html' : 'validation/m0/source.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, useModules ? 'material_forge.html' : 'validation/m0/source.html'), 'utf8');
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
 function section(start, end) {
   const a = html.indexOf(start), b = html.indexOf(end, a);

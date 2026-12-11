@@ -6,7 +6,7 @@ Copyright (c) 2026 rniman. 이 프로젝트는 [MIT 라이선스](LICENSE)로 �
 
 **Procedural Texture & Material Tool** — 게임·셰이더용 절차적 텍스처와 Seed 기반 재질 제작을 위한 가벼운 브라우저 도구입니다. 기존 Noise Forge에서 이름을 변경했습니다.
 
-현재 배포 HTML의 **재질 제작**에서 **Brick·Stone·Concrete·Tile·Custom**을 선택합니다. 앞의 네 유형은 전용 생성기이며 Custom은 프리셋 없이 기존 21개 소스·두 레이어 합성·Levels·필터를 자유롭게 조합합니다. 모든 유형이 Worker에서 Base Color·Height·Normal·Roughness·AO를 만들고 2D·평면/구 3D·자유 회전·조명·반복, 프로젝트 저장/복원과 PNG/ZIP 출력을 지원합니다. 재질 선형 맵은 **Channel Packing**에서 ORM·Unity HDRP·사용자 지정 RGBA로 PNG/ZIP 출력합니다. 개별 마스크·Color Ramp·기존 텍스처 패킹은 **텍스처·마스크 도구**에서 사용합니다. 실행 파일명 `noise_forge.html`과 저장 키는 유지합니다. [전용 생성기와 파일 계약](docs/DEDICATED_MATERIALS.md)을 참조하세요.
+현재 배포 HTML의 **재질 제작**에서 **Brick·Stone·Concrete·Tile·Custom**을 선택합니다. 앞의 네 유형은 전용 생성기이며 Custom은 프리셋 없이 기존 21개 소스·두 레이어 합성·Levels·필터를 자유롭게 조합합니다. 모든 유형이 Worker에서 Base Color·Height·Normal·Roughness·AO를 만들고 2D·평면/구 3D·자유 회전·조명·반복, 프로젝트 저장/복원과 PNG/ZIP 출력을 지원합니다. 재질 선형 맵은 **Channel Packing**에서 ORM·Unity HDRP·사용자 지정 RGBA로 PNG/ZIP 출력합니다. 개별 마스크·Color Ramp·기존 텍스처 패킹은 **텍스처·마스크 도구**에서 사용합니다. [전용 생성기와 파일 계약](docs/DEDICATED_MATERIALS.md)을 참조하세요.
 
 벽돌 형상 코어 `mf-brick-v1`과 맵 코어 `mf-brick-maps-v1`을 Worker·재질 UI에 연결했습니다. 공통 벽돌·줄눈·손상 필드를 공유합니다. 사용법과 실제 검증 범위는 [벽돌 Worker·UI](docs/M4_WORKSPACE.md), 코어 API는 [M4 벽돌 코어](docs/M4_BRICK_CORE.md)와 [벽돌 맵 연결](docs/M4_BRICK_MAPS.md)을 참조하세요.
 
@@ -39,7 +39,7 @@ Copyright (c) 2026 rniman. 이 프로젝트는 [MIT 라이선스](LICENSE)로 �
 
 ## 실행과 기본 사용
 
-1. `noise_forge.html`을 브라우저에서 엽니다. 기본 화면은 **재질 제작 → Brick**입니다.
+1. [material_forge.html](material_forge.html)을 브라우저에서 엽니다. 기본 화면은 **재질 제작 → Brick**입니다.
 2. 설정 패널의 **Generator (생성 방식)**에서 Brick·Stone·Concrete·Tile·Custom을 선택합니다.
 3. Stone은 불규칙한 돌·틈·깨짐, Concrete는 골재·기포, Tile은 행·열·줄눈·경사, Brick은 기존 개별 높이·손상을 조절합니다. Custom은 기본 소스부터 Source·Blend·Levels·Filters·색상·Roughness를 조합합니다.
 4. 맵 5종·2×2·3D 평면/구·조명·반복·자유 회전을 확인합니다. 조절값은 영문과 한국어를 함께 표시합니다.
@@ -58,9 +58,9 @@ npm run build
 npm test
 ```
 
-개발 원본은 `src/`이며 빌드 산출물은 기존 경로의 `noise_forge.html`입니다. 배포 파일은 직접 수정하지 않고 원본을 수정한 뒤 다시 빌드합니다. React·ReactDOM 18.3.1, fflate 0.8.2와 esbuild 0.28.2를 lockfile로 고정했습니다. Worker 코드와 예제 이미지도 단일 HTML에 포함합니다. 라이선스는 [고지 문서](THIRD_PARTY_NOTICES.md)와 HTML 안에 포함합니다.
+개발 원본은 `src/`이며 기본 배포 파일은 `material_forge.html`입니다. 이번 릴리스에는 이전 경로를 사용하는 분들을 위해 같은 내용의 `noise_forge.html`도 생성합니다. 어느 파일이든 하나만 있으면 실행할 수 있습니다. 배포 파일은 직접 수정하지 않고 원본을 수정한 뒤 다시 빌드합니다. React·ReactDOM 18.3.1, fflate 0.8.2와 esbuild 0.28.2를 lockfile로 고정했습니다. Worker 코드와 예제 이미지도 단일 HTML에 포함합니다. 라이선스는 [고지 문서](THIRD_PARTY_NOTICES.md)와 HTML 안에 포함합니다.
 
-재현하려는 커밋을 새로 체크아웃한 뒤 위 명령을 순서대로 실행하세요. Git에는 `validation/`의 비교 자료와 예제 이미지도 포함되어 있어 별도 생성 단계가 필요 없습니다. `git diff --exit-code -- noise_forge.html THIRD_PARTY_NOTICES.md`로 재빌드 결과가 배포본과 일치하는지 확인할 수 있습니다.
+재현하려는 커밋을 새로 체크아웃한 뒤 위 명령을 순서대로 실행하세요. Git에는 `validation/`의 비교 자료와 예제 이미지도 포함되어 있어 별도 생성 단계가 필요 없습니다. `git diff --exit-code -- material_forge.html noise_forge.html THIRD_PARTY_NOTICES.md`로 재빌드 결과가 배포본과 일치하는지 확인할 수 있습니다.
 
 `npm test`는 설정·이력·파일/저장소 오류 처리·출력 모듈·정적 React 렌더·빌드 검사와 M0 대표 설정 5종의 256px 맵 25개 해시 비교를 실행합니다. Node Worker 실행·취소·캐시, ZIP 내부 PNG·설정 및 예제 일치 검사도 포함합니다. 실제 브라우저 테스트는 아닙니다. M0 비교와 Python/Pillow 이미지 검증 명령은 [M1 기반 정비](docs/M1_FOUNDATION.md)에 있습니다.
 

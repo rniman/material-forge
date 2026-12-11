@@ -1,6 +1,8 @@
 # Material Forge 사용 가이드
 
-상단 **재질 제작**에서 Brick·Stone·Concrete·Tile·Custom을 선택한다. 기본은 Brick이다. 앞의 네 유형은 전용 생성기, Custom은 프리셋 없이 기본 소스부터 자유롭게 조합하는 작업이다. 실행 파일은 기존 `noise_forge.html`이다.
+상단 **재질 제작**에서 Brick·Stone·Concrete·Tile·Custom을 선택한다. 기본은 Brick이다. 앞의 네 유형은 전용 생성기, Custom은 프리셋 없이 기본 소스부터 자유롭게 조합하는 작업이다. 기본 실행 파일은 [material_forge.html](../material_forge.html)이다.
+
+기존 파일을 브라우저에서 직접 열어 사용했다면, 새 파일 경로에서 저장한 프리셋 목록이 보이지 않을 수 있다. 전환 전에 기존 `noise_forge.html`의 **텍스처·마스크 도구 → 프리셋**에서 저장한 항목 옆 **JSON**을 눌러 백업한다. 새 파일에서 **열기 (JSON)**로 적용하고, 목록에 보관하려면 프리셋 이름을 입력해 저장한다.
 
 ## 어떤 작업을 선택할까?
 

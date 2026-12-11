@@ -16,7 +16,9 @@ test('Single HTML embeds runtime, parses as classic JS and builds reproducibly',
   new vm.Script(first.workerSource);
   assert.match(first.licenses,/fflate 0.8.2/);
   for(const output of Object.values(first.workerMetafile.outputs))assert.ok(output.imports.length===0);
-  assert.equal(await fs.readFile(path.join(root,'noise_forge.html'),'utf8'),first.html,'Distribution must be rebuilt after edits');
+  for (const name of ['material_forge.html', 'noise_forge.html']) {
+    assert.equal(await fs.readFile(path.join(root, name), 'utf8'), first.html, `${name} must match the standalone build`);
+  }
   assert.match(first.html,/^<!DOCTYPE html>/);
   assert.ok(first.html.indexOf('<meta charset="utf-8">')<1024);
   assert.doesNotMatch(first.html,/<script\b[^>]*\bsrc\s*=|<link\b[^>]*\b(?:href)\s*=|text\/babel|unpkg\.com/);

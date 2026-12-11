@@ -50,7 +50,9 @@ export async function buildArtifact() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const artifact = await buildArtifact();
+  await fs.writeFile(path.join(root, 'material_forge.html'), artifact.html);
+  // Keep the previous entry point usable as a standalone file for the transition release.
   await fs.writeFile(path.join(root, 'noise_forge.html'), artifact.html);
   await fs.writeFile(path.join(root, 'THIRD_PARTY_NOTICES.md'), artifact.licenses);
-  console.log(`Built noise_forge.html (${Buffer.byteLength(artifact.html)} bytes); runtime dependencies embedded.`);
+  console.log(`Built material_forge.html and compatibility copy noise_forge.html (${Buffer.byteLength(artifact.html)} bytes each); runtime dependencies embedded.`);
 }

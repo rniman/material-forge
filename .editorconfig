@@ -11,5 +11,5 @@ indent_size = 2
 indent_size = 4
 
 # Generated distribution retains the build tool formatting.
-[noise_forge.html]
+[{material_forge,noise_forge}.html]
 indent_size = unset

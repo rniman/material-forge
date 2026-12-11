@@ -68,7 +68,7 @@ def audit(folder):
 
 
 reference = audit(BASE / 'reference')
-result = {'referenceOutputsVerified': 102, 'sourceMatchesReference': sha((ROOT / 'noise_forge.html').read_bytes()) == reference['sourceSha256'],
+result = {'referenceOutputsVerified': 102, 'sourceMatchesReference': sha((ROOT / 'material_forge.html').read_bytes()) == reference['sourceSha256'],
           'referenceKnownFailures': [c['name'] for c in reference['checks'] if not c['pass']]}
 if len(sys.argv) > 1:
     folder = (ROOT / sys.argv[1]).resolve()

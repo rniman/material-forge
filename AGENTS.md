@@ -6,10 +6,10 @@
 - 제품명은 Material Forge, 설명은 Procedural Texture & Material Tool이다. 텍스처·마스크 도구와 Brick·Stone·Concrete·Tile·Custom 재질 생성을 제공한다. 실제 브라우저·GPU·오프라인 제작 흐름은 검증 대기다.
 - 초기 재질 범위는 벽돌·돌·콘크리트 3종의 불투명 비금속 표면이다. 상세 범위는 `docs/PRODUCT_SCOPE.md`를 기준으로 한다.
 - 벽돌 하나의 맵 일관성을 먼저 검증한 뒤 돌·콘크리트로 확장한다. Seed에서 파생한 공통 형태·마스크를 맵 간 공유한다.
-- 현재 실행 파일명 `noise_forge.html`, 내부 식별자, `nf_presets` 저장 키는 호환성을 위해 유지한다. 이름 변경만으로 데이터 마이그레이션을 수행하지 않는다.
+- 기본 실행 파일은 `material_forge.html`이다. 이름을 전환하는 이번 릴리스에는 같은 내용의 `noise_forge.html`도 배포한다. 내부 식별자와 `nf_presets` 저장 키는 유지한다.
 - 사용자 요청 범위를 우선한다. 문서 작업만으로 UI·알고리즘을 수정하지 않는다.
 - 문서는 한국어를 기본으로 하고 필요한 영문 용어를 병기한다.
-- 개발 원본은 `src/`, 단일 HTML 산출물은 `noise_forge.html`이다. 빌드는 `npm run build`, 로컬 검사는 `npm test`이며 실제 범위는 README를 확인한다. 산출물을 직접 편집하지 않는다.
+- 개발 원본은 `src/`, 기본 단일 HTML 산출물은 `material_forge.html`이다. 빌드는 `npm run build`, 로컬 검사는 `npm test`이며 실제 범위는 README를 확인한다. 산출물을 직접 편집하지 않는다.
 - 먼저 `README.md`, `docs/USER_GUIDE.md`, `docs/ROADMAP.md`, `docs/UI_REVIEW.md`를 확인한다. 계획과 구현 완료를 구분한다.
 
 ## HTML·JSX 컨벤션 참조
