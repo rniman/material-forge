@@ -1,14 +1,14 @@
 # Custom 자유 조합 재질
 
-기준: 2026-10-17. 상단 **재질 제작**은 Brick·Stone·Concrete·Tile·Custom을 제공한다. Custom은 기존 Procedural 생성기의 새 표시 이름이며 `material: custom`, `mf-custom-maps-v1` / `nf-v4-stable` 계약과 결과를 유지한다. 전용 생성기 3종의 구현은 [Stone·Concrete·Tile](DEDICATED_MATERIALS.md)에 기록한다.
+재질 제작의 **자유 조합(Custom)**은 기존 Procedural 작업을 이어받는다. `material: custom`과 `mf-custom-maps-v1`을 유지하며 새 형태 소스는 `nf-v5`를 쓴다. `nf-v4-stable` 파일은 저장한 버전으로 복원한다. 전용 생성기 3종의 구현은 [Stone·Concrete·Tile](DEDICATED_MATERIALS.md)에 기록한다.
 
 ## 프리셋 없는 시작
 
-**Generator → Custom**에서 기본 소스부터 Source → Blend → Levels·Filters → Color·Roughness 순으로 조합한다. Stone·Concrete·Tile 예제 버튼을 UI에서 제거했다. 해당 유형은 각각 전용 Generator에서 제작한다. 이전 예제 JSON은 전체 custom 레시피이므로 Custom에서 그대로 열고 수정할 수 있다. 기존 레시피 데이터·검사 도구는 과거 결과의 재현 자료로 보존하며 새 전용 생성기를 대신하지 않는다. 텍스처·마스크 도구의 기존 프리셋은 유지한다.
+**재질 조절 → 자유 조합**에서 기본 소스부터 Source → Blend → Levels·Filters → Color·Roughness 순으로 조합한다. Stone·Concrete·Tile 예제 버튼을 UI에서 제거했다. 해당 유형은 각각 전용 카드에서 제작한다. 이전 예제 JSON은 전체 custom 레시피이므로 Custom에서 그대로 열고 수정할 수 있다. 기존 레시피 데이터·검사 도구는 과거 결과의 재현 자료로 보존하며 새 전용 생성기를 대신하지 않는다. 텍스처·마스크 도구의 기존 프리셋은 유지한다.
 
 ## 통합 생성기 선택
 
-상단은 **재질 제작 / 텍스처·마스크 도구**, 재질 설정의 **Generator (생성 방식)**는 Brick·Stone·Concrete·Tile·Custom 순서다. 기본은 Brick이다. Brick은 기존 전용 코어·모든 조절값을 그대로 사용한다. Stone·Concrete·Tile은 별도 규칙·파일 material·버전을 갖는다. Custom의 Pattern → Brick은 단순 반복 높이 패턴이다.
+상단은 **재질 제작 / 텍스처·마스크 도구**, 재질 카드는 벽돌·돌·콘크리트·타일·자유 조합 순서다. 기본은 Brick이다. Brick은 기존 전용 코어·모든 조절값을 그대로 사용한다. Stone·Concrete·Tile은 별도 규칙·파일 material·버전을 갖는다. Custom의 Pattern → Brick은 단순 반복 높이 패턴이다.
 
 `custom-material-workspace.jsx`가 다섯 작업 인스턴스를 고정 위치에 유지한다. 선택 전환은 데이터 변경이나 Undo 단계가 아니며 각 Seed·형상·맵·출력·Undo/Redo·2D/3D·회전/조명/반복·확대를 보존한다. 비선택 미리보기 Worker·전역 키·WebGL을 중지하고 진행 중 출력과 파일 세션은 시작한 생성기에 유지한다. 프로젝트·ZIP은 현재 유형만 저장하므로 새로고침 전 각 작업을 저장해야 한다. 전체 초기화도 현재 유형만 바꾼다.
 
@@ -16,7 +16,7 @@
 
 ## 기본 흐름
 
-1. 상단 **재질 제작 → Generator → Custom**로 전환한다. Material Seed와 Source Type·Scale을 정한다. 기존 21개 소스(노이즈 4·패턴 13·그라디언트 4)를 사용한다.
+1. **재질 제작 → 재질 조절 → 자유 조합**을 선택한다. Material Seed와 Source Type·Scale을 정한다. 기존 21개 소스(노이즈 4·패턴 13·그라디언트 4)를 사용한다.
 2. **고급 재질 설정**을 펼쳐 **Blend Layer 2**를 켜 두 번째 소스·Scale·Seed와 8개 Blend Mode·Opacity를 조합한다. fBm·Worley·Warp·패턴 세부 값은 고급의 Source Details에서 해당 소스에 맞춰 표시한다. 레이어 2의 소스·Scale·Seed 이외의 세부 값은 두 레이어가 공유한다.
 3. 같은 고급 영역의 Levels·Filters에서 Height를 보정한다. 필터를 켜야 Blur·Sharpen·Threshold·Posterize가 적용된다. Posterize 0·1은 비활성이다. Invert Height는 합성·Levels·필터 뒤 최종 높이를 뒤집는다.
 4. 핵심 설정의 Low/High Color·기본 Roughness와 고급의 Micro Variation·Micro Scale·Height Influence를 조절한다. 2D에서 Normal/AO를 선택하면 각 강도·방향·반경을 조절할 수 있다.

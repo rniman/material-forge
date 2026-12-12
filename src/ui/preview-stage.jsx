@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const limit = (n, min, max) => Math.max(min, Math.min(n, max));
 const centred = { x: 0, y: 0, size: 'fit' };
@@ -28,7 +28,9 @@ export function useViewport(active, nativeSize) {
   const [area, setArea] = useState({ width: 400, height: 400 });
   const { width, height } = area;
   const layout = layoutViewport(view, width, height, nativeSize);
-  const zoom = direction => setView(old => zoomAt(old, width, height, nativeSize, direction));
+  const zoom = useCallback(direction => {
+    setView(old => zoomAt(old, width, height, nativeSize, direction));
+  }, [width, height, nativeSize]);
 
   useEffect(() => {
     const node = stage.current;

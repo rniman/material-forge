@@ -1,68 +1,33 @@
 # Material Forge
 
-## 라이선스
+**Procedural Texture & Material Tool**
 
-Copyright (c) 2026 rniman. 이 프로젝트는 [MIT 라이선스](LICENSE)로 배포합니다. 포함된 외부 라이브러리의 라이선스와 저작권 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하세요.
+브라우저에서 게임·셰이더용 표면과 마스크를 만드는 도구입니다. [material_forge.html](material_forge.html)을 열면 벽돌 재질로 시작합니다. 실행에는 Node.js나 npm이 필요 없습니다.
 
-**Procedural Texture & Material Tool** — 게임·셰이더용 절차적 텍스처와 Seed 기반 재질 제작을 위한 가벼운 브라우저 도구입니다. 기존 Noise Forge에서 이름을 변경했습니다.
+[사용 가이드](docs/USER_GUIDE.md) · [개발과 빌드](#개발과-빌드) · [구조와 방향](#구조와-방향) · [검증 명령](#검증-명령) · [문서](#문서)
 
-현재 배포 HTML의 **재질 제작**에서 **Brick·Stone·Concrete·Tile·Custom**을 선택합니다. 앞의 네 유형은 전용 생성기이며 Custom은 프리셋 없이 기존 21개 소스·두 레이어 합성·Levels·필터를 자유롭게 조합합니다. 모든 유형이 Worker에서 Base Color·Height·Normal·Roughness·AO를 만들고 2D·평면/구 3D·자유 회전·조명·반복, 프로젝트 저장/복원과 PNG/ZIP 출력을 지원합니다. 재질 선형 맵은 **Channel Packing**에서 ORM·Unity HDRP·사용자 지정 RGBA로 PNG/ZIP 출력합니다. 개별 마스크·Color Ramp·기존 텍스처 패킹은 **텍스처·마스크 도구**에서 사용합니다. [전용 생성기와 파일 계약](docs/DEDICATED_MATERIALS.md)을 참조하세요.
+기존 Noise Forge 사용자는 같은 내용의 [noise_forge.html](noise_forge.html)도 사용할 수 있습니다. 파일 경로가 바뀌면 브라우저에 저장한 프리셋이 보이지 않을 수 있습니다. 기존 파일의 **텍스처·마스크 도구 → 프리셋**에서 먼저 JSON으로 백업하세요.
 
-벽돌 형상 코어 `mf-brick-v1`과 맵 코어 `mf-brick-maps-v1`을 Worker·재질 UI에 연결했습니다. 공통 벽돌·줄눈·손상 필드를 공유합니다. 사용법과 실제 검증 범위는 [벽돌 Worker·UI](docs/M4_WORKSPACE.md), 코어 API는 [M4 벽돌 코어](docs/M4_BRICK_CORE.md)와 [벽돌 맵 연결](docs/M4_BRICK_MAPS.md)을 참조하세요.
+## 실행과 기본 사용
 
-넓은 창에서는 설정과 미리보기를 나란히 사용합니다. 720px 이하에서는 벽돌 미리보기로 시작하며 상단 **설정**에서 재질과 Seed를 바꿀 수 있습니다. 두 도구 모두 상단에서 실행 취소·다시 실행, JSON 열기·저장, **내보내기**를 이용합니다. 하단에서 생성 상태를 확인합니다. 2D에서는 휠로 확대하고 드래그로 이동합니다. 재질의 **A/B 비교**에서 기준을 보관한 뒤 2D 분할 보기 또는 3D 전환으로 비교합니다. **현재 맵 PNG**와 ZIP은 현재 B를 출력합니다. [화면 구성과 사용법](docs/USER_GUIDE.md#재질-제작-화면-구성)
-
-## 제품 범위
-
-재질 제작의 Brick·Stone·Concrete·Tile에는 전용 프리셋이 각각 2종 있습니다. **재질 조절**에서 같은 Seed로 형태·색·거칠기를 비교하고 프로젝트 JSON으로 저장할 수 있습니다. [전용 재질 프리셋 사용법](docs/USER_GUIDE.md#전용-재질-프리셋)
-
-단일 HTML 배포를 유지합니다. 기존 초기 범위인 벽돌·돌·콘크리트에 사용자 요청의 Tile·Custom을 추가했으며 모두 **불투명 비금속 표면**을 다룹니다. 개발 화면에서 [브라우저 조작 일부](docs/UI_REVIEW.md)를 확인했습니다. 배포 파일 직접 실행·오프라인·실제 GPU별 검증은 남아 있습니다.
-
-- 조작: 재질 선택, Seed, 크기·요철·균열 또는 줄눈·색상·거칠기 등 재질별 핵심 값 약 6~8개.
-- 목표 출력: Base Color, Height, Normal, Roughness, AO와 설정 JSON. Metallic은 비금속 상수 0으로 패킹하며 별도 생성기는 만들지 않습니다.
-- 목표 미리보기: 2D 맵·타일 확인, 간단한 3D 구·평면과 조명 조절.
-- 목표 출력 해상도: 512~2048px, 기존 256px 출력도 유지. 초기 파일 형식은 8비트 PNG입니다.
-- 기존 노이즈·패턴·마스크 기능은 텍스처·마스크 도구 작업으로 유지합니다.
-
-사용자 요청으로 두 소스·필터와 색상·거칠기를 조합하는 커스텀 재질 모드를 추가했습니다. 노드 편집기, 임의 다중 레이어, 페인팅, 모델·UV 작업, 침식 시뮬레이션은 제외합니다. 자세한 포함·제외 기준은 [제품 범위](docs/PRODUCT_SCOPE.md)에 있습니다.
+1. **재질 제작 → 재질 조절**에서 벽돌·돌·콘크리트·타일·자유 조합 중 하나를 선택합니다. 창 너비가 720px 이하면 상단 **설정**을 먼저 누릅니다.
+2. Seed와 핵심 값을 조절합니다. 전용 재질에는 각각 [프리셋 2종](docs/USER_GUIDE.md#전용-재질-프리셋)이 있습니다. **자유 조합**에서는 21개 소스와 두 레이어를 직접 조합할 수 있습니다.
+3. 2D 맵 썸네일을 선택하거나 3D 평면·구에서 조명과 반복을 확인합니다. **A/B 비교**를 눌러 기준을 보관한 뒤 설정을 바꾸면 두 결과를 비교할 수 있습니다.
+4. **저장**으로 현재 프로젝트 JSON을 받습니다. **현재 맵 PNG**는 맵 하나를 저장하고, **내보내기**는 파일 이름·해상도·ZIP 구성을 정하는 설정으로 이동합니다. 비교 중 저장과 출력은 현재 B를 사용합니다.
 
 ## 두 작업의 역할
-
-기존 ‘고급 텍스처’는 **텍스처·마스크 도구**로 이름을 바꿨습니다. 재질 제작과 개별 데이터 제작을 구분해 두 작업을 유지합니다.
 
 | 선택 | 만들고 확인하는 것 | 대표 작업 |
 |---|---|---|
 | 재질 제작 | Base Color·Height·Normal·Roughness·AO 5종, 2D/3D | 전용 Brick·Stone·Concrete·Tile 또는 Custom 자유 조합 |
 | 텍스처·마스크 도구 | 개별 맵·Color Ramp·Curvature·Edge·RGBA 패킹, 2D 채널 검사 | 흑백 마스크, 용암 색상, 셰이더용 채널 데이터 |
 
-소스·합성·필터 일부를 공유하지만 작업 간 설정·맵 전송은 지원하지 않습니다. 재질 제작은 실제 Roughness·AO·Height·Normal 성분·비금속 상수를 패킹하고, 텍스처 도구의 기존 패킹은 원래 소스 맵을 사용합니다. 기존 텍스처 JSON·프리셋은 텍스처·마스크 도구에서 사용하며 저장 키·파일 포맷·생성 결과는 유지합니다.
 
-## 실행과 기본 사용
+두 작업 간 설정·맵 전송은 지원하지 않습니다. 프로젝트는 저장한 도구와 재질을 선택한 뒤 엽니다. 전환 중에는 각 작업의 설정과 실행 취소 이력을 유지합니다. 새로고침 전에는 필요한 작업을 각각 저장하세요.
 
-1. [material_forge.html](material_forge.html)을 브라우저에서 엽니다. 기본 화면은 **재질 제작 → Brick**입니다.
-2. 설정 패널에서 **벽돌·돌·콘크리트·타일·자유 조합** 카드 중 하나를 선택합니다.
-3. Stone은 불규칙한 돌·틈·깨짐, Concrete는 골재·기포, Tile은 행·열·줄눈·경사, Brick은 기존 개별 높이·손상을 조절합니다. Custom은 기본 소스부터 Source·Blend·Levels·Filters·색상·Roughness를 조합합니다.
-4. 맵 5종·2×2·3D 평면/구·조명·반복·자유 회전을 확인합니다. 조절값은 영문과 한국어를 함께 표시합니다.
-5. 프로젝트 JSON과 PNG·ZIP을 저장합니다. 왼쪽 **출력·패킹 → 채널 패킹 설정**에서 ORM/HDRP 또는 채널별 소스·반전을 정하고 Packed PNG나 ZIP 포함을 선택할 수 있습니다. 기존 파일은 해당 Generator를 선택한 뒤 엽니다. 생성기별 설정·Undo/Redo·출력·보기를 전환 중 유지하며 JSON에는 선택한 생성기의 설정을 저장합니다. 새로고침 전 각 작업을 보관하세요.
-6. 기존 소스·프리셋·텍스처 JSON·Packed 출력은 상단 **텍스처·마스크 도구**에서 사용합니다.
+## 제품 범위
 
-배포 HTML에 React·ReactDOM과 변환된 JavaScript를 포함합니다. CDN·브라우저 Babel 의존성은 제거했습니다. 다만 네트워크를 끈 실제 브라우저 실행은 아직 검증하지 않아 오프라인 동작 완료로 표기하지 않습니다. HTML 이용에는 Node·npm 설치가 필요하지 않습니다.
-
-## 개발과 빌드
-
-Node.js 22 이상에서 프로젝트 루트를 기준으로 실행합니다. 최초 의존성 설치에는 네트워크가 필요합니다.
-
-```powershell
-npm ci
-npm run build
-npm test
-```
-
-개발 원본은 `src/`이며 기본 배포 파일은 `material_forge.html`입니다. 이번 릴리스에는 이전 경로를 사용하는 분들을 위해 같은 내용의 `noise_forge.html`도 생성합니다. 어느 파일이든 하나만 있으면 실행할 수 있습니다. 배포 파일은 직접 수정하지 않고 원본을 수정한 뒤 다시 빌드합니다. React·ReactDOM 18.3.1, fflate 0.8.2와 esbuild 0.28.2를 lockfile로 고정했습니다. Worker 코드와 예제 이미지도 단일 HTML에 포함합니다. 라이선스는 [고지 문서](THIRD_PARTY_NOTICES.md)와 HTML 안에 포함합니다.
-
-재현하려는 커밋을 새로 체크아웃한 뒤 위 명령을 순서대로 실행하세요. Git에는 `validation/`의 비교 자료와 예제 이미지도 포함되어 있어 별도 생성 단계가 필요 없습니다. `git diff --exit-code -- material_forge.html noise_forge.html THIRD_PARTY_NOTICES.md`로 재빌드 결과가 배포본과 일치하는지 확인할 수 있습니다.
-
-`npm test`는 설정·이력·파일/저장소 오류 처리·출력 모듈·정적 React 렌더·빌드 검사와 M0 대표 설정 5종의 256px 맵 25개 해시 비교를 실행합니다. Node Worker 실행·취소·캐시, ZIP 내부 PNG·설정 및 예제 일치 검사도 포함합니다. 실제 브라우저 테스트는 아닙니다. M0 비교와 Python/Pillow 이미지 검증 명령은 [M1 기반 정비](docs/M1_FOUNDATION.md)에 있습니다.
+재질은 불투명 비금속 표면입니다. Metallic은 패킹에서 상수 0을 사용합니다. 3D 요철은 Normal로 표현하며 Height로 메시를 변형하지 않습니다. 노드 편집, 페인팅, 모델·UV 편집과 침식 시뮬레이션은 [제품 범위](docs/PRODUCT_SCOPE.md)에서 제외합니다.
 
 ## 현재 기능
 
@@ -94,9 +59,56 @@ npm test
 - 텍스처·마스크의 내장 프리셋 9종은 소스·필터·출력 맵을 함께 적용합니다. 현재 Seed·생성기 모드·파일 이름·해상도는 유지하며 한 번의 Undo로 이전 설정을 복원할 수 있습니다. [프리셋별 용도](docs/USER_GUIDE.md#텍스처마스크-내장-프리셋)
 - 사용자 프리셋은 브라우저 저장소에 의존합니다. 브라우저 변경·파일 이동·저장소 삭제 이후 유지된다고 보장할 수 없습니다.
 - 선택 맵 ZIP은 PNG와 project.json·manifest.json을 묶습니다. 출력 시작 시점의 설정을 사용하며 이후 편집은 진행 중 출력에 반영되지 않습니다.
-- 미리보기의 현재 맵 PNG는 Packed 여부에 따라 해당 경로로 저장합니다. 패널의 현재 맵 PNG도 같은 일반/Packed 대상을 저장하며, Export Packed는 패킹 출력입니다.
+- 텍스처의 **현재 맵 PNG**는 선택 중인 맵을 저장합니다. **Packed PNG 저장**은 채널별 소스와 반전을 적용한 RGBA를 저장합니다.
 - v4·v5의 Seamless Worley는 옥타브별 정수 셀 수를 사용합니다. v5 선형 그라디언트는 반복 시 밝기가 오르내립니다. 다른 패턴·그라디언트는 경계 혼합으로 겹침·중간 회색이 생길 수 있으므로 반복 미리보기로 확인하세요. 호환 v3는 기존 제한을 유지합니다.
 - Height의 RGBA 모드는 Seed별 결과를 채널에 넣는 기능이며 Channel Pack과 다릅니다.
+
+## 개발과 빌드
+
+Node.js 22 이상에서 프로젝트 루트를 기준으로 실행합니다. 최초 의존성 설치에는 네트워크가 필요합니다.
+
+```powershell
+npm ci
+npm run build
+npm test
+```
+
+개발 원본은 `src/`이며 기본 배포 파일은 `material_forge.html`입니다. 이번 릴리스에는 이전 경로를 사용하는 분들을 위해 같은 내용의 `noise_forge.html`도 생성합니다. 어느 파일이든 하나만 있으면 실행할 수 있습니다. 배포 파일은 직접 수정하지 않고 원본을 수정한 뒤 다시 빌드합니다. React·ReactDOM 18.3.1, fflate 0.8.2와 esbuild 0.28.2를 lockfile로 고정했습니다. Worker 코드와 예제 이미지도 단일 HTML에 포함합니다. 라이선스는 [고지 문서](THIRD_PARTY_NOTICES.md)와 HTML 안에 포함합니다.
+
+재현하려는 커밋을 새로 체크아웃한 뒤 위 명령을 순서대로 실행하세요. Git에는 `validation/`의 비교 자료와 예제 이미지도 포함되어 있어 별도 생성 단계가 필요 없습니다. `git diff --exit-code -- material_forge.html noise_forge.html THIRD_PARTY_NOTICES.md`로 재빌드 결과가 배포본과 일치하는지 확인할 수 있습니다.
+
+`npm test`는 설정·이력·파일/저장소 오류 처리·출력 모듈·정적 React 렌더·빌드 검사와 M0 대표 설정 5종의 256px 맵 25개 해시 비교를 실행합니다. Node Worker 실행·취소·캐시, ZIP 내부 PNG·설정 및 예제 일치 검사도 포함합니다. 브라우저 조작은 별도로 확인합니다. M0 비교와 Python/Pillow 이미지 검증 명령은 [M1 기반 정비](docs/M1_FOUNDATION.md)에 있습니다.
+
+## 구조와 방향
+
+| 변경하려는 부분 | 먼저 볼 파일 | 함께 확인할 내용 |
+|---|---|---|
+| 모드 전환과 공통 조작 | [forge-workspace.jsx](src/ui/forge-workspace.jsx), [workspace-tools.jsx](src/ui/workspace-tools.jsx), [workspace-shortcuts.js](src/ui/workspace-shortcuts.js) | 활성 모드의 이력, 입력 중 단축키, 작은 창의 포커스 |
+| 재질 생성기 연결 | [material-workspaces.js](src/ui/material-workspaces.js), [brick-workspace.jsx](src/ui/brick-workspace.jsx) | 유형별 기본값·검증·파일 처리, 공통 형태와 5개 맵의 일치 |
+| 텍스처 설정과 프리셋 | [app.jsx](src/ui/app.jsx), [texture-controls.jsx](src/ui/texture-controls.jsx), [texture-presets.jsx](src/ui/texture-presets.jsx) | [설정 범위](src/settings/schema.js), [이력](src/settings/history.js), 프리셋 부분 적용 |
+| 미리보기 | [worker-preview.js](src/ui/worker-preview.js), [preview-stage.jsx](src/ui/preview-stage.jsx), [map-canvas.jsx](src/ui/map-canvas.jsx) | 초안과 최종 계산, 이전 요청 취소, 확대·분할 |
+| 텍스처 출력 | [맵 목록과 패킹](src/settings/texture-output.js), [출력 패널](src/ui/texture-output.jsx), [파일 처리](src/ui/texture-files.js) | 채널별 소스·반전, ZIP 선택, 취소 후 지연 응답 |
+| 생성과 파일 변환 | [Worker 작업](src/worker/jobs.js), [텍스처 생성](src/core/generate.js), [재질 출력](src/worker/brick-output.js) | Seed 재현성, 기존 파일 복원, PNG·ZIP 내용 |
+
+생성 함수는 `src/core/`, 파일 형식과 다운로드는 `src/output/`, 프리셋과 설명은 `src/data/`에서 관리합니다. 예제·재질 기본값·프리셋 결과가 바뀌면 `npm run examples`로 예제와 카드용 썸네일 22개를 갱신한 뒤 빌드와 테스트를 실행하세요.
+
+## 검증 명령
+
+일반 변경은 [개발과 빌드](#개발과-빌드)의 명령으로 확인합니다. 아래 명령은 해당 기능을 변경했을 때 추가로 사용합니다. `validation/`에 추적 중인 자료를 갱신할 수 있으므로 생성된 차이를 확인하세요.
+
+| 대상 | 실행 명령 | 비교 자료 또는 검증 절차 |
+|---|---|---|
+| 기존 출력 | `npm run verify:m0` | [M0 기준 자료](validation/m0/README.md) |
+| 예제·반복·해상도 | `npm run verify:m3` | [M3 기록](docs/M3_PERFORMANCE_OUTPUT.md) |
+| 텍스처 버전·반복 경계 | `npm run verify:stability` | [Pillow 검증과 실사용 절차](docs/TEXTURE_STABILIZATION.md) |
+| 벽돌 형태·맵 | `npm run verify:brick`, `npm run verify:brick-maps` | `m4-brick/`, `m4-brick-maps/` |
+| 벽돌 출력 | `npm run verify:brick-output` | `python tools/brick-output-verify.py` · [2048px 측정](docs/M4_PROJECT_OUTPUT.md#2048px-단일-재질-png-측정-2026-12-11) |
+| 자유 조합 | `npm run verify:custom` | `python tools/custom-material-verify.py` |
+| 과거 Custom 예제 복원 | `npm run verify:custom-presets` | [생성기별 파일 호환](docs/CUSTOM_MATERIAL.md#통합-생성기-선택) |
+| 돌·콘크리트·타일 | `npm run verify:surfaces` | `python tools/surface-material-verify.py` |
+| 재질 패킹 | `npm run verify:packing` | `python tools/material-packing-verify.py` |
+
+개발 화면에서 확인한 브라우저 조작은 [UI 점검](docs/UI_REVIEW.md)에 기록합니다. 배포 파일을 직접 열어 네트워크를 끈 상태로 실행하는 절차, GPU별 3D 동작과 실제 저장·복원·다운로드 전체 흐름은 검증 대기입니다.
 
 ## 문서
 
@@ -114,6 +126,9 @@ npm test
 | [M4 벽돌 맵](docs/M4_BRICK_MAPS.md) | 재질 맵 5종 API, 색 공간·Normal 규약, 출력 자료와 한계 |
 | [M4 벽돌 Worker·UI](docs/M4_WORKSPACE.md) | 앱 모드·재질 조절·맵 확인, Worker·캐시·취소와 검증 범위 |
 | [M4 재질 저장·출력](docs/M4_PROJECT_OUTPUT.md) | 최초 재질 v1 기록, 현재 v2 호환 안내·전체 복원, PNG/ZIP·스냅샷·취소·실패 처리 |
+| [전용 재질](docs/DEDICATED_MATERIALS.md) | 돌·콘크리트·타일의 형태·맵·파일 계약 |
+| [재질 패킹](docs/MATERIAL_PACKING.md) | ORM·HDRP·사용자 지정 RGBA와 재질 v2 호환 |
+| [구현 점검](docs/IMPLEMENTATION_AUDIT.md) | 2026-10-18 기준 코드·문서·검사 대조 결과 |
 | [커스텀 재질](docs/CUSTOM_MATERIAL.md) | 소스 조합·맵 5종·2D/3D·파일 계약·출력·검증 범위 |
 | [M4 3D 미리보기](docs/M4_3D_PREVIEW.md) | 평면/구·조명·반복, WebGL·맵 해석·자원 관리·미검증 범위 |
 | [설정 포맷 v1](docs/SETTINGS_FORMAT.md) | 프로젝트·프리셋 구분, 버전·기본값·검증·구형 데이터 처리 |
@@ -121,35 +136,8 @@ npm test
 | [기존 한국어 가이드](noise_forge_guide_kr.docx) | 기존 Word 참고 문서 |
 | [기존 영어 가이드](noise_forge_guide.docx) | 기존 Word 참고 문서 |
 
-기존 Word 문서는 이번 정리에서 내용 대조·갱신하지 않았습니다. 현재 동작은 HTML 코드와 Markdown 문서를 기준으로 확인합니다. 현재 폴더에는 `presets/`와 `Assets/Textures/Generated/`가 포함되어 있지 않습니다.
+기존 Word 문서와 날짜가 있는 점검 기록은 당시 버전을 설명합니다. 현재 조작 방법은 [사용 가이드](docs/USER_GUIDE.md)를 참조하세요.
 
-## 구조와 방향
+## 라이선스
 
-UI는 `src/ui/`, 순수 생성 로직은 `src/core/`, 설정은 `src/settings/`, 프리셋·설명 데이터는 `src/data/`, 브라우저 PNG 출력은 `src/output/`에서 관리합니다. React, JavaScript 생성 알고리즘, Canvas 2D 출력을 사용하며 빌드에서 단일 HTML로 묶습니다.
-
-구조 개편 전 비교를 위한 Node 기반 검증 도구와 기준 이미지는 [M0 자료 안내](validation/m0/README.md)에 있습니다. 앱 빌드 명령은 아니며, 실제 실행한 범위와 브라우저 미검증 항목을 구분해 기록합니다.
-
-```text
-Source → Height 생성 → 선택적 레이어 합성 → Levels → Filters
-       → 출력 맵 / Color Ramp / 채널 패킹 → PNG
-```
-
-개발 소스 분리와 단일 HTML 빌드, 전용 Brick·Stone·Concrete·Tile과 Custom의 맵 5종·Worker·2D/3D·저장/복원·PNG/ZIP을 구현했습니다. 3D는 Normal 기반 요철을 표시하며 실제 Height 변위는 적용하지 않습니다. 개발 화면에서 일부 조작을 확인했습니다. 배포 파일의 실제 GPU별 동작·오프라인 실행·반응성·전체 제작 흐름은 검증 대기입니다. 자유로운 다중 레이어 편집은 후속 범위입니다.
-
-예제·재질 기본값·내장 프리셋의 결과가 달라지면 `npm run examples`로 예제와 카드용 썸네일 22개를 갱신하고 `npm run build`를 실행합니다. `npm run verify:m3`는 반복 경계 336조합·해상도 영향과 샘플 ZIP 자료를 생성합니다. 자세한 명령·제한은 [M3 기록](docs/M3_PERFORMANCE_OUTPUT.md)을 참조하세요.
-
-`npm test`에는 벽돌 코어 7개·맵 9개·Worker/UI 6개 검사도 포함합니다. UI는 정적 렌더 검사이고 실제 브라우저 검사가 아닙니다. `npm run verify:brick`은 벽돌 반복 36개 설정, 256~2048px 필드 비교와 검사 이미지를 `validation/m4-brick/`에 생성합니다. `npm run verify:brick-maps`는 재질 맵 5종의 256~2048px 비교·PNG와 96px 초안 차이를 `validation/m4-brick-maps/`에 기록합니다. 재질의 브라우저 출력 검사는 아닙니다.
-
-자동 검사 129개에는 카드 이미지 재현성·2D 확대와 이동·분할 보기, Truchet·선형 그라디언트·Worley 및 이전 버전 복원, 벽돌 가로 수 입력, Undo/Redo, 재질 저장·출력, 선택 맵 계산과 패킹 회귀 검사가 포함됩니다. [2048px 단일 PNG 전후 측정](docs/M4_PROJECT_OUTPUT.md#2048px-단일-재질-png-측정-2026-12-11)을 참조하세요. 3D 검사는 형상·반복·Normal 규약·기록용 WebGL 대역·정적 UI 범위이며 실제 GPU 검사는 아닙니다. [3D 기록](docs/M4_3D_PREVIEW.md)을 참조하세요. `npm run verify:brick-output`은 샘플 재질 ZIP·PNG·프로젝트와 복원 비교 자료를 `validation/m4-output/`에 만듭니다. `python tools/brick-output-verify.py`는 Python 표준 라이브러리로 샘플 ZIP·PNG를 독립 확인합니다. 자세한 범위는 [저장·출력 기록](docs/M4_PROJECT_OUTPUT.md)을 참조하세요.
-
-`npm run verify:custom`은 커스텀 샘플 5맵 PNG·JSON·ZIP과 복원 비교 자료를 `validation/custom-material/`에 생성합니다. `python tools/custom-material-verify.py`는 Python 표준 라이브러리로 ZIP/PNG CRC·RGBA·해시를 독립 확인합니다. 실제 브라우저/GPU 검사는 아닙니다.
-
-`npm run verify:custom-presets`는 과거 Custom 예제 레시피의 호환 자료를 `validation/custom-presets/`에 생성합니다. 해당 예제 버튼은 UI에서 제거했으며 기존 파일은 Custom에서 엽니다. Custom의 Pattern → Brick은 단순 높이 패턴이고, Generator → Brick은 기존 전용 벽돌입니다.
-
-`npm run verify:surfaces`는 전용 Stone·Concrete·Tile의 맵 15개·JSON·ZIP·복원 비교와 맵 모음을 `validation/dedicated-materials/`에 생성합니다. `python tools/surface-material-verify.py`는 ZIP/PNG CRC·RGBA·해시를 독립 확인합니다. [전용 생성기와 검증](docs/DEDICATED_MATERIALS.md)을 참조하세요.
-
-`npm run verify:packing`과 `python tools/material-packing-verify.py`는 5유형의 15개 Packed PNG·6맵 ZIP을 생성하고 채널 소스·상수·반전·알파 데이터를 독립 확인합니다. [채널 패킹 사용법·v2 계약·검증](docs/MATERIAL_PACKING.md)을 참조하세요.
-
-기존 버전의 생성 결과와 Seed 범위를 유지합니다. v5로 전환하면 수정한 세 소스와 이를 사용하는 파생 맵의 픽셀이 달라질 수 있습니다. 새 재질 JSON/manifest는 패킹을 포함하는 v2이며 기존 재질 v1도 복원합니다. 텍스처 파일·nf_presets는 유지합니다. 생성기별 상태·파일 정책은 [통합 생성기](docs/CUSTOM_MATERIAL.md#통합-생성기-선택), UI 변경 기록은 [UI 점검](docs/UI_REVIEW.md)을 참조하세요.
-
-2026-10-18 [구현 점검](docs/IMPLEMENTATION_AUDIT.md)에서 코드·문서·자동 검사를 대조하고 잘못된 출력 맵 배열 검증을 보완했습니다. 수정 후 110개를 통과했으며 실제 브라우저 전체 흐름 검증은 여전히 대기 상태입니다.
+Copyright (c) 2026 rniman. 이 프로젝트는 [MIT 라이선스](LICENSE)로 배포합니다. 포함된 외부 라이브러리의 라이선스와 저작권 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하세요.

@@ -1,3 +1,4 @@
+import { BASE_MAPS } from './texture-output.js';
 import { DEFAULTS } from './defaults.js';
 import { NOISE_GROUPS, BLEND_MODE_OPTIONS } from '../data/options.js';
 import { RAMP_PRESETS } from '../data/ramps.js';
@@ -28,7 +29,7 @@ export const SETTINGS_RULES = {
   octaves: number(1, 10, true), lacunarity: number(1, 4), persistence: number(0.1, 1),
   worleyOutput: enumeration(['f1', 'f2', 'f2-f1']), distanceMetric: enumeration(['euclidean', 'manhattan', 'chebyshev']),
   warpStrength: number(0.1, 8), warpIterations: number(1, 5, true),
-  outputType: enumeration(['height', 'normal', 'ao', 'curvature', 'edge']),
+  outputType: enumeration(BASE_MAPS),
   normalStrength: number(0, 20), aoRadius: number(1, 12, true), aoIntensity: number(0, 30), curvatureStrength: number(0, 40),
   brightness: number(-0.5, 0.5), contrast: number(0.1, 3), gamma: number(0.2, 3),
   blendMode: enumeration(BLEND_MODE_OPTIONS.map(option => option.value)), blendOpacity: number(0, 1),

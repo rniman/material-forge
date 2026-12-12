@@ -1,5 +1,6 @@
 import { zipSync, strToU8 } from 'fflate';
 import { validateSettings, createDocument } from '../settings/schema.js';
+import { OUTPUT_MAPS } from '../settings/texture-output.js';
 import { toRenderParams } from '../settings/render-params.js';
 import { createRenderer } from '../core/cached-renderer.js';
 import { encodePng } from '../output/png-bytes.js';
@@ -15,7 +16,7 @@ import { generateCustomMaterial } from '../core/materials/custom.js';
 import { SURFACE_TYPES, validateSurfaceWorkspace, surfaceDefinition } from '../settings/surface-material.js';
 import { generateSurfaceMaterial } from '../core/materials/surface.js';
 
-export const OUTPUT_MAPS=['height','normal','ao','curvature','edge','colorRamp','packed'];
+export { OUTPUT_MAPS };
 
 export function createJobRunner(limit) {
   const renderer=createRenderer(limit);
@@ -53,7 +54,7 @@ export function createJobRunner(limit) {
     }
     if(!['png','zip'].includes(job.kind))throw new Error('지원하지 않는 출력 작업입니다.');
     const maps=job.maps;
-    if(!Array.isArray(maps)||!maps.length||maps.length>7||new Set(maps).size!==maps.length||maps.some(map=>!OUTPUT_MAPS.includes(map)))throw new Error('출력 맵 선택이 잘못되었습니다.');
+    if(!Array.isArray(maps)||!maps.length||maps.length>OUTPUT_MAPS.length||new Set(maps).size!==maps.length||maps.some(map=>!OUTPUT_MAPS.includes(map)))throw new Error('출력 맵 선택이 잘못되었습니다.');
     if(job.kind==='png'&&maps.length!==1)throw new Error('단일 PNG에는 맵 하나를 선택하세요.');
     const size=Number(settings.resolution),files={},total=maps.length*2+1;
     const stem=fileStem(settings);

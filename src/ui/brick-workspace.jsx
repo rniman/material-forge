@@ -1,8 +1,8 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
-import { BRICK_WORKSPACE_DEFAULTS } from '../settings/brick-workspace.js';
-import { BRICK_PROJECT_DEFAULTS, validateBrickProjectSettings, equalBrickProjectSettings } from '../settings/brick-project.js';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { MATERIAL_WORKSPACES } from './material-workspaces.js';
 import { HistoryGesture, useSettingsHistory } from './history.jsx';
-import { useWorkerPreview } from './worker-preview.js';
+import { useWorkspaceShortcuts } from './workspace-shortcuts.js';
+import { useWorkerPreview, previewStatus, FINAL_PREVIEW_SIZE } from './worker-preview.js';
 import { NumericInput, Slider, Select, Toggle, OutputButton } from './controls.jsx';
 import { useBrickFiles } from './brick-files.js';
 import { MATERIAL_VIEW_DEFAULTS } from '../preview/material-scene.js';
@@ -10,11 +10,6 @@ import { MaterialPreview, MaterialViewControls } from './material-preview.jsx';
 import { WORKSPACE_HELP } from '../data/help.js';
 import { ColorInput } from './color-input.jsx';
 import { CustomControls } from './custom-controls.jsx';
-import { CUSTOM_WORKSPACE_DEFAULTS } from '../settings/custom-material.js';
-import { CUSTOM_PROJECT_DEFAULTS, validateCustomProjectSettings, equalCustomProjectSettings } from '../settings/custom-project.js';
-import { CUSTOM_FILE_OPTIONS } from '../output/custom-project-file.js';
-import { isSurfaceMaterial, SURFACE_DEFINITIONS, validateSurfaceProjectSettings, equalSurfaceSettings } from '../settings/surface-material.js';
-import { SURFACE_FILE_OPTIONS } from '../output/surface-project-file.js';
 import { MATERIAL_OPTIONS } from '../settings/material-types.js';
 import { MATERIAL_PRESETS, materialPresetPatch } from '../data/material-presets.js';
 import { SurfaceControls } from './surface-controls.jsx';
@@ -30,32 +25,37 @@ import { materialSaveStatus, materialPreviewSettings, captureMaterialReference, 
 import { stableKey } from '../core/cache.js';
 
 const LABELS = Object.fromEntries(Object.entries(MATERIAL_MAP_DETAILS).map(([key, value]) => [key, value.label]));
-const SURFACE_VALIDATORS = Object.fromEntries(Object.keys(SURFACE_DEFINITIONS).map(type => [type, input => validateSurfaceProjectSettings(type, input)]));
 
 export function BrickWorkspace({ active = true, initialViewMode = '2d', initialMap = 'baseColor', initialSection = 'material', material = 'brick', onMaterialChange, onPaneChange } = {}) {
-  const custom = material === 'custom', surface = isSurfaceMaterial(material), definition = surface ? SURFACE_DEFINITIONS[material] : null;
-  const title = definition?.title || (custom ? '커스텀' : '벽돌');
-  const defaults = definition?.defaults || (custom ? CUSTOM_PROJECT_DEFAULTS : BRICK_PROJECT_DEFAULTS);
-  const workspaceDefaults = definition?.defaults || (custom ? CUSTOM_WORKSPACE_DEFAULTS : BRICK_WORKSPACE_DEFAULTS);
-  const pngKind = surface ? `${material}-material-png` : custom ? 'custom-material-png' : 'material-png', zipKind = surface ? `${material}-material-zip` : custom ? 'custom-material-zip' : 'material-zip';
-  const history = useSettingsHistory(defaults, surface ? SURFACE_VALIDATORS[material] : custom ? validateCustomProjectSettings : validateBrickProjectSettings, surface ? equalSurfaceSettings : custom ? equalCustomProjectSettings : equalBrickProjectSettings);
-  const settings = history.state.present, geometry = settings.geometry, maps = settings.mapSettings;
-  const geometryField = key => value => history.change(current => ({ geometry: { ...current.geometry, [key]: value } }));
-  const mapField = key => value => history.change(current => ({ mapSettings: { ...current.mapSettings, [key]: value } }));
-  const outputField = key => value => history.change(current => ({ output: { ...current.output, [key]: value } }));
-  const previewKind = surface ? `${material}-material-preview` : custom ? 'custom-material-preview' : 'material-preview';
+  const custom = material === 'custom';
+  const { title, defaults, validate, equal, previewKind, fileOptions, surface } = MATERIAL_WORKSPACES[material];
+  const { pngKind, zipKind } = fileOptions;
+  const history = useSettingsHistory(defaults, validate, equal);
+  const settings = history.state.present;
+  const { geometry, mapSettings: maps } = settings;
+  const field = group => key => value => history.change(current => ({
+    [group]: { ...current[group], [key]: value },
+  }));
+  const geometryField = field('geometry');
+  const mapField = field('mapSettings');
+  const outputField = field('output');
   const preview = useWorkerPreview(materialPreviewSettings(settings), history.interacting, active, previewKind);
-  const [reference, setReference] = useState(null), [referenceKey, setReferenceKey] = useState(null), [comparisonError, setComparisonError] = useState('');
+  const [reference, setReference] = useState(null);
+  const [referenceKey, setReferenceKey] = useState(null);
+  const [comparisonError, setComparisonError] = useState('');
   const display = materialComparisonView(reference, referenceKey, settings, preview.result);
   const canCapture = active && !history.interacting && preview.current && !preview.state.busy && !preview.state.error;
   const captureReference = () => {
     try {
       if (!canCapture) throw new Error('현재 설정의 256px 계산 완료 후 기준을 보관하세요.');
       const value = captureMaterialReference(settings, preview.result, previewKind);
-      history.end(); setReference(value); setReferenceKey(null); setComparisonError('');
+      history.end();
+      setReference(value);
+      setReferenceKey(null);
+      setComparisonError('');
     } catch (error) { setComparisonError(error.message); }
   };
-  const files = useBrickFiles(settings, history, surface ? SURFACE_FILE_OPTIONS[material] : custom ? CUSTOM_FILE_OPTIONS : undefined);
+  const files = useBrickFiles(settings, history, fileOptions);
   const saveStatus = materialSaveStatus(settings, files);
   const fileRef = useRef(null);
   const settingsRef = useRef(null);
@@ -74,9 +74,20 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
   const [view, setView] = useState(MATERIAL_VIEW_DEFAULTS);
   const [split, setSplit] = useState(false);
   const [splitError, setSplitError] = useState('');
-  const viewport = useViewport(active && viewMode === '2d', (display.result?.size || 256) * (tiled ? 2 : 1));
+  const viewport = useViewport(active && viewMode === '2d', (display.result?.size || FINAL_PREVIEW_SIZE) * (tiled ? 2 : 1));
   const comparing = split && reference && !display.isReference && viewMode === '2d';
   const displayError = viewMode === '2d' && (canvasError || (comparing && splitError));
+  const clearComparison = () => {
+    setReference(null);
+    setReferenceKey(null);
+    setSplit(false);
+    setComparisonError('');
+  };
+  const toggleReference = () => {
+    history.end();
+    setSplit(false);
+    setReferenceKey(display.isReference ? null : stableKey(settings));
+  };
   const openOutput = () => {
     selectSection('output');
     onPaneChange?.('settings');
@@ -91,25 +102,10 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
 
   useEffect(() => { if (!active) history.end(); }, [active, history.end]);
   useEffect(() => { setReferenceKey(null); }, [settings]);
-  useEffect(() => {
-    if (!active) return;
-    const onKey = event => {
-      if (event.defaultPrevented || event.altKey || event.isComposing) return;
-      if (event.target.isContentEditable || event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
-      const key = event.key.toLowerCase();
-      if (event.ctrlKey || event.metaKey) {
-        if (key !== 'z' && key !== 'y') return;
-        event.preventDefault();
-        if (key === 'y' || event.shiftKey) history.redo(); else history.undo();
-      } else if (['-', '+', '='].includes(key)) {
-        event.preventDefault();
-        if (viewMode === '2d') viewport.zoom(key === '-' ? -1 : 1);
-        else setPreviewSize(size => Math.max(200, Math.min(700, size + (key === '-' ? -50 : 50))));
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [active, history.undo, history.redo, viewMode, viewport.width, viewport.height, viewport.nativeSize]);
+  const zoom3D = useCallback(direction => {
+    setPreviewSize(size => Math.max(200, Math.min(700, size + direction * 50)));
+  }, []);
+  useWorkspaceShortcuts(active, history, viewMode === '2d' ? viewport.zoom : zoom3D);
 
   useEffect(() => {
     const surface = surfaceRef.current;
@@ -124,7 +120,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
 
   const slider = (group, key, label, min, max, step = 0.01, integer = false) => <Slider
     label={label} value={settings[group][key]} onChange={group === 'geometry' ? geometryField(key) : mapField(key)}
-    min={min} max={max} step={step} integer={integer} defaultValue={workspaceDefaults[group][key]} />;
+    min={min} max={max} step={step} integer={integer} defaultValue={defaults[group][key]} />;
   const info = display.result?.mapInfo[map];
   const help = {
     baseColor: custom ? 'sRGB · 공통 Height에 두 색을 대응시킨 표면 색상입니다. 조명·AO를 굽지 않습니다.' : 'sRGB · 전용 형태·영역 마스크에 지정한 고유 색상입니다. 조명·AO를 굽지 않습니다.',
@@ -174,7 +170,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           <div>{MATERIAL_PRESETS[material].map(preset => <button type="button" key={preset.name} onClick={() => {
             history.end();
             setReferenceKey(null);
-            history.change(current => materialPresetPatch(preset, workspaceDefaults, current));
+            history.change(current => materialPresetPatch(preset, defaults, current));
           }}><Swatch name={preset.name} />{preset.name}</button>)}</div>
           <small>Seed와 출력 설정은 유지합니다.</small>
         </fieldset>}
@@ -260,10 +256,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         </div>
         <button type="button" className="compare-button" disabled={!reference && !canCapture}
           title="현재 256px 결과를 기준 A로 보관한 뒤 비교합니다"
-          onClick={() => {
-            if (!reference) captureReference();
-            else { setSplit(false); setReferenceKey(display.isReference ? null : stableKey(settings)); }
-          }}>{reference ? (display.isReference ? '현재 B 보기' : '기준 A 보기') : 'A/B 비교'}</button>
+          onClick={reference ? toggleReference : captureReference}>{reference ? (display.isReference ? '현재 B 보기' : '기준 A 보기') : 'A/B 비교'}</button>
         </div>
         </header>
         {reference && <div className="compare-row">
@@ -271,12 +264,12 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           {viewMode === '2d' && <button type="button" aria-pressed={!!comparing}
             onClick={() => { setReferenceKey(null); setSplit(!comparing); }}>분할 보기</button>}
           <button type="button" disabled={!canCapture} onClick={() => { setSplit(false); captureReference(); }}>기준 갱신</button>
-          <button type="button" onClick={() => { setReference(null); setReferenceKey(null); setSplit(false); setComparisonError(''); }}>비교 해제</button>
+          <button type="button" onClick={clearComparison}>비교 해제</button>
           <small>저장·출력은 현재 B</small>
         </div>}
         {comparisonError && <p role="alert">{comparisonError}</p>}
         <WorkspaceSlot name="status" active={active}>
-        <section className="job-status material-generation-status" aria-label="재질 생성 상태" data-state={preview.state.error || displayError ? 'error' : preview.state.busy ? 'busy' : preview.state.cancelled ? 'cancelled' : 'idle'}>
+        <section className="job-status material-generation-status" aria-label="재질 생성 상태" data-state={previewStatus(preview.state, displayError)}>
           <p role="status">{reference ? '현재 B · ' : ''}{preview.state.label}{comparing ? ' · A/B 분할' : display.isReference ? ' · 화면은 기준 A 보관본' : ''}{!display.isReference && preview.result && !preview.current ? ' · 이전 설정 또는 초안 결과 표시 중' : ''}</p>
           {preview.state.error && <p role="alert">{preview.state.error}</p>}
           {displayError && <p role="alert">{displayError}</p>}
@@ -321,17 +314,17 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         <div className="brick-view-actions">
           {viewMode === '2d' && <Toggle label="2×2 반복 보기" value={tiled} onChange={setTiled} />}
           {viewMode === '2d' ? <ZoomTools viewport={viewport} prefix="재질 " /> : <div role="group" aria-label="재질 미리보기 크기">
-            <button type="button" title="미리보기 축소 (-)" aria-label="재질 미리보기 축소" disabled={previewSize <= 200} onClick={() => setPreviewSize(size => Math.max(200, size - 50))}>−</button>
+            <button type="button" title="미리보기 축소 (-)" aria-label="재질 미리보기 축소" disabled={previewSize <= 200} onClick={() => zoom3D(-1)}>−</button>
             <span>표시 {displaySize === null ? '측정 중' : `${displaySize}px`} · 설정 {previewSize}px</span>
-            <button type="button" title="미리보기 확대 (+ / =)" aria-label="재질 미리보기 확대" disabled={previewSize >= 700} onClick={() => setPreviewSize(size => Math.min(700, size + 50))}>+</button>
+            <button type="button" title="미리보기 확대 (+ / =)" aria-label="재질 미리보기 확대" disabled={previewSize >= 700} onClick={() => zoom3D(1)}>+</button>
           </div>}
           <button type="button" className="material-export-link" onClick={openOutput}>출력·패킹 설정</button>
           <button type="button" className="primary-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]} ({reference ? '현재 B · ' : ''}{settings.output.resolution}px)</button>
         </div>
-        {viewMode === '3d' && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} referenceVisible={display.isReference} />}
+        {viewMode === '3d' && <MaterialMapControls maps={maps} defaults={defaults.mapSettings} mapField={mapField} referenceVisible={display.isReference} />}
         <dl className="material-dimensions" aria-label="미리보기와 출력 크기">
           <div><dt>화면 표시</dt><dd>{viewMode === '2d' ? viewport.size + 'px' : displaySize === null ? '측정 중' : `${displaySize}px`}</dd></div>
-          <div><dt>계산 해상도</dt><dd>{display.result?.size || 256} × {display.result?.size || 256}</dd></div>
+          <div><dt>계산 해상도</dt><dd>{display.result?.size || FINAL_PREVIEW_SIZE} × {display.result?.size || FINAL_PREVIEW_SIZE}</dd></div>
           <div><dt>출력 해상도</dt><dd>{settings.output.resolution} × {settings.output.resolution}</dd></div>
         </dl>
         <section className="material-map-info" aria-label="현재 보기 설명" style={{ '--map-accent': viewMode === '2d' ? mapDetails.accent : '#8dbdf5' }}>
@@ -339,7 +332,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           <p>{viewMode === '2d' ? mapDetails.purpose : '색상·요철 방향·거칠기·차폐를 함께 확인합니다.'}</p>
           <details><summary>맵 해석·한계</summary><p className="control-help">{viewMode === '2d' ? help[map] : 'Base Color·Normal·Roughness·AO를 함께 표시합니다. 요철은 Normal로 표현하며 Height로 형상을 변형하지 않습니다. Normal·AO 강도는 위의 재질 요철·차폐에서 조절하고 방향·반경은 2D의 해당 맵에서 조절하세요.'}</p></details>
         </section>
-        {viewMode === '2d' && (map === 'normal' || map === 'ao') && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} kind={map} referenceVisible={display.isReference} />}
+        {viewMode === '2d' && (map === 'normal' || map === 'ao') && <MaterialMapControls maps={maps} defaults={defaults.mapSettings} mapField={mapField} kind={map} referenceVisible={display.isReference} />}
         {viewMode === '3d' && <>
           <details className="lighting-options"><summary>3D 형태·조명·반복</summary>
             <MaterialViewControls view={view} onChange={setView} />
@@ -348,8 +341,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         </>}
         <details className="comparison-help"><summary>비교 방법과 기준 관리</summary>
         <MaterialComparisonControls reference={reference} isReference={display.isReference} canCapture={!!canCapture} onCapture={captureReference}
-          onToggle={() => { history.end(); setSplit(false); setReferenceKey(display.isReference ? null : stableKey(settings)); }}
-          onClear={() => { setReference(null); setSplit(false); setReferenceKey(null); setComparisonError(''); }} error="" />
+          onToggle={toggleReference} onClear={clearComparison} />
 
         </details>
         <p className="control-help">표시 크기와 계산 해상도는 다릅니다. 조작 중 96px 초안의 Normal·AO는 최종 256px와 차이가 날 수 있습니다.</p>
