@@ -3,6 +3,29 @@ import { NOISE_GROUPS } from '../data/options.js';
 import { DEFAULTS } from '../settings/defaults.js';
 import { Select, Slider, SeedInput, Toggle } from './controls.jsx';
 
+const sourceVersions = [
+  { value: 'v5', label: 'v5 (새 작업)' },
+  { value: 'stable', label: '안정화 v4' },
+  { value: 'legacy', label: '호환 v3' },
+];
+
+export function SourceVersion({ value, onChange, custom = false }) {
+  return <>
+    <Select
+      label={custom ? '형태 생성기 버전' : '생성기'}
+      value={value}
+      onChange={onChange}
+      options={custom ? sourceVersions.filter(option => option.value !== 'legacy') : sourceVersions}
+    />
+    <p className="control-help">
+      {value === 'v5'
+        ? 'Truchet의 Seed, 선형 그라디언트 방향, Worley의 거리 계산을 수정했습니다.'
+        : '기존 결과를 유지합니다. Truchet, 선형 그라디언트, Worley의 수정 사항을 적용하려면 v5를 선택하세요.'}
+      {value === 'legacy' ? ' v3는 픽셀 기준 필터와 Packed 상수 제한을 유지합니다.' : ' 필터와 파생 맵은 256px 기준입니다.'}
+    </p>
+  </>;
+}
+
 const CATEGORY_LABELS = {Noise:'노이즈', Pattern:'패턴', Gradient:'그라디언트'};
 const usesSeed = type => ['perlin','value','worley','domainWarp','scratches','truchet'].includes(type);
 const usesScale = type => !['gradientLinear','gradientRadial','gradientDiamond'].includes(type);

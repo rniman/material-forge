@@ -1,3 +1,5 @@
+export const usesUvSampling = params => params.generatorMode === 'v5' || params.generatorMode === 'stable';
+
 export function toRenderParams(settings) {
   const {noiseType,scale,seed,octaves,lacunarity,persistence,useFbm,seamless,worleyOutput,distanceMetric,warpStrength,warpIterations,outputType,normalStrength,aoRadius,aoIntensity,curvatureStrength,brightness,contrast,gamma,useBlend,blendMode,blendOpacity,blend2Type,blend2Scale,blend2Seed,useColorRamp,colorRampPreset,patternMortar,patternRowOffset,patternAngle,patternLineWidth,patternSoftness,patternEdgeWidth,patternDotSize,filterEnabled,filterBlurAmt,filterSharpenAmt,filterUseThreshold,filterThreshold,filterPosterizeSteps,useChannelPack,packR,packG,packB,packA,packInvR,packInvG,packInvB,packInvA,resolution,channelMode,invert,textureName} = settings;
 const packChannels=[

@@ -20,7 +20,9 @@ import { MATERIAL_PRESETS, materialPresetPatch } from '../data/material-presets.
 import { SurfaceControls } from './surface-controls.jsx';
 import { MaterialPackingControls } from './material-packing-controls.jsx';
 import { MATERIAL_OUTPUT_MAPS } from '../settings/material-packing.js';
-import { packMaterialMaps, packedPreviewPixels } from '../core/materials/packing.js';
+import { MapCanvas } from './map-canvas.jsx';
+import { PreviewStage, useViewport, ZoomTools } from './preview-stage.jsx';
+import { ProjectActions, WorkspaceSlot, Swatch } from './workspace-tools.jsx';
 import { MATERIAL_MAP_DETAILS } from '../data/material-presentation.js';
 import { MaterialMapControls } from './material-map-controls.jsx';
 import { MaterialComparisonControls } from './material-comparison.jsx';
@@ -70,7 +72,16 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
   const [canvasError, setCanvasError] = useState('');
   const [viewMode, setViewMode] = useState(initialViewMode === '3d' ? '3d' : '2d');
   const [view, setView] = useState(MATERIAL_VIEW_DEFAULTS);
-  const canvasRef = useRef(null);
+  const [split, setSplit] = useState(false);
+  const [splitError, setSplitError] = useState('');
+  const viewport = useViewport(active && viewMode === '2d', (display.result?.size || 256) * (tiled ? 2 : 1));
+  const comparing = split && reference && !display.isReference && viewMode === '2d';
+  const displayError = viewMode === '2d' && (canvasError || (comparing && splitError));
+  const openOutput = () => {
+    selectSection('output');
+    onPaneChange?.('settings');
+    requestAnimationFrame(() => document.getElementById(outputId + '-name')?.focus());
+  };
   const surfaceRef = useRef(null);
   const seedId = useId();
   const gesture = { begin: history.begin, end: history.end };
@@ -92,27 +103,14 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         if (key === 'y' || event.shiftKey) history.redo(); else history.undo();
       } else if (['-', '+', '='].includes(key)) {
         event.preventDefault();
-        setPreviewSize(size => Math.max(200, Math.min(700, size + (key === '-' ? -50 : 50))));
+        if (viewMode === '2d') viewport.zoom(key === '-' ? -1 : 1);
+        else setPreviewSize(size => Math.max(200, Math.min(700, size + (key === '-' ? -50 : 50))));
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, history.undo, history.redo]);
+  }, [active, history.undo, history.redo, viewMode, viewport.width, viewport.height, viewport.nativeSize]);
 
-  useEffect(() => {
-    const canvas = canvasRef.current, result = display.result;
-    if (!active || viewMode !== '2d' || !canvas || !result) return;
-    const size = result.size;
-    canvas.width = canvas.height = size * (tiled ? 2 : 1);
-    try {
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('Canvas 2D를 사용할 수 없습니다.');
-      const pixels = map === 'packed' ? packedPreviewPixels(packMaterialMaps(result.maps, size, display.settings.output.packing), packedChannel) : result.maps[map];
-      const frame = new ImageData(pixels, size, size);
-      for (let y = 0; y < (tiled ? 2 : 1); y++) for (let x = 0; x < (tiled ? 2 : 1); x++) context.putImageData(frame, x * size, y * size);
-      setCanvasError('');
-    } catch (error) { setCanvasError(`미리보기 표시 실패: ${error.message} 지원 브라우저에서 다시 여세요.`); }
-  }, [active, display.result, map, tiled, viewMode, display.settings.output.packing, packedChannel]);
   useEffect(() => {
     const surface = surfaceRef.current;
     if (!active || !surface) return;
@@ -122,7 +120,7 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
     observer?.observe(surface);
     window.addEventListener('resize', measure);
     return () => { observer?.disconnect(); window.removeEventListener('resize', measure); };
-  }, [active, previewSize]);
+  }, [active, previewSize, viewMode]);
 
   const slider = (group, key, label, min, max, step = 0.01, integer = false) => <Slider
     label={label} value={settings[group][key]} onChange={group === 'geometry' ? geometryField(key) : mapField(key)}
@@ -144,28 +142,28 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           <h2 className="workspace-role-title">재질 설정</h2>
           <span className="material-badge">{custom ? '자유 조합' : '전용 생성기'}</span>
         </header>
-        <div className="project-actions" role="group" aria-label={`${title} 설정 이력`}>
-          <button type="button" disabled={files.reading} onClick={() => fileRef.current.click()}>열기 (JSON)</button>
+        <ProjectActions active={active} history={history} reading={files.reading}
+          onOpen={() => fileRef.current.click()} onSave={files.save} onExport={openOutput} />
           <input ref={fileRef} type="file" accept="application/json,.json" aria-label={`${title} 프로젝트 JSON 파일`} hidden onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) files.open(file); }} />
-          <button type="button" onClick={files.save}>프로젝트 저장</button>
-          <details className="project-more"><summary>이력·초기화</summary><div>
-          <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
-          <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
-          <button type="button" onClick={() => { history.end(); history.change(defaults, true); }}>전체 초기화</button>
-          </div></details>
-        </div>
-        <section className="material-save-status" aria-label="프로젝트 변경 상태" data-state={saveStatus.state}>
-          <p role="status">{saveStatus.label}</p><details><summary>저장 기준</summary><p className="control-help">{saveStatus.detail}</p></details>
-          {display.isReference && <p className="material-current-target">현재 B의 저장 상태 · 프로젝트 저장은 현재 B를 사용합니다.</p>}
-        </section>
-        {files.notice && <p className="operation-status" role="status">{files.notice}</p>}
         <div className="material-panel-switch" role="group" aria-label="설정 작업 선택">
           <button type="button" aria-pressed={section === 'material'} aria-controls={`${sectionId}-material`} onClick={() => selectSection('material')}>재질 조절</button>
           <button type="button" aria-pressed={section === 'output'} aria-controls={`${sectionId}-output`} onClick={() => selectSection('output')}>출력·패킹</button>
         </div>
         <div className="material-generator-choice">
-        <Select label="Generator (생성 방식)" value={material} onChange={onMaterialChange || (() => {})}
-          options={onMaterialChange ? MATERIAL_OPTIONS : [{ value: material, label: `${title} · 불투명 비금속` }]} />
+        <div className="material-cards" role="group" aria-label="Generator (생성 방식)">
+          {MATERIAL_OPTIONS.map(option => <button
+            key={option.value}
+            type="button"
+            disabled={!onMaterialChange && option.value !== material}
+            aria-label={option.label}
+            aria-pressed={option.value === material}
+            title={option.label}
+            onClick={() => onMaterialChange?.(option.value)}
+          >
+            <Swatch name={option.value} />
+            {option.shortLabel}
+          </button>)}
+        </div>
         <div className="material-palette" role="img" aria-label={`지정한 표면 색상: ${palette.join(', ')}`}>
           <span>지정 색상</span>{palette.map((value, index) => <span className="material-swatch" key={index} style={{ backgroundColor: value }} title={value} aria-hidden="true" />)}
         </div>
@@ -177,11 +175,11 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
             history.end();
             setReferenceKey(null);
             history.change(current => materialPresetPatch(preset, workspaceDefaults, current));
-          }}>{preset.name}</button>)}</div>
-          <p className="control-help">형태·색상·표면 값을 적용합니다. Seed와 출력 설정은 유지합니다.</p>
+          }}><Swatch name={preset.name} />{preset.name}</button>)}</div>
+          <small>Seed와 출력 설정은 유지합니다.</small>
         </fieldset>}
         <h2 className="material-core-heading">핵심 설정</h2>
-        <p className="control-help">Seed·형태·대표 색상·기본 거칠기부터 조절하세요. 고급 재질 설정에서 세부 값을 펼칠 수 있습니다.</p>
+
         {surface ? <SurfaceControls material={material} geometry={geometry} maps={maps} geometryField={geometryField} mapField={mapField} /> : custom ? <CustomControls geometry={geometry} maps={maps} geometryField={geometryField} mapField={mapField} /> : <>
         <div className="brick-seed">
           <div><label htmlFor={seedId}>Seed</label>
@@ -189,14 +187,14 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           </div>
           <button type="button" onClick={() => geometryField('seed')(Math.floor(Math.random() * 4294967296))}>무작위</button>
         </div>
-        <h2>벽돌 형태</h2>
+
         <Slider label="Brick Count (가로 벽돌 수)" value={geometry.columns} min={1} max={32} integer defaultValue={4}
           onChange={columns => {
             if (columns !== geometry.columns) {
               history.change(current => ({ geometry: { ...current.geometry, columns, rows: columns * 2 } }));
             }
           }} />
-        <p className="control-help">많을수록 작고 촘촘해집니다. 가로 수를 바꾸면 세로는 두 배로 맞춥니다. 현재 {geometry.columns}열 × {geometry.rows}행.</p>
+        <p className="control-help">{geometry.columns}열 × {geometry.rows}행 · 열을 바꾸면 행은 두 배로 맞춥니다.</p>
         {slider('geometry', 'mortarWidth', 'Mortar Width (줄눈 폭)', 0, 0.3)}
         {slider('geometry', 'mortarDepth', 'Mortar Depth (줄눈 깊이)', 0, 1)}
         {slider('geometry', 'surfaceRelief', 'Surface Relief (표면 요철)', 0, 1)}
@@ -234,13 +232,17 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
             </label>)}
           </fieldset>
           {!settings.output.maps.length && <p className="control-help">ZIP에 넣을 맵을 하나 이상 선택하세요. 현재 맵 PNG는 계속 사용할 수 있습니다.</p>}
-          <button type="button" className="primary-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]}</button>
-          <button type="button" disabled={files.exporting || !settings.output.maps.length} onClick={() => files.export(zipKind)}>선택 맵 ZIP 저장</button>
+          <p className="export-summary">PNG {settings.output.maps.length}개 · {settings.output.resolution}px · 프로젝트와 맵 정보 포함</p>
+          <button type="button" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]}</button>
+          <button type="button" className="primary-export" disabled={files.exporting || !settings.output.maps.length} onClick={() => files.export(zipKind)}>선택 맵 ZIP 저장</button>
           <p className="control-help">ZIP에는 선택 PNG와 project.json·manifest.json을 포함합니다. 출력은 버튼을 누른 시점의 설정으로 다시 계산하며 2×2 보기·확대는 포함하지 않습니다.</p>
+          <details className="packing-options"><summary>채널 패킹 설정</summary>
           <MaterialPackingControls settings={settings.output.packing} onChange={outputField('packing')}
-            onShowCurrent={() => { history.end(); setReferenceKey(null); }}
+            onShowCurrent={() => { history.end(); setSplit(false); setReferenceKey(null); }}
             onPreview={() => { setMap('packed'); setViewMode('2d'); onPaneChange?.('preview'); requestAnimationFrame(() => previewHeading.current?.focus()); }} onExport={() => files.export(pngKind, 'packed')} exporting={files.exporting} />
+          </details>
         </section>
+        <button type="button" className="reset-project" onClick={() => { history.end(); history.change(defaults, true); }}>전체 초기화</button>
         <details className="material-workspace-help"><summary>작업·파일 안내</summary>
         <p className="control-help">{WORKSPACE_HELP.material.description}</p>
         {onMaterialChange && <p className="control-help">Brick·Stone·Concrete·Tile은 전용 생성기이고 Custom은 자유 조합입니다. 생성기별 설정·이력·출력·보기는 각각 유지됩니다. JSON은 저장한 생성 방식을 선택한 뒤 여세요. 기존 Procedural JSON은 Custom에서 여세요.</p>}
@@ -251,24 +253,44 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
       <section className="preview-panel brick-preview-panel" aria-label={`${title} 재질 맵 미리보기`}>
         <header className="material-preview-header">
         <div><p className="material-eyebrow">{typeLabel} · Seed {display.settings.geometry.seed}</p><h2 tabIndex={-1} ref={previewHeading}>{title} 재질 · {viewMode === '2d' ? '2D 맵' : '3D 미리보기'}</h2></div>
+        <div className="preview-buttons">
         <div className="material-view-switch" role="group" aria-label="재질 미리보기 방식">
           <button type="button" aria-pressed={viewMode === '2d'} onClick={() => setViewMode('2d')}>2D 맵</button>
           <button type="button" aria-pressed={viewMode === '3d'} onClick={() => setViewMode('3d')}>3D 재질</button>
         </div>
+        <button type="button" className="compare-button" disabled={!reference && !canCapture}
+          title="현재 256px 결과를 기준 A로 보관한 뒤 비교합니다"
+          onClick={() => {
+            if (!reference) captureReference();
+            else { setSplit(false); setReferenceKey(display.isReference ? null : stableKey(settings)); }
+          }}>{reference ? (display.isReference ? '현재 B 보기' : '기준 A 보기') : 'A/B 비교'}</button>
+        </div>
         </header>
-        {viewMode === '2d' && <div className="preview-actions material-map-toolbar" role="group" aria-label="재질 맵 선택">
-          {MATERIAL_OUTPUT_MAPS.map(key => <OutputButton key={key} val={key} label={<><span className="material-map-name">{LABELS[key]}</span>{' '}<small className="material-map-meaning">{MATERIAL_MAP_DETAILS[key].title}</small></>} active={map === key} onClick={() => setMap(key)} />)}
-          {map === 'packed' && <Select label="Packed 채널 보기" value={packedChannel} onChange={setPackedChannel}
-            options={['rgb', 'r', 'g', 'b', 'a'].map(value => ({ value, label: value === 'rgb' ? 'RGB (A 무시)' : value.toUpperCase() }))} />}
+        {reference && <div className="compare-row">
+          <span>기준 A · {reference.settings.geometry.seed} / 현재 B · {geometry.seed}</span>
+          {viewMode === '2d' && <button type="button" aria-pressed={!!comparing}
+            onClick={() => { setReferenceKey(null); setSplit(!comparing); }}>분할 보기</button>}
+          <button type="button" disabled={!canCapture} onClick={() => { setSplit(false); captureReference(); }}>기준 갱신</button>
+          <button type="button" onClick={() => { setReference(null); setReferenceKey(null); setSplit(false); setComparisonError(''); }}>비교 해제</button>
+          <small>저장·출력은 현재 B</small>
         </div>}
-        <section className="job-status material-generation-status" aria-label="재질 생성 상태" data-state={preview.state.error ? 'error' : preview.state.busy ? 'busy' : 'idle'}>
-          <p role="status">{reference ? '현재 B · ' : ''}{preview.state.label}{display.isReference ? ' · 화면은 기준 A 보관본' : preview.result && !preview.current ? ' · 이전 설정 또는 초안 결과 표시 중' : ''}</p>
+        {comparisonError && <p role="alert">{comparisonError}</p>}
+        <WorkspaceSlot name="status" active={active}>
+        <section className="job-status material-generation-status" aria-label="재질 생성 상태" data-state={preview.state.error || displayError ? 'error' : preview.state.busy ? 'busy' : preview.state.cancelled ? 'cancelled' : 'idle'}>
+          <p role="status">{reference ? '현재 B · ' : ''}{preview.state.label}{comparing ? ' · A/B 분할' : display.isReference ? ' · 화면은 기준 A 보관본' : ''}{!display.isReference && preview.result && !preview.current ? ' · 이전 설정 또는 초안 결과 표시 중' : ''}</p>
           {preview.state.error && <p role="alert">{preview.state.error}</p>}
-          {viewMode === '2d' && canvasError && <p role="alert">{canvasError}</p>}
+          {displayError && <p role="alert">{displayError}</p>}
           {preview.state.busy && <button type="button" onClick={preview.cancel}>재질 생성 취소</button>}
           {!preview.state.busy && (preview.state.error || preview.state.cancelled) && <button type="button" onClick={preview.retry}>재질 생성 재시도</button>}
           <p className="control-help">맵 5종 · {preview.result ? `${preview.result.ms.toFixed(0)}ms` : '준비 중'}</p>
         </section>
+
+        <section className="material-save-status" aria-label="프로젝트 변경 상태" data-state={saveStatus.state}>
+          <p role="status">{saveStatus.label}</p><details><summary>저장 기준</summary><p className="control-help">{saveStatus.detail}</p></details>
+          {display.isReference && <p className="material-current-target">현재 B의 저장 상태 · 프로젝트 저장은 현재 B를 사용합니다.</p>}
+        </section>
+        {files.notice && <p className="operation-status" role="status">{files.notice}</p>}
+
         {(files.exporting || files.canRetry) && <section className="job-status" aria-label="재질 출력 상태">
           <p role="status">{files.exporting ? `${files.progress?.stage} · 완료 단계 ${files.progress?.done}/${files.progress?.total}` : '이전 재질 출력을 다시 시도할 수 있습니다.'}</p>
           {files.job && <p className="control-help">시작 설정: Seed {files.job.document.settings.geometry.seed} · {files.job.document.settings.output.resolution}px · {files.job.kind === pngKind ? LABELS[files.job.map] : files.job.document.settings.output.maps.map(key => LABELS[key]).join(', ')}</p>}
@@ -276,26 +298,39 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
           {files.canRetry && <button type="button" onClick={files.retry}>이전 출력 재시도</button>}
           <p className="control-help">출력 중에도 편집할 수 있습니다. 이전 출력 재시도는 이후 편집을 반영하지 않습니다.</p>
         </section>}
-        {files.notice && <p role="status" className="operation-status pane-feedback">{files.notice}</p>}
-        <div className="material-stage">
-        <div ref={surfaceRef} className="preview-surface brick-preview-surface" style={{ width: `min(${previewSize}px, 100%)` }}>
-          {viewMode === '2d' ? <canvas ref={canvasRef} className="preview-image" aria-label={`${title} ${LABELS[map]}${display.isReference ? ' 기준 A' : ''}${tiled ? ' 2×2 반복' : ''}`}>{title} 재질 맵 미리보기</canvas>
-            : <MaterialPreview result={display.result} view={view} active={active} onViewChange={setView} materialLabel={display.isReference ? `${title} 기준 A` : title} />}
-        </div>
-        </div>
+        </WorkspaceSlot>
+        {viewMode === '2d' ? (
+          <PreviewStage viewport={viewport}
+            seeds={comparing ? [reference.settings.geometry.seed, geometry.seed] : null}
+            reference={comparing && <MapCanvas result={reference.result} map={map} packing={reference.settings.output.packing}
+              channel={packedChannel} tiled={tiled} label={title + ' 기준 A'} onError={setSplitError} />}>
+            <MapCanvas result={display.result} map={map} packing={display.settings.output.packing}
+              channel={packedChannel} tiled={tiled} onError={setCanvasError}
+              label={title + ' ' + LABELS[map] + (display.isReference ? ' 기준 A' : '') + (tiled ? ' 2×2 반복' : '')} />
+          </PreviewStage>
+        ) : <div className="material-stage">
+          <div ref={surfaceRef} className="preview-surface brick-preview-surface" style={{ width: 'min(' + previewSize + 'px, 100%)' }}>
+            <MaterialPreview result={display.result} view={view} active={active} onViewChange={setView} materialLabel={display.isReference ? title + ' 기준 A' : title} />
+          </div>
+        </div>}
+        {viewMode === '2d' && <div className="preview-actions material-map-toolbar" role="group" aria-label="재질 맵 선택">
+          {MATERIAL_OUTPUT_MAPS.map(key => <OutputButton key={key} val={key} label={<><MapCanvas result={display.result} map={key} packing={display.settings.output.packing} /><span className="material-map-name">{LABELS[key]}</span>{' '}<small className="material-map-meaning">{MATERIAL_MAP_DETAILS[key].title}</small></>} active={map === key} onClick={() => setMap(key)} />)}
+          {map === 'packed' && <Select label="Packed 채널 보기" value={packedChannel} onChange={setPackedChannel}
+            options={['rgb', 'r', 'g', 'b', 'a'].map(value => ({ value, label: value === 'rgb' ? 'RGB (A 무시)' : value.toUpperCase() }))} />}
+        </div>}
         <div className="brick-view-actions">
           {viewMode === '2d' && <Toggle label="2×2 반복 보기" value={tiled} onChange={setTiled} />}
-          <div role="group" aria-label="재질 미리보기 크기">
+          {viewMode === '2d' ? <ZoomTools viewport={viewport} prefix="재질 " /> : <div role="group" aria-label="재질 미리보기 크기">
             <button type="button" title="미리보기 축소 (-)" aria-label="재질 미리보기 축소" disabled={previewSize <= 200} onClick={() => setPreviewSize(size => Math.max(200, size - 50))}>−</button>
             <span>표시 {displaySize === null ? '측정 중' : `${displaySize}px`} · 설정 {previewSize}px</span>
             <button type="button" title="미리보기 확대 (+ / =)" aria-label="재질 미리보기 확대" disabled={previewSize >= 700} onClick={() => setPreviewSize(size => Math.min(700, size + 50))}>+</button>
-          </div>
-          <button type="button" className="material-export-link" onClick={() => { selectSection('output'); onPaneChange?.('settings'); requestAnimationFrame(() => document.getElementById(`${outputId}-name`)?.focus()); }}>출력·패킹 설정</button>
+          </div>}
+          <button type="button" className="material-export-link" onClick={openOutput}>출력·패킹 설정</button>
           <button type="button" className="primary-export" disabled={files.exporting} onClick={() => files.export(pngKind, map)}>현재 맵 PNG · {LABELS[map]} ({reference ? '현재 B · ' : ''}{settings.output.resolution}px)</button>
         </div>
         {viewMode === '3d' && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} referenceVisible={display.isReference} />}
         <dl className="material-dimensions" aria-label="미리보기와 출력 크기">
-          <div><dt>화면 표시</dt><dd>{displaySize === null ? '측정 중' : `${displaySize}px`}</dd></div>
+          <div><dt>화면 표시</dt><dd>{viewMode === '2d' ? viewport.size + 'px' : displaySize === null ? '측정 중' : `${displaySize}px`}</dd></div>
           <div><dt>계산 해상도</dt><dd>{display.result?.size || 256} × {display.result?.size || 256}</dd></div>
           <div><dt>출력 해상도</dt><dd>{settings.output.resolution} × {settings.output.resolution}</dd></div>
         </dl>
@@ -306,12 +341,17 @@ export function BrickWorkspace({ active = true, initialViewMode = '2d', initialM
         </section>
         {viewMode === '2d' && (map === 'normal' || map === 'ao') && <MaterialMapControls maps={maps} defaults={workspaceDefaults.mapSettings} mapField={mapField} kind={map} referenceVisible={display.isReference} />}
         {viewMode === '3d' && <>
-          <MaterialViewControls view={view} onChange={setView} />
+          <details className="lighting-options"><summary>3D 형태·조명·반복</summary>
+            <MaterialViewControls view={view} onChange={setView} />
+          </details>
           <p className="control-help">보기·조명·반복은 PNG·ZIP에 포함하지 않습니다. 3D에서 현재 맵 PNG는 마지막으로 선택한 2D 맵을 저장합니다.</p>
         </>}
+        <details className="comparison-help"><summary>비교 방법과 기준 관리</summary>
         <MaterialComparisonControls reference={reference} isReference={display.isReference} canCapture={!!canCapture} onCapture={captureReference}
-          onToggle={() => { history.end(); setReferenceKey(display.isReference ? null : stableKey(settings)); }}
-          onClear={() => { setReference(null); setReferenceKey(null); setComparisonError(''); }} error={comparisonError} />
+          onToggle={() => { history.end(); setSplit(false); setReferenceKey(display.isReference ? null : stableKey(settings)); }}
+          onClear={() => { setReference(null); setSplit(false); setReferenceKey(null); setComparisonError(''); }} error="" />
+
+        </details>
         <p className="control-help">표시 크기와 계산 해상도는 다릅니다. 조작 중 96px 초안의 Normal·AO는 최종 256px와 차이가 날 수 있습니다.</p>
       </section>
     </main>

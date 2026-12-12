@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { PreviewStage, useViewport, ZoomTools } from './preview-stage.jsx';
+import { ProjectActions, WorkspaceSlot, Swatch } from './workspace-tools.jsx';
 import { DEFAULTS } from '../settings/defaults.js';
 import { BUILTIN_PRESETS } from '../data/presets.js';
 import { BLEND_MODE_OPTIONS, PACK_PRESETS } from '../data/options.js';
@@ -12,7 +14,7 @@ import { Slider, Select, Toggle, SectionHeader, OutputButton, Tag, RampPreview, 
 
 import { HELP_TEXT, WORKSPACE_HELP } from '../data/help.js';
 import { Guide } from './guide.jsx';
-import { SourceControls } from './source-controls.jsx';
+import { SourceControls, SourceVersion } from './source-controls.jsx';
 import { currentMap, selectMap, resetParameters } from './map-actions.js';
 import { seamlessAdvice } from '../data/guidance.js';
 import { applyDocument, convertLegacyPreset } from '../settings/schema.js';
@@ -78,7 +80,7 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
   const[exportHover,setExportHover]=useState(false);
   const[batchHover,setBatchHover]=useState(false);
   const[tiledPreview,setTiledPreview]=useState(false);
-  const[previewSize,setPreviewSize]=useState(400);
+  const viewport = useViewport(active, (preview.result?.size || PREVIEW) * (tiledPreview && seamless ? 2 : 1));
   useEffect(()=>{
     if(!active)return;
     const onKey=(event)=>{
@@ -87,13 +89,12 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
       if(target.isContentEditable||target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
       if(!["-","+","="].includes(event.key))return;
       event.preventDefault();
-      setPreviewSize(size=>Math.max(200,Math.min(700,size+(event.key==="-"?-50:50))));
+      viewport.zoom(event.key === '-' ? -1 : 1);
     };
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
-  },[active]);
-  const[displaySize,setDisplaySize]=useState(null);
-  const[panelWidth,setPanelWidth]=useState(290);
+  },[active,viewport.width,viewport.height,viewport.nativeSize]);
+  const[panelWidth,setPanelWidth]=useState(348);
   const dragging=useRef(false);
   const [storageState]=useState(()=>{
     try{return {presets:readPresets(globalThis.localStorage),error:""};}
@@ -121,17 +122,6 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
 
   const actualOutput=(useColorRamp&&outputType==="height")?"colorRamp":outputType;
   const displayedMap=currentMap(settings);
-
-  useEffect(()=>{
-    const element=tiledPreview&&seamless?tileRef.current:canvasRef.current;
-    if(!element)return;
-    const measure=()=>setDisplaySize(Math.round(element.getBoundingClientRect().width));
-    measure();
-    const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
-    observer?.observe(element);
-    window.addEventListener('resize',measure);
-    return()=>{observer?.disconnect();window.removeEventListener('resize',measure);};
-  },[tiledPreview,seamless,previewSize,panelWidth,active]);
 
   const getCurrentSettings=()=>settings;
 
@@ -242,26 +232,17 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
 
         <header className="material-brand">
           <h2 className="workspace-role-title">{WORKSPACE_HELP.texture.name}</h2>
-          <span className="material-badge">{settings.generatorMode==="stable"?"안정화 v4":"호환 v3"}</span>
+          <span className="material-badge">{settings.generatorMode === "v5" ? "v5" : settings.generatorMode === "stable" ? "안정화 v4" : "호환 v3"}</span>
         </header>
-        <section className="project-actions" aria-label="프로젝트와 이력">
-          <button type="button" onClick={()=>fileRef.current.click()} disabled={reading}>열기 (JSON)</button>
-          <input ref={fileRef} type="file" aria-label="프로젝트 또는 프리셋 JSON" accept=".json,application/json" hidden onChange={openJson}/>
-          <button type="button" onClick={()=>saveJson("project")}>프로젝트 저장</button>
-          <details className="project-more"><summary>이력·기타</summary><div>
-          <button type="button" onClick={()=>saveJson("preset")}>프리셋 JSON 저장</button>
-          <button type="button" disabled={!history.state.past.length} onClick={history.undo}>실행 취소 (Undo)</button>
-          <button type="button" disabled={!history.state.future.length} onClick={history.redo}>다시 실행 (Redo)</button>
-          <button type="button" onClick={openExportSettings}>PNG 출력으로 이동</button>
-          <button type="button" onClick={()=>history.change(DEFAULTS,true)}>전체 초기화</button>
-          </div></details>
-        </section>
+        <ProjectActions active={active} history={history} reading={reading}
+          onOpen={() => fileRef.current.click()} onSave={() => saveJson("project")} onExport={openExportSettings} />
+        <input ref={fileRef} type="file" aria-label="프로젝트 또는 프리셋 JSON" accept=".json,application/json" hidden onChange={openJson} />
         <SectionHeader collapsed={collapsed.presets} onToggle={()=>tog("presets")}>프리셋 (Presets)</SectionHeader>
         {!collapsed.presets&&<>
         <p className="control-help">내장 프리셋은 소스부터 출력 맵까지 함께 적용합니다. Seed·생성기 모드·파일 이름·해상도는 유지합니다.</p>
         {BUILTIN_PRESETS.map(({ group, recipes }) => <fieldset key={group} className="preset-group">
           <legend>{group}</legend>
-          <div>{recipes.map(recipe => <button type="button" key={recipe.name} onClick={() => applyBuiltinPreset(recipe)}>{recipe.name}</button>)}</div>
+          <div>{recipes.map(recipe => <button type="button" key={recipe.name} onClick={() => applyBuiltinPreset(recipe)}><Swatch name={recipe.name} />{recipe.name}</button>)}</div>
         </fieldset>)}
         {Object.keys(presets).length>0&&<>
           <div style={{fontSize:12,color:C.textDim,marginBottom:6}}>저장한 프리셋</div>
@@ -281,9 +262,8 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
             style={{...inputStyle,flex:1,fontSize:12}}/>
           <button type="button" onClick={()=>savePreset(presetName)}
             style={{...smallBtnStyle,fontSize:12}}>저장</button>
-        </div></>}
-
-        {notice&&<p role="status" className="operation-status">{notice}</p>}
+        </div>
+        <button type="button" style={smallBtnStyle} onClick={() => saveJson("preset")}>프리셋 JSON 저장</button></>}
 
 
         <SectionHeader>소스 (Source Type)</SectionHeader>
@@ -292,8 +272,9 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
         <SectionHeader collapsed={collapsed.params} onToggle={()=>tog("params")}>기본 설정 (Parameters)</SectionHeader>
         {!collapsed.params&&<>
 
-        <Select label="생성기" value={settings.generatorMode} onChange={field("generatorMode")} options={[{value:"stable",label:"안정화 v4 (새 작업)"},{value:"legacy",label:"호환 v3 (기존 결과)"}]}/>
-        <p className="control-help">{settings.generatorMode==="stable"?"256px 기준 UV 범위로 파생 맵·필터를 계산합니다. 모드 전환 시 결과가 바뀝니다.":"기존 픽셀 기준과 Packed 결함까지 보존합니다. 수정된 출력을 원하면 안정화 v4로 전환하세요."}</p>
+        <details className="compatibility"><summary>호환성 설정</summary>
+          <SourceVersion value={settings.generatorMode} onChange={field("generatorMode")} />
+        </details>
         <Toggle label="반복 연결 (Seamless)" value={seamless} onChange={setSeamless}/>
         {seamless&&<Toggle label="반복 보기 (2×2)" value={tiledPreview} onChange={setTiledPreview}/>}
         <p className="control-help">{seamlessAdvice(settings)}</p>
@@ -336,7 +317,7 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
           <RampPreview preset={colorRampPreset}/>
           <ResetBtn label="색상 초기화" onClick={()=>{setColorRampPreset(D.colorRampPreset);}}/></>}</>}
 
-        <SectionHeader collapsed={collapsed.xport} onToggle={()=>tog("xport")}>PNG 출력 (Export)</SectionHeader>
+        <SectionHeader collapsed={collapsed.xport} onToggle={()=>tog("xport")}>PNG·ZIP 출력 (Export)</SectionHeader>
         {!collapsed.xport&&<>
         <div style={{marginBottom:10}}>
           <label htmlFor="texture-name" style={{display:"block",fontSize:12,color:C.textDim,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:3}}>파일 이름</label>
@@ -357,6 +338,7 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
           {["height","normal","ao","curvature","edge","colorRamp","packed"].map(map=><label key={map}>
             <input type="checkbox" aria-label={`ZIP ${map}`} checked={selectedMaps.includes(map)} onChange={event=>setSelectedMaps(list=>event.target.checked?[...list,map]:list.filter(value=>value!==map))}/>{map}
           </label>)}
+          <p className="export-summary">PNG {selectedMaps.length}개 · {resolution}px</p>
           <p className="control-help">project.json과 채널 설명(manifest.json)을 함께 저장합니다. Color Ramp는 선택한 Ramp를, Packed는 채널 할당을 사용합니다.</p>
         </fieldset>
         <button type="button" onClick={handleBatchExport} disabled={exporting||!selectedMaps.length}
@@ -372,7 +354,7 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
         {useChannelPack&&<>
           <div style={{fontSize:12,color:C.textDim,marginBottom:8}}>RGBA 채널에 저장할 맵을 지정합니다. 미리보기에서 패킹 결과를 확인하세요.</div>
           <div style={{fontSize:12,color:C.textDim,marginBottom:4}}>채널 구성 프리셋</div>
-          <p className="control-help">UE5 ORM: AO / Height / 0 / 1. Unity Mask: 0 / AO / 0 / 반전 Height. Height는 Roughness·Smoothness가 아닙니다. 안정화 v4는 상수 0·1과 반전을 지원하며, 호환 v3에는 기존 상수 제한이 남습니다.</p>
+          <p className="control-help">UE5 ORM: AO / Height / 0 / 1. Unity Mask: 0 / AO / 0 / 반전 Height. Height는 Roughness·Smoothness가 아닙니다. v4·v5는 상수 0·1과 반전을 지원하며, 호환 v3에는 기존 상수 제한이 남습니다.</p>
           <div style={{display:"flex",gap:4,marginBottom:10,flexWrap:"wrap"}}>
             {PACK_PRESETS.map(([name,cfg])=>
               <button type="button" key={name} onClick={()=>{setPackR(cfg.r);setPackG(cfg.g);setPackB(cfg.b);setPackA(cfg.a);setPackInvR(!!cfg.ir);setPackInvG(!!cfg.ig);setPackInvB(!!cfg.ib);setPackInvA(!!cfg.ia);}}
@@ -423,6 +405,7 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
           계산: {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} | {genTime.toFixed(0)}ms
           {parseInt(resolution)>=2048&&<span style={{color:"#d29922"}}> | 고해상도 출력은 시간이 걸릴 수 있습니다</span>}
         </div>
+        <button type="button" className="reset-project" onClick={() => history.change(DEFAULTS, true)}>전체 초기화</button>
         <Guide onApply={values=>{history.end();history.change(values,true);setNotice("예제 전체 설정을 적용했습니다. Undo로 복원할 수 있습니다.");}} onSave={values=>saveJson("project",values)}/>
         <div style={{height:20}}/>
       </div>
@@ -440,7 +423,10 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
           <div className="preview-actions texture-map-toolbar" role="group" aria-label="출력 맵 선택">
             {[["height","Height"],["normal","Normal"],["ao","AO"],["curvature","Curvature"],["edge","Edge"],["colorRamp","Color Ramp"],["packed","Packed"]].map(([v,l])=><OutputButton key={v} val={v} label={l} active={displayedMap===v} onClick={()=>history.change(selectMap(v))}/>)}
           </div>
-        <section aria-label="생성 작업" className="job-status">
+        <WorkspaceSlot name="status" active={active}>
+        <section aria-label="생성 작업" className="job-status"
+          data-state={preview.state.error ? 'error' : preview.state.busy ? 'busy' : preview.state.cancelled ? 'cancelled' : 'idle'}>
+          <span>{genTime.toFixed(0)}ms</span>
           <p role="status">{preview.state.label}{!preview.current&&preview.result?" · 이전 결과 표시 중":""}</p>
           {preview.state.error&&<p role="alert">{preview.state.error}</p>}
           {preview.state.busy&&<button type="button" onClick={preview.cancel}>미리보기 취소</button>}
@@ -452,6 +438,8 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
             <p className="control-help">출력 시작 시점의 설정을 사용합니다. 계산 중에도 설정을 조절할 수 있습니다.</p>
           </div>}
         </section>
+        {notice && <p role="status" className="operation-status">{notice}</p>}
+        </WorkspaceSlot>
           <Tag color={tagColor}>{useChannelPack?"PACKED":actualOutput.toUpperCase()}</Tag>
           {seamless&&<Tag color="#56d364">SEAMLESS</Tag>}
           {tiledPreview&&seamless&&<Tag color="#56d364">2x2</Tag>}
@@ -459,22 +447,20 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
           {useColorRamp&&actualOutput==="colorRamp"&&<Tag color="#f0883e">COLOR RAMP</Tag>}
           {useChannelPack&&<Tag color="#7c4dbd">R:{packR.substring(0,3)} G:{packG.substring(0,3)} B:{packB.substring(0,3)} A:{packA.substring(0,3)}</Tag>}
         </div>
-        {notice && <p role="status" className="operation-status pane-feedback">{notice}</p>}
-        <div className="material-stage">
-        <div className="preview-surface" style={{position:"relative",alignSelf:"center",width:`min(${previewSize}px, 100%)`}}>
+        <PreviewStage viewport={viewport}>
           <canvas className="preview-image" aria-label={HELP_TEXT.preview} ref={canvasRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",imageRendering:"pixelated",borderRadius:2,boxShadow:`0 0 60px ${tagColor}12`,display:tiledPreview&&seamless?"none":"block"}}>{HELP_TEXT.preview}</canvas>
           {tiledPreview&&seamless&&<div className="preview-image" ref={tileRef} style={{width:"100%",height:"auto",aspectRatio:"1 / 1",borderRadius:2,backgroundSize:"50% 50%",backgroundRepeat:"repeat",imageRendering:"pixelated",boxShadow:`0 0 60px ${tagColor}12`}}/>}
-          {seamless&&!tiledPreview&&<div style={{position:"absolute",top:-4,left:-4,right:-4,bottom:-4,border:`2px dashed ${tagColor}50`,borderRadius:4,pointerEvents:"none"}}/>}
-        </div>
-        </div>
+        </PreviewStage>
         <div className="texture-output-tools">
+          <ZoomTools viewport={viewport} />
+          {seamless && <Toggle label="2×2 반복 보기" value={tiledPreview} onChange={setTiledPreview} />}
             <label>채널 보기 <select aria-label="미리보기 채널" value={viewChannel} onChange={event=>setViewChannel(event.target.value)}>
               {["rgba","r","g","b","a"].map(channel=><option key={channel} value={channel}>{channel.toUpperCase()}</option>)}
             </select></label>
           <button type="button" onClick={openExportSettings}>출력 설정</button>
             <button type="button" className="primary-export" disabled={exporting} onClick={handleExport}>현재 맵 PNG · {displayedMap} ({resolution}px)</button>
         </div>
-            <p className="control-help">계산 {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} · 출력 {resolution}×{resolution} · {useChannelPack?"Packed 출력":"일반 맵 출력"}</p>
+            <p className="control-help">표시 {viewport.size}px · 계산 {preview.result?.size||PREVIEW}×{preview.result?.size||PREVIEW} · 출력 {resolution}×{resolution} · {useChannelPack?"Packed 출력":"일반 맵 출력"}</p>
           <section className="map-adjustments" aria-label="표시 맵 세부 설정">
         {(useChannelPack?[packR,packG,packB,packA].some(v=>["normalR","normalG","normalB"].includes(v)):outputType==="normal")&&<><Slider label="Normal 강도" defaultValue={D.normalStrength} integer={false} value={normalStrength} onChange={setNormalStrength} min={0} max={20} step={0.5}/>
           <ResetBtn label="Normal 초기화" onClick={()=>setNormalStrength(D.normalStrength)}/></>}
@@ -483,18 +469,6 @@ function NoiseForgeFinal({initialSections={},active=true,onPaneChange}={}){
         {(useChannelPack?[packR,packG,packB,packA].some(v=>["curvature","edge"].includes(v)):(outputType==="curvature"||outputType==="edge"))&&<><Slider label={useChannelPack?"곡률·경계 강도":outputType==="edge"?"경계 강도":"곡률 강도"} defaultValue={D.curvatureStrength} integer={false} value={curvatureStrength} onChange={setCurvatureStrength} min={0} max={40}/>
           <ResetBtn label="곡률·경계 초기화" onClick={()=>setCurvatureStrength(D.curvatureStrength)}/></>}
           </section>
-        <div style={{alignSelf:"flex-end",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-          <div style={{fontSize:12,color:C.textDim,fontFamily:FONT,background:C.panel,padding:"4px 10px",borderRadius:4}}>
-            {noiseType}{useFbm&&["perlin","value","worley"].includes(noiseType)?" + fBm":""}{useBlend?` + ${blend2Type}`:""}
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:2,background:C.panel,borderRadius:4,padding:"2px 4px"}}>
-            <button type="button" aria-label="미리보기 축소" title="미리보기 축소 (-)" disabled={previewSize<=200} onClick={()=>setPreviewSize(s=>Math.max(200,s-50))}
-              style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize<=200?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize<=200?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>-</button>
-            <span style={{fontSize:12,color:C.textDim,fontFamily:FONT,minWidth:85,textAlign:"center"}}>표시 {displaySize===null?"측정 중":`${displaySize}px`} · 설정 {previewSize}px</span>
-            <button type="button" aria-label="미리보기 확대" title="미리보기 확대 (+ / =)" disabled={previewSize>=700} onClick={()=>setPreviewSize(s=>Math.min(700,s+50))}
-              style={{width:24,height:24,border:"none",borderRadius:3,background:"transparent",color:previewSize>=700?C.inputBorder:C.textDim,fontSize:16,fontFamily:FONT,cursor:previewSize>=700?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>+</button>
-          </div>
-        </div>
       </div>
     </main>
     </HistoryGesture.Provider>

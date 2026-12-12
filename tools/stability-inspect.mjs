@@ -57,6 +57,6 @@ if(resolution.some(row=>row.meanChannelDifferenceVs256AtSameUV!==0))throw new Er
 const sample=EXAMPLES.find(example=>example.id==='brick');
 const output=createJobRunner().run({kind:'zip',settings:{...sample.settings,resolution:'256'},maps:['height','normal','ao','colorRamp','packed']});
 await fs.writeFile(path.join(folder,'sample-output.zip'),output.bytes);
-const report={date:new Date().toISOString(),environment:{node:process.version,os:os.release(),cpu:os.cpus()[0].model},method:'One timed cached-renderer call per size/map; height is reused across derived maps. Not browser/UI timing. Stable v4: UV kernel offsets referenced to 256px, fixed tap count. Seamless Perlin, plain and blur2; compare identical UV coordinates, not image resampling.',settings:{...DEFAULTS,seamless:true,filterBlurAmt:2,aoRadius:4},resolution};
+const report={date:new Date().toISOString(),environment:{node:process.version,os:os.release(),cpu:os.cpus()[0].model},method:`One timed cached-renderer call per size/map; height is reused across derived maps. Not browser/UI timing. ${DEFAULTS.generatorMode}: UV kernel offsets referenced to 256px, fixed tap count. Seamless Perlin, plain and blur2; compare identical UV coordinates, not image resampling.`,settings:{...DEFAULTS,seamless:true,filterBlurAmt:2,aoRadius:4},resolution};
 await fs.writeFile(path.join(folder,'resolution.json'),JSON.stringify(report,null,2)+'\n');
 console.log('Wrote resolution metrics and a five-map ZIP for independent decoding.');

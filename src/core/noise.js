@@ -54,20 +54,31 @@ function hash2f(ix, iy, seed) {
   return ((h^(h>>16))>>>0)/4294967296;
 }
 
-function worleyCore(x, y, seed, metric, output, cellWrap) {
+function worleyCore(x, y, seed, metric, output, cellWrap, exact = true) {
   const xi=Math.floor(x), yi=Math.floor(y);
   let d1=1e10, d2=1e10;
-  for (let dx=-1;dx<=1;dx++) for (let dy=-1;dy<=1;dy++) {
-    const cx=xi+dx, cy=yi+dy;
-    const wcx=cellWrap?((cx%cellWrap)+cellWrap)%cellWrap:cx;
-    const wcy=cellWrap?((cy%cellWrap)+cellWrap)%cellWrap:cy;
-    const px=cx+hash2f(wcx,wcy,seed), py=cy+hash2f(wcx,wcy,seed+7919);
-    const ddx=x-px, ddy=y-py;
-    let dist;
-    if(metric==="manhattan") dist=Math.abs(ddx)+Math.abs(ddy);
-    else if(metric==="chebyshev") dist=Math.max(Math.abs(ddx),Math.abs(ddy));
-    else dist=Math.sqrt(ddx*ddx+ddy*ddy);
-    if(dist<d1){d2=d1;d1=dist;} else if(dist<d2) d2=dist;
+  // After 3x3, an unvisited feature is at least one cell plus the
+  // distance to the closest edge away. Two features are always within
+  // Manhattan distance 2 (own cell and neighbour across that edge).
+  for (let radius = 1; radius <= 2; radius++) {
+    if (radius === 2) {
+      if (!exact) break;
+      const fx = x - xi, fy = y - yi;
+      if ((output === 'f1' ? d1 : d2) <= 1 + Math.min(fx, 1 - fx, fy, 1 - fy)) break;
+    }
+    for (let dx=-radius;dx<=radius;dx++) for (let dy=-radius;dy<=radius;dy++) {
+      if (radius === 2 && Math.abs(dx) < 2 && Math.abs(dy) < 2) continue;
+      const cx=xi+dx, cy=yi+dy;
+      const wcx=cellWrap?((cx%cellWrap)+cellWrap)%cellWrap:cx;
+      const wcy=cellWrap?((cy%cellWrap)+cellWrap)%cellWrap:cy;
+      const px=cx+hash2f(wcx,wcy,seed), py=cy+hash2f(wcx,wcy,seed+7919);
+      const ddx=x-px, ddy=y-py;
+      let dist;
+      if(metric==="manhattan") dist=Math.abs(ddx)+Math.abs(ddy);
+      else if(metric==="chebyshev") dist=Math.max(Math.abs(ddx),Math.abs(ddy));
+      else dist=Math.sqrt(ddx*ddx+ddy*ddy);
+      if(dist<d1){d2=d1;d1=dist;} else if(dist<d2) d2=dist;
+    }
   }
   return output==="f2"?d2:output==="f2-f1"?d2-d1:d1;
 }

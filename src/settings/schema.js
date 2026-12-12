@@ -3,8 +3,17 @@ import { NOISE_GROUPS, BLEND_MODE_OPTIONS } from '../data/options.js';
 import { RAMP_PRESETS } from '../data/ramps.js';
 
 export const FORMAT_VERSION = 1;
-export const GENERATOR_VERSION = 'nf-v4-stable';
+export const GENERATOR_VERSION = 'nf-v5';
+export const V4_GENERATOR_VERSION = 'nf-v4-stable';
 export const LEGACY_GENERATOR_VERSION = 'nf-v3-m0';
+export const GENERATOR_VERSIONS = Object.freeze({
+  v5: GENERATOR_VERSION, stable: V4_GENERATOR_VERSION, legacy: LEGACY_GENERATOR_VERSION,
+});
+
+export function modeForVersion(version) {
+  return Object.keys(GENERATOR_VERSIONS).find(mode => GENERATOR_VERSIONS[mode] === version);
+}
+
 export const PRESET_STORAGE_KEY = 'nf_presets';
 export const DOCUMENT_FORMAT = 'material-forge';
 export const MAX_DOCUMENT_BYTES = 1024 * 1024;
@@ -14,7 +23,7 @@ const enumeration = values => ({ type: 'enum', values });
 const noiseTypes = NOISE_GROUPS.flatMap(group => group.options.map(option => option.value));
 const packSources = ['height', 'ao', 'curvature', 'edge', 'normalR', 'normalG', 'normalB', 'const0', 'const1'];
 export const SETTINGS_RULES = {
-  generatorMode: enumeration(['legacy', 'stable']),
+  generatorMode: enumeration(Object.keys(GENERATOR_VERSIONS)),
   noiseType: enumeration(noiseTypes), scale: number(0.5, 50), seed: number(-2147483648, 2147483647, true),
   octaves: number(1, 10, true), lacunarity: number(1, 4), persistence: number(0.1, 1),
   worleyOutput: enumeration(['f1', 'f2', 'f2-f1']), distanceMetric: enumeration(['euclidean', 'manhattan', 'chebyshev']),
@@ -74,7 +83,7 @@ export function createDocument(settings, kind = 'project') {
   return {
     format: DOCUMENT_FORMAT,
     formatVersion: FORMAT_VERSION,
-    generatorVersion: clean.generatorMode === 'legacy' ? LEGACY_GENERATOR_VERSION : GENERATOR_VERSION,
+    generatorVersion: GENERATOR_VERSIONS[clean.generatorMode ?? DEFAULTS.generatorMode],
     kind,
     settings: clean,
   };
@@ -91,8 +100,8 @@ export function parseDocument(text) {
   if (Object.keys(document).some(key => !keys.includes(key))) throw new SettingsError('알 수 없는 문서 필드입니다.');
   if (document.format !== DOCUMENT_FORMAT) throw new SettingsError('Material Forge 설정 파일이 아닙니다.');
   if (document.formatVersion !== FORMAT_VERSION) throw new SettingsError('지원하지 않는 포맷 버전입니다.');
-  if (![GENERATOR_VERSION, LEGACY_GENERATOR_VERSION].includes(document.generatorVersion)) throw new SettingsError('지원하지 않는 생성기 버전입니다.');
-  const generatorMode = document.generatorVersion === LEGACY_GENERATOR_VERSION ? 'legacy' : 'stable';
+  const generatorMode = modeForVersion(document.generatorVersion);
+  if (!generatorMode) throw new SettingsError('지원하지 않는 생성기 버전입니다.');
   requireObject(document.settings, 'settings');
   if (document.settings.generatorMode !== undefined && document.settings.generatorMode !== generatorMode) throw new SettingsError('생성기 버전과 모드가 일치하지 않습니다.');
   if (!['project', 'preset'].includes(document.kind)) throw new SettingsError('문서 종류가 없거나 지원하지 않습니다.');

@@ -1,11 +1,12 @@
 import { DEFAULTS } from './defaults.js';
-import { validateSettings, GENERATOR_VERSION } from './schema.js';
+import { validateSettings, GENERATOR_VERSIONS } from './schema.js';
 import { BRICK_MAP_DEFAULTS, validateBrickMapSettings } from './brick-maps.js';
 
 export const CUSTOM_MATERIAL_VERSION = 'mf-custom-maps-v1';
-export const CUSTOM_GEOMETRY_VERSION = GENERATOR_VERSION;
+export const CUSTOM_GEOMETRY_VERSION = GENERATOR_VERSIONS[DEFAULTS.generatorMode];
+export const customGeometryVersion = geometry => GENERATOR_VERSIONS[geometry.generatorMode];
 export const CUSTOM_HEIGHT_KEYS = Object.freeze([
-  'noiseType', 'scale', 'seed', 'octaves', 'lacunarity', 'persistence', 'useFbm', 'seamless',
+  'generatorMode', 'noiseType', 'scale', 'seed', 'octaves', 'lacunarity', 'persistence', 'useFbm', 'seamless',
   'worleyOutput', 'distanceMetric', 'warpStrength', 'warpIterations', 'brightness', 'contrast', 'gamma',
   'useBlend', 'blendMode', 'blendOpacity', 'blend2Type', 'blend2Scale', 'blend2Seed',
   'patternMortar', 'patternRowOffset', 'patternAngle', 'patternLineWidth', 'patternSoftness', 'patternEdgeWidth', 'patternDotSize',
@@ -26,6 +27,7 @@ export function validateCustomGeometry(input = {}) {
   requireCustomObject(input, 'geometry');
   if (Object.keys(input).some(key => !CUSTOM_HEIGHT_KEYS.includes(key))) throw new TypeError('알 수 없는 커스텀 형태 설정입니다.');
   const source = validateSettings({ ...CUSTOM_GEOMETRY_DEFAULTS, ...input });
+  if (source.generatorMode === 'legacy') throw new TypeError('Custom은 v4 또는 v5 형태 생성기가 필요합니다.');
   return Object.freeze(Object.fromEntries(CUSTOM_HEIGHT_KEYS.map(key => [key, source[key]])));
 }
 export function validateCustomMaps(input = {}) {

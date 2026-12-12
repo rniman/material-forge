@@ -9,7 +9,7 @@ import { sampleNoiseAt } from '../src/core/generate.js';
 import { NOISE_GROUPS } from '../src/data/options.js';
 
 test('Generator versions roundtrip, reject conflicting mode, and preserve old sparse presets',()=>{
-  for(const generatorMode of ['legacy','stable']){
+  for(const generatorMode of ['legacy','stable','v5']){
     const settings={...DEFAULTS,generatorMode,seamless:true,noiseType:'worley',scale:7,lacunarity:2.2};
     const doc=createDocument(settings);
     const restored=applyDocument(DEFAULTS,parseDocument(JSON.stringify(doc)));
@@ -22,7 +22,8 @@ test('Generator versions roundtrip, reject conflicting mode, and preserve old sp
   const applied=applyDocument({...DEFAULTS,scale:17},old);
   assert.equal(applied.generatorMode,'legacy');assert.equal(applied.scale,17);
   assert.equal(convertLegacyPreset({seed:23}).generatorVersion,'nf-v3-m0');
-  assert.equal(convertLegacyPreset({...DEFAULTS}).generatorVersion,'nf-v4-stable');
+  assert.equal(convertLegacyPreset({...DEFAULTS,generatorMode:'stable'}).generatorVersion,'nf-v4-stable');
+  assert.equal(convertLegacyPreset({...DEFAULTS}).generatorVersion,'nf-v5');
 });
 
 test('Stable Packed constants cover all RGBA channels and inversion; legacy bytes remain intact',()=>{

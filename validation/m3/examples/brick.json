@@ -1,10 +1,10 @@
 {
   "format": "material-forge",
   "formatVersion": 1,
-  "generatorVersion": "nf-v4-stable",
+  "generatorVersion": "nf-v5",
   "kind": "project",
   "settings": {
-    "generatorMode": "stable",
+    "generatorMode": "v5",
     "noiseType": "brick",
     "scale": 6,
     "seed": 42,

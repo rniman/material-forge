@@ -1,3 +1,4 @@
+import { usesUvSampling } from '../settings/render-params.js';
 import { generateHeightMap } from './generate.js';
 import { blendLayers, applyLevels, applyFilters } from './filters.js';
 import { computeNormalMap, computeAO, computeCurvature, computeEdge } from './maps.js';
@@ -22,7 +23,7 @@ function generateBaseHeights(params, size) {
     heights=blendLayers(heights,h2,params.blendParams.mode,params.blendParams.opacity);
   }
   heights=applyLevels(heights,params.brightness,params.contrast,params.gamma);
-  heights=applyFilters(heights,size,params.filters,params.seamless,params.generatorMode==='stable');
+  heights=applyFilters(heights,size,params.filters,params.seamless,usesUvSampling(params));
   return heights;
 }
 
@@ -31,7 +32,7 @@ function renderOutput(params, size, context) {
   const derived=(kind,create)=>context?context.derived(params,size,kind,create):create();
   const{outputType,normalStrength,aoRadius,aoIntensity,curvatureStrength,channelMode,invert,useColorRamp,colorRampPreset,seamless}=params;
   const heights=getHeight(params,size);
-  const step=params.generatorMode==='stable'?size/256:1;
+  const step=usesUvSampling(params)?size/256:1;
 
   if(outputType==="normal"){const n=derived("normal",()=>computeNormalMap(heights,size,normalStrength,seamless,step));return invert?invertNormalMap(n):n;}
   if(outputType==="ao") return grayscaleToPixels(derived("ao",()=>computeAO(heights,size,aoRadius,aoIntensity,seamless,step)),size,invert);
@@ -56,7 +57,7 @@ function renderOutput(params, size, context) {
 function renderChannelPacked(params, size, channels, context) {
   // Compute base heights once, derive all maps from it
   const heights=context?context.height(params,size):generateBaseHeights(params,size);
-  const stable=params.generatorMode==='stable',step=stable?size/256:1;
+  const stable=usesUvSampling(params),step=stable?size/256:1;
   const fallback=(value,defaultValue)=>stable?(value??defaultValue):(value||defaultValue);
   const effective={...params,normalStrength:fallback(params.normalStrength,4),aoRadius:fallback(params.aoRadius,4),aoIntensity:fallback(params.aoIntensity,8),curvatureStrength:fallback(params.curvatureStrength,10)};
   const derived=(kind,create)=>context?context.derived(effective,size,kind,create):create();

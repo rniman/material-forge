@@ -1,5 +1,5 @@
 const DEFAULTS={
-  generatorMode:"stable",
+  generatorMode:"v5",
   noiseType:"perlin",scale:6,seed:42,octaves:4,lacunarity:2.0,persistence:0.5,useFbm:true,seamless:false,
   worleyOutput:"f1",distanceMetric:"euclidean",warpStrength:2.0,warpIterations:2,
   outputType:"height",normalStrength:4.0,aoRadius:4,aoIntensity:8.0,curvatureStrength:10.0,

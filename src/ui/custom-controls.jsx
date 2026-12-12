@@ -1,5 +1,5 @@
 import React from 'react';
-import { SourceControls, SourceDetails, hasSourceDetails } from './source-controls.jsx';
+import { SourceControls, SourceDetails, SourceVersion, hasSourceDetails } from './source-controls.jsx';
 import { ColorInput } from './color-input.jsx';
 import { Slider, Select, Toggle, SeedInput } from './controls.jsx';
 import { CUSTOM_GEOMETRY_DEFAULTS, CUSTOM_MAP_DEFAULTS } from '../settings/custom-material.js';
@@ -12,6 +12,9 @@ export function CustomControls({ geometry, maps, geometryField, mapField }) {
     <p className="control-help">Custom은 프리셋 없이 기본 소스부터 자유롭게 조합합니다. Source → Blend → Levels·Filters → Color·Roughness 순으로 다듬으세요. 전용 표면은 Generator에서 Brick·Stone·Concrete·Tile을 선택합니다.</p>
     <p className="control-help">단순 벽돌 패턴은 Pattern → Brick, 개별 높이·손상·줄눈을 조절하는 전용 벽돌은 Generator → Brick에서 선택하세요.</p>
     <h2>Height Sources (형태 소스)</h2>
+    {geometry.generatorMode === 'stable' && (
+      <p className="operation-status">기존 v4 설정입니다. 고급 재질 설정에서 v5로 바꿀 수 있습니다.</p>
+    )}
     <SeedInput label="Material Seed (재질 Seed)" value={geometry.seed} onChange={geometryField('seed')} />
     <SourceControls settings={geometry} field={geometryField} hideSeed showDetails={false} />
     <Toggle label="Seamless (반복 경계 처리)" value={geometry.seamless} onChange={geometryField('seamless')} />
@@ -23,6 +26,7 @@ export function CustomControls({ geometry, maps, geometryField, mapField }) {
     <h2>Roughness (반사 거칠기)</h2>
     {mapSlider('roughness', 'Roughness (기본 거칠기)', 0, 1)}
     <details className="brick-advanced material-advanced"><summary>고급 재질 설정</summary>
+      <SourceVersion custom value={geometry.generatorMode} onChange={geometryField('generatorMode')} />
       {hasSourceDetails(geometry.noiseType) && <>
         <h3>Source Details (소스 세부 값)</h3>
         <SourceDetails settings={geometry} field={geometryField} />

@@ -3,7 +3,7 @@ import { validateCustomProjectSettings } from '../settings/custom-project.js';
 
 export const CUSTOM_PRESET_VERSION = 'mf-custom-examples-v1';
 const example = (id, label, description, geometry, mapSettings) => Object.freeze({
-  id, label, description, settings: validateCustomWorkspace({ geometry, mapSettings }),
+  id, label, description, settings: validateCustomWorkspace({ geometry: { ...geometry, generatorMode: 'stable' }, mapSettings }),
 });
 
 // Complete normalized recipes: another preset's enabled filters/maps cannot leak in.

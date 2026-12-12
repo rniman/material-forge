@@ -16,7 +16,7 @@ export const EXAMPLES=[
     '셀 거리 차이를 균열 마스크로 사용합니다.',['scale','filterThreshold','invert'],
     'Scale을 높이면 셀이 작아집니다. 반전된 이 예제에서는 Threshold를 높이면 흰 균열이 넓어집니다.',
     ['Height와 R 채널을 확인합니다.','밝은 쪽과 어두운 쪽 중 균열로 쓸 방향을 결정합니다.','필요하면 Invert 후 Height·Normal을 출력합니다.'],
-    '투명도·굴절·얼음 재질은 생성하지 않습니다. 안정화 v4의 Seamless는 옥타브별 셀 수를 정수로 올림합니다.'),
+    '투명도·굴절·얼음 재질은 생성하지 않습니다. v4·v5의 Seamless는 옥타브별 셀 수를 정수로 올림합니다.'),
   example('brick','벽돌 텍스처 (Brick)',{noiseType:'brick',seed:42,scale:6,patternMortar:0.06,patternRowOffset:0.5,useBlend:true,blend2Type:'perlin',blend2Scale:12,blendMode:'multiply',blendOpacity:0.3,seamless:true},
     '벽돌·줄눈 높이와 표면 변화를 확인합니다.',['scale','patternMortar','patternRowOffset','blendOpacity'],
     'Mortar Width를 높이면 줄눈이 넓어집니다. Multiply 합성이 밝은 벽돌에 표면 변화를 더합니다.',

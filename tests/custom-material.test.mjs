@@ -70,14 +70,14 @@ test('All 21 sources and eight blend modes reuse the stable texture Height pipel
     const geometry = { ...CUSTOM_GEOMETRY_DEFAULTS, noiseType, seamless, seed: -123, scale: 3.5, patternAngle: 37 };
     const a = generateCustomMaterial(geometry, 24, { aoIntensity: 0 }), b = generateCustomMaterial(geometry, 24, { aoIntensity: 0 });
     assert.deepEqual(a.maps, b.maps);
-    assert.deepEqual(a.maps.height, renderOutput(toRenderParams({ ...DEFAULTS, ...geometry, generatorMode: 'stable', outputType: 'height', useColorRamp: false, channelMode: 'grayscale' }), 24));
+    assert.deepEqual(a.maps.height, renderOutput(toRenderParams({ ...DEFAULTS, ...geometry, outputType: 'height', useColorRamp: false, channelMode: 'grayscale' }), 24));
     assert.deepEqual(Object.keys(a.maps), BRICK_MAPS);
     for (const pixels of Object.values(a.maps)) for (let i = 3; i < pixels.length; i += 4) assert.equal(pixels[i], 255);
   }
   for (const { value: blendMode } of BLEND_MODE_OPTIONS) {
     const geometry = { ...CUSTOM_GEOMETRY_DEFAULTS, noiseType: 'stripes', useBlend: true, blend2Type: 'worley', blendMode, blendOpacity: 0.65, filterEnabled: true, filterBlurAmt: 1, filterSharpenAmt: 0.5, filterUseThreshold: true, filterThreshold: 0.4, filterPosterizeSteps: 4, invert: true };
     const actual = generateCustomMaterial(geometry, 32, { aoIntensity: 0 });
-    const expected = renderOutput(toRenderParams({ ...DEFAULTS, ...geometry, generatorMode: 'stable', outputType: 'height', channelMode: 'grayscale', useColorRamp: false }), 32);
+    const expected = renderOutput(toRenderParams({ ...DEFAULTS, ...geometry, outputType: 'height', channelMode: 'grayscale', useColorRamp: false }), 32);
     assert.deepEqual(actual.maps.height, expected);
   }
 });
@@ -105,7 +105,7 @@ test('Custom Normal and AO derive from the same unquantized final Height, includ
   for (const seamless of [false, true]) for (const normalY of ['up', 'down']) {
     const geometry = { ...CUSTOM_GEOMETRY_DEFAULTS, useBlend: true, blend2Type: 'grid', filterEnabled: true, filterBlurAmt: 2, invert: true, seamless };
     const settings = { ...CUSTOM_MAP_DEFAULTS, normalY }, size = 64;
-    const floats = generateBaseHeights(toRenderParams({ ...DEFAULTS, ...geometry, generatorMode: 'stable' }), size).map(v => 1 - v);
+    const floats = generateBaseHeights(toRenderParams({ ...DEFAULTS, ...geometry }), size).map(v => 1 - v);
     assert.ok([...floats].every(v => Number.isFinite(v) && v >= 0 && v <= 1));
     const result = generateCustomMaterial(geometry, size, settings);
     assert.deepEqual(result.maps.normal, computeNormalMap(floats, size, settings.normalStrength, seamless, size / 256, normalY === 'up' ? -1 : 1));
@@ -159,7 +159,7 @@ test('Custom PNG/ZIP preserve exact raw maps, selected maps, frozen project and 
   assert.equal(Object.keys(files).length, 7);
   assert.deepEqual(readJson(files['project.json']), document);
   const manifest = readJson(files['manifest.json']);
-  assert.equal(manifest.material, 'custom'); assert.equal(manifest.geometryVersion, 'nf-v4-stable'); assert.equal(manifest.files.normal.positiveY, 'image-down');
+  assert.equal(manifest.material, 'custom'); assert.equal(manifest.geometryVersion, 'nf-v5'); assert.equal(manifest.files.normal.positiveY, 'image-down');
   for (const map of BRICK_MAPS) {
     const png = runner.run({ kind: 'custom-material-png', document, map });
     assert.ok(!png.filename.includes('/'));

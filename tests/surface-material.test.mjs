@@ -214,7 +214,8 @@ test('All five generator choices render dedicated controls or preset-free Custom
     const hosts = [...markup.matchAll(/<section class="material-generator-host"([^>]*)>([\s\S]*?)(?=<section class="material-generator-host"|$)/g)];
     assert.equal(hosts.filter(m => !m[1].includes('hidden')).length, 1);
     assert.match(hosts.find(m => !m[1].includes('hidden'))[1], new RegExp(choice.value === 'custom' ? 'Custom' : choice.value[0].toUpperCase() + choice.value.slice(1)));
-    for (const item of MATERIAL_OPTIONS) assert.ok(markup.includes(`value="${item.value}"`));
+    const activePane = hosts.find(m => !m[1].includes('hidden'))[2];
+    for (const item of MATERIAL_OPTIONS) assert.ok(activePane.includes(`aria-label="${item.label}" aria-pressed="${choice.value === item.value}"`));
     const ids = [...markup.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]); assert.equal(ids.length, new Set(ids).size);
     const labels = [...markup.matchAll(/<label\b[^>]*\bfor="([^"]+)"/g)].map(m => m[1]);
     for (const id of labels) assert.ok(ids.includes(id));

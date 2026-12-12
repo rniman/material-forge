@@ -136,7 +136,7 @@ test('Brick column input preserves custom rows and history on blur and only coup
   t.after(() => act(() => editor.unmount()));
   const columns = editor.root.findByProps({ 'aria-label': 'Brick Count (가로 벽돌 수) 직접 입력' });
   const pairs = editor.root.findByProps({ 'aria-label': 'Row Pairs (세로 행 쌍) 직접 입력' });
-  const button = text => editor.root.findAllByType('button').find(node => node.children.includes(text));
+  const button = text => editor.root.findAllByType('button').find(node => node.props['aria-label'] === text || node.children.includes(text));
   const undo = button('실행 취소 (Undo)'), redo = button('다시 실행 (Redo)');
   const enter = () => columns.props.onKeyDown({ key: 'Enter', preventDefault() {} });
 

@@ -14,10 +14,10 @@
 {
   "format": "material-forge",
   "formatVersion": 1,
-  "generatorVersion": "nf-v4-stable",
+  "generatorVersion": "nf-v5",
   "kind": "project",
   "settings": {
-    "generatorMode": "stable",
+    "generatorMode": "v5",
     "noiseType": "perlin",
     "seed": 42,
     "scale": 6
@@ -25,7 +25,7 @@
 }
 ```
 
-위 예제는 생략한 설정에 기본값을 적용하는 최소 문서다. `createDocument`가 만드는 project 문서는 [기본값](../src/settings/defaults.js)에 정의한 전체 필드를 포함한다. `formatVersion`은 문서 구조, `generatorVersion`은 픽셀 생성 규칙의 버전이다. 현재 새 작업은 `nf-v4-stable`/`generatorMode: stable`, 기존 결과는 `nf-v3-m0`/`generatorMode: legacy`다. 두 생성기를 모두 지원한다. 모드가 생략된 입력은 문서의 생성기 버전으로 채우며, 둘이 충돌하면 거부한다. v3 파일의 기존 기본값은 유지하고 모드만 legacy로 지정한다. UI의 v3/v4는 문서 구조 버전과 별개다.
+위 예제는 생략한 설정에 기본값을 적용하는 최소 문서다. `createDocument`가 만드는 project 문서는 [기본값](../src/settings/defaults.js)에 정의한 전체 필드를 포함한다. `formatVersion`은 문서 구조, `generatorVersion`은 픽셀 생성 규칙의 버전이다. 새 작업은 `nf-v5`와 `v5`를 사용한다. 기존 `nf-v4-stable`과 `stable`, `nf-v3-m0`과 `legacy` 조합도 지원한다. 모드가 생략된 입력은 문서의 생성기 버전으로 채우며, 둘이 충돌하면 거부한다. v3 파일의 기존 기본값은 유지하고 모드만 legacy로 지정한다. UI의 v3/v4/v5는 문서 구조 버전과 별개다.
 
 | kind | 누락한 설정 | 적용 범위 |
 |---|---|---|
@@ -40,7 +40,7 @@
 
 | 설정 | 허용 값 |
 |---|---|
-| `generatorMode` | stable·legacy. JSON의 generatorVersion과 일치해야 함 |
+| `generatorMode` | v5·stable·legacy. JSON의 generatorVersion과 일치해야 함 |
 | `noiseType`, `blend2Type` | 현재 Noise/Pattern/Gradient 목록의 21개 식별자 |
 | `scale`, `blend2Scale` | 0.5~50 |
 | `seed`, `blend2Seed` | 부호 있는 32비트 정수: −2147483648~2147483647 |
@@ -79,6 +79,6 @@ M2 상단의 프리셋 JSON 저장은 이름·해상도를 제외한 현재 설�
 
 ## 커스텀 재질 프로젝트
 
-커스텀 파일은 `material-forge-material` v1의 `material: "custom"`, `generatorVersion: "mf-custom-maps-v1"`, `geometryVersion: "nf-v4-stable"`로 구분한다. geometry·mapSettings·output 세 그룹을 전체 복원하며 기존 벽돌/텍스처 파일과 자동 변환하지 않는다. 기본값·범위·오류 처리와 버전 정책은 [커스텀 파일 계약](CUSTOM_MATERIAL.md#설정과-파일-계약)을 참조한다. 기존 텍스처 포맷·nf_presets 키는 유지한다.
+커스텀 파일은 `material-forge-material` v2의 `material: "custom"`, `generatorVersion: "mf-custom-maps-v1"`로 구분한다. `geometryVersion`은 새 작업에서 `nf-v5`, 기존 작업에서 `nf-v4-stable`이다. 재질 v1도 읽는다. geometry·mapSettings·output 세 그룹을 전체 복원하며 기존 벽돌/텍스처 파일과 자동 변환하지 않는다. 기본값·범위·오류 처리와 버전 정책은 [커스텀 파일 계약](CUSTOM_MATERIAL.md#설정과-파일-계약)을 참조한다. 기존 텍스처 포맷·nf_presets 키는 유지한다.
 
 재질 제작에서는 Generator → Brick이 기존 material: brick 파일, Generator → Custom이 material: custom 파일을 사용한다. Stone·Concrete·Tile은 각 전용 material과 두 생성기 버전을 사용한다. 각 파일은 현재 생성기의 작업만 저장하며 유형을 자동 변환하거나 함께 저장하지 않는다. 기존 포맷/버전·Seed 범위는 유지한다. [통합 정책](CUSTOM_MATERIAL.md#통합-생성기-선택)을 참조한다.

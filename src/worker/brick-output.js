@@ -6,7 +6,7 @@ import { encodePng } from '../output/png-bytes.js';
 import { brickFileStem, brickMapFilename } from '../output/brick-project-file.js';
 import { validateCustomProject } from '../settings/custom-project.js';
 import { generateCustomMaterial } from '../core/materials/custom.js';
-import { customFileStem, customMapFilename } from '../output/custom-project-file.js';
+import { customFileStem, customMapFilename, serializeCustomProject } from '../output/custom-project-file.js';
 import { isSurfaceMaterial, validateSurfaceProject } from '../settings/surface-material.js';
 import { generateSurfaceMaterial } from '../core/materials/surface.js';
 import { surfaceFileStem, surfaceMapFilename } from '../output/surface-project-file.js';
@@ -49,7 +49,7 @@ export function runBrickExport(job, progress = () => {}, custom = false, materia
     progress({ stage: 'PNG 준비 완료', done: total, total });
     return png;
   }
-  files['project.json'] = strToU8(JSON.stringify(document, null, 2) + '\n');
+  files['project.json'] = strToU8(custom ? serializeCustomProject(document) : JSON.stringify(document, null, 2) + '\n');
   files['manifest.json'] = strToU8(JSON.stringify({
     format: 'material-forge-material-manifest', formatVersion: 2, material: document.material,
     generatorVersion: document.generatorVersion, geometryVersion: document.geometryVersion,

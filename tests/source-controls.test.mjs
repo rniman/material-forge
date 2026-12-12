@@ -10,7 +10,14 @@ import { generateHeightMap } from '../src/core/generate.js';
 
 test('Source controls match generator inputs across every source and layer', async()=>{
   await build({entryPoints:['src/ui/source-controls.jsx'],bundle:true,packages:'external',platform:'node',format:'cjs',jsx:'automatic',outfile:'.cache/source-controls-test.cjs'});
-  const {SourceControls,usesSeed,usesScale}=createRequire(import.meta.url)('../.cache/source-controls-test.cjs');
+  const {SourceControls,SourceVersion,usesSeed,usesScale}=createRequire(import.meta.url)('../.cache/source-controls-test.cjs');
+  for (const custom of [true, false]) {
+    const html = renderToStaticMarkup(React.createElement(SourceVersion, { custom, value: DEFAULTS.generatorMode, onChange() {} }));
+    assert.match(html, /<option value="v5" selected=""/);
+    assert.match(html, /<option value="stable"/);
+    assert.equal(html.includes('<option value="legacy"'), !custom);
+    assert.ok(html.includes(custom ? '형태 생성기 버전' : '생성기'));
+  }
   for(const {options} of NOISE_GROUPS)for(const {value:type} of options){
     for(const layer2 of [false,true]){
       const settings={...DEFAULTS,noiseType:type,blend2Type:type,useBlend:layer2,useFbm:false};

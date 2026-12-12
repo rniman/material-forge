@@ -14,7 +14,7 @@ export function CustomMaterialWorkspace({ active = true, initialMaterial = 'bric
   };
   useEffect(() => {
     if (restoreGeneratorFocus.current) {
-      host.current?.querySelector('.material-generator-host:not([hidden]) .material-generator-choice select')?.focus();
+      host.current?.querySelector('.material-generator-host:not([hidden]) .material-generator-choice [aria-pressed="true"]')?.focus();
       restoreGeneratorFocus.current = false;
     }
   }, [material]);

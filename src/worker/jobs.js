@@ -10,7 +10,7 @@ import { BRICK_MATERIAL_VERSION } from '../settings/brick-maps.js';
 import { generateBrickMaterial } from '../core/materials/brick-maps.js';
 import { stableKey } from '../core/cache.js';
 import { runBrickExport } from './brick-output.js';
-import { validateCustomWorkspace, CUSTOM_MATERIAL_VERSION, CUSTOM_GEOMETRY_VERSION } from '../settings/custom-material.js';
+import { validateCustomWorkspace, CUSTOM_MATERIAL_VERSION, customGeometryVersion } from '../settings/custom-material.js';
 import { generateCustomMaterial } from '../core/materials/custom.js';
 import { SURFACE_TYPES, validateSurfaceWorkspace, surfaceDefinition } from '../settings/surface-material.js';
 import { generateSurfaceMaterial } from '../core/materials/surface.js';
@@ -29,7 +29,7 @@ export function createJobRunner(limit) {
       if(![96,256].includes(job.size))throw new Error('재질 미리보기 해상도가 잘못되었습니다.');
       const settings=surface?validateSurfaceWorkspace(surface,job.settings):(custom?validateCustomWorkspace:validateBrickWorkspace)(job.settings);
       const definition=surface?surfaceDefinition(surface):null;
-      const key=`${job.kind}:${definition?.geometryVersion || (custom?CUSTOM_GEOMETRY_VERSION:BRICK_GENERATOR_VERSION)}:${definition?.version || (custom?CUSTOM_MATERIAL_VERSION:BRICK_MATERIAL_VERSION)}:${job.size}:${stableKey(settings)}`;
+      const key=`${job.kind}:${definition?.geometryVersion || (custom?customGeometryVersion(settings.geometry):BRICK_GENERATOR_VERSION)}:${definition?.version || (custom?CUSTOM_MATERIAL_VERSION:BRICK_MATERIAL_VERSION)}:${job.size}:${stableKey(settings)}`;
       progress({stage:`${surface || (custom?'커스텀':'벽돌')} · 맵 5종 계산`,done:0,total:1});
       const start=performance.now();
       const cached=renderer.cache.memo(key,()=>{

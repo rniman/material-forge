@@ -19,7 +19,7 @@ test('Every saved field has a rule; defaults and all built-in presets are valid'
 });
 
 test('Built-in recipes reset competing effects, preserve project choices and undo in one step', () => {
-  for (const generatorMode of ['stable', 'legacy']) {
+  for (const generatorMode of ['v5', 'stable', 'legacy']) {
     const base = { ...DEFAULTS, seed: -13, blend2Seed: 57, generatorMode, textureName: 'asset', resolution: '512' };
     const edited = { ...base, useChannelPack: true, useColorRamp: true, outputType: 'edge', filterEnabled: true,
       filterUseThreshold: true, invert: true, channelMode: 'rgba', useBlend: true, packInvR: true };

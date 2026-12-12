@@ -66,7 +66,10 @@ test('Every example survives project restore and ZIP export without a preset reg
     const result = runner.run({ kind: 'custom-material-zip', document: restored }), files = unzipSync(result.bytes);
     const project = JSON.parse(new TextDecoder().decode(files['project.json']));
     const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json']));
-    assert.deepEqual(project, document); assert.equal(project.material, 'custom'); assert.equal(project.presetId, undefined);
+    assert.equal(project.geometryVersion, 'nf-v4-stable');
+    assert.ok(!Object.hasOwn(project.settings.geometry, 'generatorMode'));
+    assert.deepEqual(parseCustomProject(JSON.stringify(project)), document);
+    assert.equal(project.material, 'custom'); assert.equal(project.presetId, undefined);
     assert.equal(Object.keys(files).length, 7); assert.equal(manifest.maps.length, 5);
     for (const info of Object.values(manifest.files)) {
       const buffer = Buffer.from(files[info.filename]);

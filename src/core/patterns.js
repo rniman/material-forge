@@ -1,5 +1,6 @@
 import { clamp01, lerp, TWO_PI } from './math.js';
 import { hash2f } from './noise.js';
+import { cellRandom } from './materials/seed.js';
 function smoothEdge(x,w){return w<=0?1.0:clamp01(x/w);}
 
 function patternBrick(u, v, scale, mortarW, rowOffset) {
@@ -30,7 +31,27 @@ function patternHexagon(u, v, scale, edgeW) {
   return clamp01((e-dist)/(e*0.2));
 }
 
-function patternGradientLinear(u, v, angle) {
+// A tiled ramp rises through the centre and returns smoothly across the seam.
+function tiledRamp(t) {
+  const phase = 1 - Math.abs(((t + 0.75) % 1) * 2 - 1);
+  return phase * phase * (3 - 2 * phase);
+}
+
+function patternGradientLinear(u, v, angle, seamless = false) {
+  const direction = angle % 360;
+  const x = seamless ? tiledRamp(u) : u, y = seamless ? tiledRamp(v) : v;
+  // Keep the perpendicular axis exactly constant at cardinal angles.
+  if (direction === 0) return x;
+  if (direction === 90) return y;
+  if (direction === 180) return 1 - x;
+  if (direction === 270) return 1 - y;
+  const rad = direction * Math.PI / 180;
+  const dx = Math.cos(rad), dy = Math.sin(rad);
+  // Project about the centre, normalized by the full projected width of the square.
+  return clamp01(0.5 + ((x - 0.5) * dx + (y - 0.5) * dy) / (Math.abs(dx) + Math.abs(dy)));
+}
+
+export function legacyGradientLinear(u, v, angle) {
   const rad=angle*Math.PI/180;
   return clamp01(u*Math.cos(rad)+v*Math.sin(rad));
 }
@@ -143,12 +164,12 @@ function patternSpiral(u, v, scale) {
   return(Math.sin(t*TWO_PI)*0.5+0.5);
 }
 
-function patternTruchet(u, v, scale, seed) {
+function patternTruchet(u, v, scale, seed, random = cellRandom) {
   const x=u*scale, y=v*scale;
   const cx=Math.floor(x), cy=Math.floor(y);
   const fx=x-cx, fy=y-cy;
   // Random flip per cell based on hash
-  const flip=hash2f(cx,cy,seed)>0.5;
+  const flip=random(cx,cy,seed)>0.5;
   const ax=flip?fx:1.0-fx;
   // Distance to quarter-circle arcs at two corners
   const d1=Math.sqrt(ax*ax+fy*fy);

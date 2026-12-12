@@ -1,6 +1,7 @@
+import { usesUvSampling } from '../settings/render-params.js';
 import { clamp01, getPermTable, torusCoords } from './math.js';
 import { perlin2D, perlin4D, valueNoise2D, valueNoise4D, hash2f, worleyCore, fbm2D, fbm4D, domainWarp } from './noise.js';
-import { smoothEdge, patternBrick, patternChecker, patternHexagon, patternGradientLinear, patternGradientRadial, patternGradientDiamond, patternConcentric, patternGrid, patternStripes, patternWeave, patternDots, patternScales, patternCrosshatch, patternScratches, patternHerringbone, patternSpiral, patternTruchet } from './patterns.js';
+import { smoothEdge, patternBrick, patternChecker, patternHexagon, patternGradientLinear, legacyGradientLinear, patternGradientRadial, patternGradientDiamond, patternConcentric, patternGrid, patternStripes, patternWeave, patternDots, patternScales, patternCrosshatch, patternScratches, patternHerringbone, patternSpiral, patternTruchet } from './patterns.js';
 function sampleRaw(u, v, params) {
   const {noiseType,scale,seed,octaves,lacunarity,persistence,useFbm,worleyOutput,distanceMetric,warpStrength,warpIterations,seamless,patternMortar,patternRowOffset,patternAngle,patternLineWidth,patternSoftness,patternEdgeWidth,patternDotSize}=params;
   const perm=getPermTable(seed);
@@ -9,7 +10,9 @@ function sampleRaw(u, v, params) {
   if(noiseType==="brick") return patternBrick(u,v,scale,patternMortar,patternRowOffset);
   if(noiseType==="checker") return patternChecker(u,v,scale,patternSoftness);
   if(noiseType==="hexagon") return patternHexagon(u,v,scale,patternEdgeWidth);
-  if(noiseType==="gradientLinear") return patternGradientLinear(u,v,patternAngle);
+  if(noiseType==="gradientLinear") return params.generatorMode === 'v5'
+    ? patternGradientLinear(u, v, patternAngle, seamless)
+    : legacyGradientLinear(u, v, patternAngle);
   if(noiseType==="gradientRadial") return patternGradientRadial(u,v);
   if(noiseType==="gradientDiamond") return patternGradientDiamond(u,v);
   if(noiseType==="concentric") return patternConcentric(u,v,scale);
@@ -22,7 +25,7 @@ function sampleRaw(u, v, params) {
   if(noiseType==="scratches") return patternScratches(u,v,scale,3,patternAngle,seed);
   if(noiseType==="herringbone") return patternHerringbone(u,v,scale,patternLineWidth);
   if(noiseType==="spiral") return patternSpiral(u,v,scale);
-  if(noiseType==="truchet") return patternTruchet(u,v,scale,seed);
+  if(noiseType==="truchet") return patternTruchet(u, v, scale, seed, params.generatorMode === 'v5' ? undefined : hash2f);
 
   // Noise generators
   if(noiseType==="perlin"){
@@ -41,9 +44,9 @@ function sampleRaw(u, v, params) {
     const ws=scale*0.5;
     const sampleW=(freq)=>{
       const wrap=seamless?Math.max(1,Math.ceil(ws*freq)):0;
-      const frequency=seamless&&params.generatorMode==='stable'?wrap:ws*freq;
+      const frequency=seamless&&usesUvSampling(params)?wrap:ws*freq;
       const wx=u*frequency,wy=v*frequency;
-      return worleyCore(wx,wy,seed,distanceMetric,worleyOutput,wrap);
+      return worleyCore(wx,wy,seed,distanceMetric,worleyOutput,wrap,params.generatorMode === 'v5');
     };
     if(useFbm){let val=0,amp=1,freq=1,maxV=0;for(let o=0;o<octaves;o++){val+=sampleW(freq)*amp;maxV+=amp;amp*=persistence;freq*=lacunarity;}return val/maxV;}
     return sampleW(1);
@@ -56,11 +59,12 @@ function sampleRaw(u, v, params) {
 }
 
 function sampleNoiseAt(u, v, params) {
-  if(params.generatorMode!=='stable'||!params.seamless) return sampleRaw(u,v,params);
+  if(!usesUvSampling(params)||!params.seamless) return sampleRaw(u,v,params);
   // Fractional UV makes arbitrary integer tile shifts deterministic.
   // Remove shift-induced floating noise before hard pattern comparisons.
   const periodic=value=>(Math.round((((value%1)+1)%1)*1e12)/1e12)%1;
   u=periodic(u); v=periodic(v);
+  if (params.generatorMode === 'v5' && params.noiseType === 'gradientLinear') return sampleRaw(u, v, params);
   if(['perlin','value','worley','domainWarp'].includes(params.noiseType)) return sampleRaw(u,v,params);
   // Match values and first derivatives at the tile boundary using shifted copies.
   // Hard mask edges remain hard; this is periodic blending, not a new geometric layout.

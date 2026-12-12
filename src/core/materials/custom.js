@@ -1,4 +1,4 @@
-import { CUSTOM_MATERIAL_VERSION, CUSTOM_GEOMETRY_VERSION, validateCustomWorkspace } from '../../settings/custom-material.js';
+import { CUSTOM_MATERIAL_VERSION, customGeometryVersion, validateCustomWorkspace } from '../../settings/custom-material.js';
 import { DEFAULTS } from '../../settings/defaults.js';
 import { toRenderParams } from '../../settings/render-params.js';
 import { generateBaseHeights } from '../render.js';
@@ -42,7 +42,7 @@ function customRoughness(height, params, size, settings) {
 export function generateCustomMaterial(input = {}, size = 256, mapInput = {}, requested = BRICK_MAPS) {
   if (!Number.isInteger(size) || size < 1 || size > 2048) throw new RangeError('커스텀 해상도는 1~2048 정수여야 합니다.');
   const { geometry, mapSettings: settings } = validateCustomWorkspace({ geometry: input, mapSettings: mapInput });
-  const params = toRenderParams({ ...DEFAULTS, ...geometry, generatorMode: 'stable' });
+  const params = toRenderParams({ ...DEFAULTS, ...geometry });
   let height;
   if (needsHeight(requested, settings) || requested.includes('baseColor') || (requested.includes('roughness') && settings.roughnessHeightInfluence !== 0)) {
     height = generateBaseHeights(params, size);
@@ -50,7 +50,7 @@ export function generateCustomMaterial(input = {}, size = 256, mapInput = {}, re
   }
   const maps = renderMaterialMaps(requested, size, settings, geometry.seamless, height,
     () => customBaseColor(height, settings), () => customRoughness(height, params, size, settings));
-  return { material: 'custom', size, generatorVersion: CUSTOM_MATERIAL_VERSION, geometryVersion: CUSTOM_GEOMETRY_VERSION, metallic: 0, maps,
+  return { material: 'custom', size, generatorVersion: CUSTOM_MATERIAL_VERSION, geometryVersion: customGeometryVersion(geometry), metallic: 0, maps,
     mapInfo: freezeInfo({
       baseColor: { colorSpace: 'srgb', meaning: 'artist-authored two-color height mask, no lighting/AO baked in' },
       height: { colorSpace: 'linear', meaning: 'normalized procedural height, not meters' },

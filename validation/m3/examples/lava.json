@@ -1,10 +1,10 @@
 {
   "format": "material-forge",
   "formatVersion": 1,
-  "generatorVersion": "nf-v4-stable",
+  "generatorVersion": "nf-v5",
   "kind": "project",
   "settings": {
-    "generatorMode": "stable",
+    "generatorMode": "v5",
     "noiseType": "domainWarp",
     "scale": 4,
     "seed": 82,

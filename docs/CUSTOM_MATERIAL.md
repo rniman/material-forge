@@ -44,7 +44,7 @@ Material Seed는 int32(-2147483648~2147483647)이며 기본 소스와 Roughness 
 
 ## 설정과 파일 계약
 
-커스텀 생성기 버전은 `mf-custom-maps-v1`, 형태 생성기는 `nf-v4-stable`이다. 새 파일은 재질 envelope v2의 `material: "custom"`으로 구분하며 기존 v1을 복원할 수 있다. 패킹 설정과 호환 정책은 [재질 패킹](MATERIAL_PACKING.md)을 참조한다.
+커스텀 생성기 버전은 `mf-custom-maps-v1`, 형태 생성기는 새 작업에서 `nf-v5`, 기존 작업에서 `nf-v4-stable`이다. **고급 재질 설정 → 형태 생성기 버전**에서 변경할 수 있다. 새 파일은 재질 envelope v2의 `material: "custom"`으로 구분하며 기존 v1을 복원할 수 있다. 패킹 설정과 호환 정책은 [재질 패킹](MATERIAL_PACKING.md)을 참조한다.
 
 ```json
 {
@@ -53,12 +53,12 @@ Material Seed는 int32(-2147483648~2147483647)이며 기본 소스와 Roughness 
   "kind": "project",
   "material": "custom",
   "generatorVersion": "mf-custom-maps-v1",
-  "geometryVersion": "nf-v4-stable",
+  "geometryVersion": "nf-v5",
   "settings": { "geometry": {}, "mapSettings": {}, "output": {} }
 }
 ```
 
-geometry의 허용 필드·범위는 `src/settings/custom-material.js`의 `CUSTOM_HEIGHT_KEYS`와 기존 `SETTINGS_RULES`를 따른다. 기존 설정 전체를 저장하지 않고 높이에 적용되는 소스·합성·Levels·필터·반전 값만 보관한다. 모드는 안정화 v4 고정이다. 그룹/필드 누락은 커스텀 기본값을 채우며 명시적 null/undefined·배열·알 수 없는 필드·잘못된 값은 거부한다.
+geometry의 허용 필드·범위는 `src/settings/custom-material.js`의 `CUSTOM_HEIGHT_KEYS`와 기존 `SETTINGS_RULES`를 따른다. 기존 설정 전체를 저장하지 않고 높이에 적용되는 소스·합성·Levels·필터·반전 값만 보관한다. `geometry.generatorMode`는 `v5` 또는 `stable`이다. 누락 시 `geometryVersion`에서 복원하며, 두 값이 충돌하면 파일을 거부한다. v4를 다시 저장할 때는 기존 판독기와의 호환을 위해 JSON과 ZIP의 geometry에서 `generatorMode`를 생략하고 `geometryVersion`을 유지한다. 호환 v3는 지원하지 않는다. 그룹/필드 누락은 커스텀 기본값을 채우며 명시적 null/undefined·배열·알 수 없는 필드·잘못된 값은 거부한다.
 
 | mapSettings | 기본값 | 허용 값 |
 |---|---|---|
@@ -77,12 +77,12 @@ output은 이름(256자 이하), 해상도(256/512/1024/2048 숫자), 중복 없
 
 ## 구조·성능·제한
 
-- 순수 코어: `src/core/materials/custom.js`. 기존 `generateBaseHeights`·안정화 v4·파생 맵을 재사용한다. 기존 생성기 코드는 바꾸지 않았다.
+- 순수 코어: `src/core/materials/custom.js`. `generateBaseHeights`와 v4·v5의 공통 파생 맵 계산을 사용한다.
 - 설정·파일: `src/settings/custom-material.js`, `custom-project.js`, `src/output/custom-project-file.js`.
 - Worker: `custom-material-preview`·`custom-material-png`·`custom-material-zip`. 미리보기는 96px 초안/256px, 버전·전체 생성 설정·크기를 키로 맵만 캐시하고 전송 시 복사한다. 출력은 고해상도 맵을 캐시하지 않는다.
 - UI: `custom-controls.jsx`와 공통 `brick-workspace.jsx`를 사용한다. 이력·미리보기·파일 세션은 인스턴스별로 분리하고, 파일 세션과 출력 runner는 검증/파일 adapter를 주입해 재사용한다. 3D 셰이더·회전·수명 관리는 다섯 재질이 공유한다.
 - 최대 2048px에서 맵 5종 80MiB와 Height·미세 패턴·AO 등 중간 배열이 필요하며 필터·PNG·ZIP·드라이버·런타임 비용이 추가된다. 복잡한 Domain Warp·옥타브·큰 AO 반경은 느릴 수 있다. 진행 상태·취소·재시도와 5분 제한을 제공한다.
-- Seamless 기본값은 true지만 기존 v4의 주기/경계 혼합 규칙과 한계를 그대로 가진다. 끄면 파생 맵은 가장자리를 clamp하고 반복 경계가 이어지지 않을 수 있다는 안내를 표시한다. 패턴·그라디언트의 경계 혼합이 원래 형태를 바꿀 수 있다. 모든 설정에서 경계의 시각적 자연스러움을 보장하지 않는다.
+- Seamless 기본값은 true다. [v5 변경 사항](TEXTURE_STABILIZATION.md)을 참조한다. 끄면 파생 맵은 가장자리를 clamp하고 반복 경계가 이어지지 않을 수 있다는 안내를 표시한다. 패턴·그라디언트의 경계 혼합이 원래 형태를 바꿀 수 있다. 모든 설정에서 경계의 시각적 자연스러움을 보장하지 않는다.
 - 자유 조합은 두 소스와 공유 세부 값 범위다. 노드·임의 다중 레이어·사진 입력은 제공하지 않는다. Packed PNG/ZIP은 공통 [재질 패킹](MATERIAL_PACKING.md)에서 제공한다. 돌/콘크리트처럼 보이는 결과를 만들 수 있어도 해당 재질의 물성을 보장하지 않는다.
 
 ## 실제 검증

@@ -59,9 +59,9 @@ assert not legacy['differences'] and not legacy['missing']
 legacy_report = json.loads((folder / 'legacy-regression/report.json').read_text())
 assert len(legacy_report['outputs']) == 102
 report = {
-    'stage': 'Texture stabilization v4', 'date': '2026-09-20',
+    'stage': 'Texture stabilization', 'date': json.loads((folder / 'resolution.json').read_text())['date'][:10],
     'htmlSha256': hashlib.sha256(html).hexdigest(), 'htmlBytes': len(html),
-    'testsPassed': int(passed[1]), 'm0ReferenceMapHashesMatched': 102, 'generatorVersion': 'nf-v4-stable',
+    'testsPassed': int(passed[1]), 'm0ReferenceMapHashesMatched': 102, 'generatorVersion': project['generatorVersion'],
     'seamConfigurations': len(seams), 'resolutionMeasurements': len(resolution),
     'independentZipPngsVerified': len(png_names), 'examplePngsVerified': len(paths),
     'maxMeasuredPeriodError': max(row['maxPeriodError'] for row in seams),

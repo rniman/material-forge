@@ -231,7 +231,7 @@ test('Five material UIs expose presets, labeled channel sources/inversion, packe
     const markup = renderToStaticMarkup(React.createElement(BrickWorkspace, { material, initialMap: 'packed' }));
     for (const term of ['ORM (AO / Roughness / Metallic)', 'Unity HDRP Mask Map', 'Packed 2D 확인', 'Packed PNG 저장', 'Packed 채널 보기', 'RGB (A 무시)', '원본 RGBA', '반전은 Smoothness']) assert.ok(markup.includes(term), term);
     for (const c of ['R', 'G', 'B', 'A']) { assert.ok(markup.includes(`Packed ${c} 소스`)); assert.ok(markup.includes(`Packed ${c} 반전`)); }
-    assert.match(markup, /<button[^>]*aria-pressed="true"[^>]*><span class="material-map-name">Packed<\/span> <small class="material-map-meaning">채널 데이터<\/small><\/button>/);
+    assert.match(markup, /<button[^>]*aria-pressed="true"[^>]*><canvas class="map-swatch" aria-hidden="true"><\/canvas><span class="material-map-name">Packed<\/span> <small class="material-map-meaning">채널 데이터<\/small><\/button>/);
     const labels = [...markup.matchAll(/<label\b[^>]*\bfor="([^"]+)"/g)].map(m => m[1]);
     const ids = [...markup.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]); assert.equal(ids.length, new Set(ids).size);
     for (const [tag] of markup.matchAll(/<(?:input|select)\b[^>]*>/g)) assert.ok(/aria-label="[^"]+"/.test(tag) || labels.includes(tag.match(/\bid="([^"]+)"/)?.[1]), tag);
