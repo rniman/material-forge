@@ -34,6 +34,7 @@ test-results/
 /tmp/
 /temp/
 /exports/
+/dist/
 
 # Keep source HTML, distribution HTML, presets, sample textures,
 # documentation, and dependency lockfiles eligible for version control.

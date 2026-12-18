@@ -1,0 +1,67 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 2,
+  "kind": "project",
+  "material": "brick",
+  "generatorVersion": "mf-brick-maps-v1",
+  "geometryVersion": "mf-brick-v1",
+  "settings": {
+    "geometry": {
+      "seed": 42,
+      "columns": 4,
+      "rows": 10,
+      "mortarWidth": 0.12,
+      "mortarDepth": 0.8,
+      "bevelWidth": 0.06,
+      "heightVariation": 0.3,
+      "surfaceRelief": 0.62,
+      "damage": 0.75
+    },
+    "mapSettings": {
+      "brickColor": "#a34e36",
+      "mortarColor": "#b5a48e",
+      "damageColor": "#d38a60",
+      "colorVariation": 0.3,
+      "roughness": 0.88,
+      "mortarRoughness": 0.9,
+      "roughnessVariation": 0.12,
+      "damageRoughness": 0.08,
+      "normalStrength": 4,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 1.5
+    },
+    "output": {
+      "name": "",
+      "resolution": 1024,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ],
+      "packing": {
+        "version": 1,
+        "channels": {
+          "r": {
+            "source": "ao",
+            "invert": false
+          },
+          "g": {
+            "source": "roughness",
+            "invert": false
+          },
+          "b": {
+            "source": "metallic",
+            "invert": false
+          },
+          "a": {
+            "source": "const1",
+            "invert": false
+          }
+        }
+      }
+    }
+  }
+}

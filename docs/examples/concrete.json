@@ -1,0 +1,64 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 2,
+  "kind": "project",
+  "material": "concrete",
+  "generatorVersion": "mf-concrete-maps-v1",
+  "geometryVersion": "mf-concrete-v1",
+  "settings": {
+    "geometry": {
+      "seed": 42,
+      "aggregateScale": 14,
+      "aggregateSize": 0.82,
+      "aggregateAmount": 0.86,
+      "poreScale": 16,
+      "poreSize": 0.45,
+      "poreDepth": 0.5,
+      "surfaceRelief": 0.5
+    },
+    "mapSettings": {
+      "colorVariation": 0.12,
+      "roughness": 0.92,
+      "roughnessVariation": 0.12,
+      "normalStrength": 4,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 1.5,
+      "surfaceColor": "#ada598",
+      "aggregateColor": "#585650",
+      "aggregateRoughness": 0.7
+    },
+    "output": {
+      "name": "",
+      "resolution": 1024,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ],
+      "packing": {
+        "version": 1,
+        "channels": {
+          "r": {
+            "source": "ao",
+            "invert": false
+          },
+          "g": {
+            "source": "roughness",
+            "invert": false
+          },
+          "b": {
+            "source": "metallic",
+            "invert": false
+          },
+          "a": {
+            "source": "const1",
+            "invert": false
+          }
+        }
+      }
+    }
+  }
+}

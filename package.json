@@ -1,6 +1,6 @@
 {
   "name": "material-forge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Procedural Texture & Material Tool",
@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.test.mjs",
+    "release:prepare": "npm run build && npm test && node tools/prepare-release.mjs validation/browser-20261218/report.json",
     "verify:m0": "node tools/m0-baseline.mjs --modules",
     "examples": "node tools/examples.mjs",
     "verify:m3": "node tools/m3-inspect.mjs",

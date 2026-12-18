@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-18",
+  "windows": "10.0.26300",
+  "playwright": "1.62.1",
+  "inputs": {
+    "chrome": "material_forge.html",
+    "edge": "noise_forge.html"
+  },
+  "htmlSha256": "95c60ed87a05bd1ab1f411c90be7cfcb80706bfb6c00596b1601a2010ef56376",
+  "offline": true,
+  "headless": true,
+  "counts": {
+    "suites": 9,
+    "downloads": 128,
+    "zips": 40,
+    "mapsInZips": 244,
+    "crossBrowserZipPairs": 16
+  },
+  "suites": [
+    {
+      "suite": "keys",
+      "browser": "chrome",
+      "checks": [
+        {
+          "key": "1340mat",
+          "value": "material-forge-brick_baseColor_256x256_s827.png"
+        },
+        {
+          "key": "1340tex",
+          "value": "material-forge_height_256x256_s827.png"
+        },
+        {
+          "key": "720mat",
+          "value": "material-forge-brick_baseColor_256x256_s827.png"
+        },
+        {
+          "key": "720tex",
+          "value": "material-forge_height_256x256_s827.png"
+        },
+        {
+          "key": "390mat",
+          "value": "material-forge-brick_baseColor_256x256_s827.png"
+        },
+        {
+          "key": "390tex",
+          "value": "material-forge_height_256x256_s827.png"
+        },
+        {
+          "key": "320mat",
+          "value": "material-forge-brick_baseColor_256x256_s827.png"
+        },
+        {
+          "key": "320tex",
+          "value": "material-forge_height_256x256_s827.png"
+        }
+      ],
+      "downloads": [
+        "material-forge-brick-project.json",
+        "material-forge-brick_baseColor_256x256_s827.png",
+        "material-forge-project.json",
+        "material-forge_height_256x256_s827.png",
+        "material-forge-brick-project.json",
+        "material-forge-brick_baseColor_256x256_s827.png",
+        "material-forge-project.json",
+        "material-forge_height_256x256_s827.png",
+        "material-forge-brick-project.json",
+        "material-forge-brick_baseColor_256x256_s827.png",
+        "material-forge-project.json",
+        "material-forge_height_256x256_s827.png",
+        "material-forge-brick-project.json",
+        "material-forge-brick_baseColor_256x256_s827.png",
+        "material-forge-project.json",
+        "material-forge_height_256x256_s827.png"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.8154.108",
+      "complete": true
+    },
+    {
+      "suite": "materials",
+      "browser": "chrome",
+      "checks": [
+        {
+          "key": "brick restored",
+          "value": "d3925495e37ec8967eb44f6f1572eb55860aa5f1065697c7620a5c5e38e0dbee"
+        },
+        {
+          "key": "renderer",
+          "value": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "key": "brick WebGL",
+          "value": [
+            "5ebedc0fa9efb367be986096772b961c4bcdceecd2142d6fe6df469e07c7da28",
+            "a02ff2affc4f481f199b121707281d1b0dc86e97478637415438dd298555f5f8"
+          ]
+        },
+        {
+          "key": "stone restored",
+          "value": "7bba6688aad79fbf430d432dbe54014412c131e6796433782ad7a5c65649ef09"
+        },
+        {
+          "key": "stone WebGL",
+          "value": [
+            "b956d486e012ffe23029ffbc73bd8119bc5ab37f4186a496de6ccd921ad75c6b",
+            "5953e7f6379d1057d4a7442ef327a6b1f9ed74325766ad447fd251c40df36fad"
+          ]
+        },
+        {
+          "key": "concrete restored",
+          "value": "cc0c1389aaefa80016b2835221bd438e90106679da363386c5d39bacef84c90d"
+        },
+        {
+          "key": "concrete WebGL",
+          "value": [
+            "5fdbf783757dde34b6e888ac7bfe049138bab2729bc1cff67ec5c975ac0a0c6a",
+            "780fbd56350d3ed6354a262d5eae97644cf79c833e9cfc30bd23917a36f23543"
+          ]
+        },
+        {
+          "key": "tile restored",
+          "value": "1f2b55a3ac38fcf034a9c03dfdc7f2e62c4359f5237216a339a4e13bfdbdc1c0"
+        },
+        {
+          "key": "tile WebGL",
+          "value": [
+            "77b3e18047e527cbed9ba7e21827a05afc3a2c4fc1c9c73132dbf94556618d28",
+            "70d6ffb29e7b25b3221a4e0e4975d7e163467729e3f6e62571491a7f0942ca9d"
+          ]
+        },
+        {
+          "key": "custom restored",
+          "value": "32e92991645bf8797edee2036ba7a5a83a3ade7e8da33a4b9c95f4d2508b627e"
+        },
+        {
+          "key": "custom WebGL",
+          "value": [
+            "76bd2b557d618e83108c7d0e733ffa416d762f531ade92990a39005bef596baa",
+            "09015496db5b89c1ea33bad22ee8395cd824a44ea8132903a5ca89fe8a5e66c3"
+          ]
+        }
+      ],
+      "downloads": [
+        "material-forge-brick-project.json",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_baseColor_256x256_s137.png",
+        "material-forge-brick-project.json",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_packed_256x256_s137.png",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_512x512_s137.zip",
+        "material-forge-stone-project.json",
+        "material-forge-stone_256x256_s42.zip",
+        "material-forge-stone_baseColor_256x256_s42.png",
+        "material-forge-stone-project.json",
+        "material-forge-stone_256x256_s42.zip",
+        "material-forge-concrete-project.json",
+        "material-forge-concrete_256x256_s42.zip",
+        "material-forge-concrete_baseColor_256x256_s42.png",
+        "material-forge-concrete-project.json",
+        "material-forge-concrete_256x256_s42.zip",
+        "material-forge-tile-project.json",
+        "material-forge-tile_256x256_s42.zip",
+        "material-forge-tile_baseColor_256x256_s42.png",
+        "material-forge-tile-project.json",
+        "material-forge-tile_256x256_s42.zip",
+        "material-forge-custom-project.json",
+        "material-forge-custom_256x256_s42.zip",
+        "material-forge-custom_baseColor_256x256_s42.png",
+        "material-forge-custom-project.json",
+        "material-forge-custom_256x256_s42.zip"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.8154.108",
+      "complete": true
+    },
+    {
+      "suite": "stress",
+      "browser": "chrome",
+      "checks": [
+        {
+          "key": "rapid drag and restore",
+          "value": 8
+        },
+        {
+          "key": "A visible B saved",
+          "value": "material-forge-brick_256x256_s987.zip"
+        },
+        {
+          "key": "restore from ZIP",
+          "value": true
+        },
+        {
+          "key": "height RGBA channel test",
+          "value": 42
+        },
+        {
+          "key": "preset partial apply",
+          "value": true
+        },
+        {
+          "key": "editing during ZIP",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "material-forge-brick-project.json",
+        "material-forge-brick-project.json",
+        "material-forge-brick_256x256_s987.zip",
+        "material-forge-brick_256x256_s987.zip",
+        "material-forge_height_256x256_s42.png",
+        "material-forge-project.json",
+        "material-forge_height_256x256_s42.png",
+        "material-forge_height_256x256_s1042.png",
+        "material-forge_height_256x256_s2042.png",
+        "material-forge_height_256x256_s3042.png",
+        "material-forge-preset.json",
+        "material-forge-project.json",
+        "material-forge_2048x2048_s712.zip",
+        "material-forge-project.json"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.8154.108",
+      "complete": true
+    },
+    {
+      "suite": "texture",
+      "browser": "chrome",
+      "checks": [
+        {
+          "key": "texture restored",
+          "value": "6c16375def4a915db43e167d19c22cb0f2d1f5810026a885b602472f96be5861"
+        },
+        {
+          "key": "channel inspection + invert",
+          "value": true
+        },
+        {
+          "key": "1024,2048",
+          "value": true
+        },
+        {
+          "key": "example and undo/redo",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "material-forge-project.json",
+        "case-314_256x256_s314.zip",
+        "case-314_packed_256x256_s314.png",
+        "material-forge-project.json",
+        "case-314_256x256_s314.zip",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_1024x1024_s314.zip",
+        "case-314_2048x2048_s314.zip"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.8154.108",
+      "complete": true
+    },
+    {
+      "suite": "cancel",
+      "browser": "edge",
+      "checks": [
+        {
+          "key": "draft 96 -> 256, slider undo",
+          "value": true
+        },
+        {
+          "key": "2048 cancel",
+          "value": true
+        },
+        {
+          "key": "retry + new",
+          "value": [
+            "material-forge-brick_2048x2048_s101.zip",
+            "material-forge-brick_256x256_s102.zip"
+          ]
+        },
+        {
+          "key": "latest result",
+          "value": true
+        },
+        {
+          "key": "texture cancel + new",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "material-forge-brick_2048x2048_s101.zip",
+        "material-forge-brick_256x256_s102.zip",
+        "material-forge-brick-project.json",
+        "material-forge_256x256_s42.zip"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.4402.55",
+      "complete": true
+    },
+    {
+      "suite": "compat",
+      "browser": "edge",
+      "checks": [
+        {
+          "key": "brick v1->v2",
+          "value": [
+            "a395e6c1e9739911f8e3a35c9f2b8d8f45b69fcea2575a49a7e5f44183ed8e71",
+            "mf-brick-v1"
+          ]
+        },
+        {
+          "key": "custom v1->v2",
+          "value": [
+            "3d4c67bbb192b57c5e319efbe68cbab047883b6983c540a302fdc82768edbf58",
+            "nf-v4-stable"
+          ]
+        },
+        {
+          "key": "custom v4 -> v5 undo",
+          "value": true
+        },
+        {
+          "key": "nf-v3-m0",
+          "value": "0ceec44bffdac72fd2840e237bd7e7d52ab58fb9c186b934830aff544fe78781"
+        },
+        {
+          "key": "nf-v4-stable",
+          "value": "0ceec44bffdac72fd2840e237bd7e7d52ab58fb9c186b934830aff544fe78781"
+        },
+        {
+          "key": "localStorage malformed preserved",
+          "value": true
+        },
+        {
+          "key": "material invalid input rejected",
+          "value": true
+        },
+        {
+          "key": "texture invalid input rejected",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "brick-sample-project.json",
+        "brick-sample_256x256_s73.zip",
+        "custom-sample-project.json",
+        "custom-sample_256x256_s-73.zip",
+        "custom-sample-project.json",
+        "material-forge-project.json",
+        "material-forge-project.json",
+        "material-forge-project.json",
+        "material-forge-preset.json"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.4402.55",
+      "complete": true
+    },
+    {
+      "suite": "materials",
+      "browser": "edge",
+      "checks": [
+        {
+          "key": "brick restored",
+          "value": "d3925495e37ec8967eb44f6f1572eb55860aa5f1065697c7620a5c5e38e0dbee"
+        },
+        {
+          "key": "renderer",
+          "value": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Ti (0x00002489) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        {
+          "key": "brick WebGL",
+          "value": [
+            "5ebedc0fa9efb367be986096772b961c4bcdceecd2142d6fe6df469e07c7da28",
+            "a02ff2affc4f481f199b121707281d1b0dc86e97478637415438dd298555f5f8"
+          ]
+        },
+        {
+          "key": "stone restored",
+          "value": "7bba6688aad79fbf430d432dbe54014412c131e6796433782ad7a5c65649ef09"
+        },
+        {
+          "key": "stone WebGL",
+          "value": [
+            "b956d486e012ffe23029ffbc73bd8119bc5ab37f4186a496de6ccd921ad75c6b",
+            "5953e7f6379d1057d4a7442ef327a6b1f9ed74325766ad447fd251c40df36fad"
+          ]
+        },
+        {
+          "key": "concrete restored",
+          "value": "cc0c1389aaefa80016b2835221bd438e90106679da363386c5d39bacef84c90d"
+        },
+        {
+          "key": "concrete WebGL",
+          "value": [
+            "5fdbf783757dde34b6e888ac7bfe049138bab2729bc1cff67ec5c975ac0a0c6a",
+            "780fbd56350d3ed6354a262d5eae97644cf79c833e9cfc30bd23917a36f23543"
+          ]
+        },
+        {
+          "key": "tile restored",
+          "value": "1f2b55a3ac38fcf034a9c03dfdc7f2e62c4359f5237216a339a4e13bfdbdc1c0"
+        },
+        {
+          "key": "tile WebGL",
+          "value": [
+            "77b3e18047e527cbed9ba7e21827a05afc3a2c4fc1c9c73132dbf94556618d28",
+            "70d6ffb29e7b25b3221a4e0e4975d7e163467729e3f6e62571491a7f0942ca9d"
+          ]
+        },
+        {
+          "key": "custom restored",
+          "value": "32e92991645bf8797edee2036ba7a5a83a3ade7e8da33a4b9c95f4d2508b627e"
+        },
+        {
+          "key": "custom WebGL",
+          "value": [
+            "76bd2b557d618e83108c7d0e733ffa416d762f531ade92990a39005bef596baa",
+            "09015496db5b89c1ea33bad22ee8395cd824a44ea8132903a5ca89fe8a5e66c3"
+          ]
+        }
+      ],
+      "downloads": [
+        "material-forge-brick-project.json",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_baseColor_256x256_s137.png",
+        "material-forge-brick-project.json",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_packed_256x256_s137.png",
+        "material-forge-brick_256x256_s137.zip",
+        "material-forge-brick_512x512_s137.zip",
+        "material-forge-stone-project.json",
+        "material-forge-stone_256x256_s42.zip",
+        "material-forge-stone_baseColor_256x256_s42.png",
+        "material-forge-stone-project.json",
+        "material-forge-stone_256x256_s42.zip",
+        "material-forge-concrete-project.json",
+        "material-forge-concrete_256x256_s42.zip",
+        "material-forge-concrete_baseColor_256x256_s42.png",
+        "material-forge-concrete-project.json",
+        "material-forge-concrete_256x256_s42.zip",
+        "material-forge-tile-project.json",
+        "material-forge-tile_256x256_s42.zip",
+        "material-forge-tile_baseColor_256x256_s42.png",
+        "material-forge-tile-project.json",
+        "material-forge-tile_256x256_s42.zip",
+        "material-forge-custom-project.json",
+        "material-forge-custom_256x256_s42.zip",
+        "material-forge-custom_baseColor_256x256_s42.png",
+        "material-forge-custom-project.json",
+        "material-forge-custom_256x256_s42.zip"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.4402.55",
+      "complete": true
+    },
+    {
+      "suite": "recovery",
+      "browser": "edge",
+      "checks": [
+        {
+          "key": "webgl context loss and restore",
+          "value": true
+        },
+        {
+          "key": "browser touch rotation",
+          "value": true
+        },
+        {
+          "key": "worker retry and blocked storage fallback",
+          "value": true
+        },
+        {
+          "key": "worley repeat",
+          "value": true
+        },
+        {
+          "key": "brick repeat",
+          "value": true
+        },
+        {
+          "key": "grid repeat",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "material-forge-project.json",
+        "material-forge_height_256x256_s51.png",
+        "material-forge_height_1024x1024_s51.png",
+        "material-forge_height_256x256_s51.png",
+        "material-forge_height_1024x1024_s51.png",
+        "material-forge_height_256x256_s51.png",
+        "material-forge_height_1024x1024_s51.png"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.4402.55",
+      "complete": true
+    },
+    {
+      "suite": "texture",
+      "browser": "edge",
+      "checks": [
+        {
+          "key": "texture restored",
+          "value": "6c16375def4a915db43e167d19c22cb0f2d1f5810026a885b602472f96be5861"
+        },
+        {
+          "key": "channel inspection + invert",
+          "value": true
+        },
+        {
+          "key": "1024,2048",
+          "value": true
+        },
+        {
+          "key": "example and undo/redo",
+          "value": true
+        }
+      ],
+      "downloads": [
+        "material-forge-project.json",
+        "case-314_256x256_s314.zip",
+        "case-314_packed_256x256_s314.png",
+        "material-forge-project.json",
+        "case-314_256x256_s314.zip",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_packed_256x256_s314.png",
+        "case-314_1024x1024_s314.zip",
+        "case-314_2048x2048_s314.zip"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0.4402.55",
+      "complete": true
+    }
+  ]
+}

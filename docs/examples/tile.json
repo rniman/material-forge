@@ -1,0 +1,64 @@
+{
+  "format": "material-forge-material",
+  "formatVersion": 2,
+  "kind": "project",
+  "material": "tile",
+  "generatorVersion": "mf-tile-maps-v1",
+  "geometryVersion": "mf-tile-v1",
+  "settings": {
+    "geometry": {
+      "seed": 42,
+      "columns": 12,
+      "rows": 12,
+      "jointWidth": 0.075,
+      "jointDepth": 0.6,
+      "bevelWidth": 0.035,
+      "heightVariation": 0.04,
+      "surfaceRelief": 0.02
+    },
+    "mapSettings": {
+      "colorVariation": 0.14,
+      "roughness": 0.12,
+      "roughnessVariation": 0.04,
+      "normalStrength": 4,
+      "normalY": "up",
+      "aoRadius": 4,
+      "aoIntensity": 1.5,
+      "surfaceColor": "#388a86",
+      "jointColor": "#dacfc0",
+      "jointRoughness": 0.95
+    },
+    "output": {
+      "name": "",
+      "resolution": 1024,
+      "maps": [
+        "baseColor",
+        "height",
+        "normal",
+        "roughness",
+        "ao"
+      ],
+      "packing": {
+        "version": 1,
+        "channels": {
+          "r": {
+            "source": "ao",
+            "invert": false
+          },
+          "g": {
+            "source": "roughness",
+            "invert": false
+          },
+          "b": {
+            "source": "metallic",
+            "invert": false
+          },
+          "a": {
+            "source": "const1",
+            "invert": false
+          }
+        }
+      }
+    }
+  }
+}
